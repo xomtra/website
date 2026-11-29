@@ -80,7 +80,7 @@
       "b": [
         "Do administrace se přihlásíte účtem Home Assistantu, případně přes Microsoft Entra ID. V doplňku Home Assistantu probíhá přihlášení přímo z prostředí Home Assistantu.",
         "Po přihlášení xomtra zneplatní získaný token Home Assistantu a dále používá vlastní relaci uloženou ve své databázi. Odhlášení relaci ukončí a změna oprávnění se projeví při následujícím požadavku.",
-        "Každá stránka má definované role, které ji smějí otevřít. Server toto oprávnění ověřuje při každém požadavku. Čtenář vidí pouze své MCP tokeny a návody k připojení klientů. Ostatní požadavky server odmítne a zaznamená do auditu.",
+        "Každá stránka má definované role, které ji smějí otevřít. Server toto oprávnění ověřuje při každém požadavku. Uživatel s rolí Reader vidí pouze své MCP tokeny a návody k připojení klientů. Ostatní požadavky server odmítne a zaznamená do auditu.",
         "Počáteční konfigurace probíhá prostřednictvím jednorázového nastavovacího odkazu platného maximálně 24 hodin. Vytvořit jej může pouze uživatel, který má oprávnění spouštět příkazy na serveru.",
         "Ve výchozím stavu administrace odpovídá pouze z místní sítě, v doplňku Home Assistantu pouze přes Home Assistant. Nenačítá externí skripty ani obsah třetích stran a všechny formuláře jsou chráněny proti podvrženým požadavkům."
       ]
@@ -131,8 +131,7 @@
         {
           "ul": [
             "odpovědi vycházejí pouze z dat dostupných v xomtře,",
-            "systém není určen k vyhodnocování zdravotního stavu osob,",
-            "závěry o přítomnosti nebo spánku osob uvádí pouze tehdy, pokud o ně uživatel výslovně požádá,",
+            "závěry o přítomnosti, spánku nebo zdravotním stavu osob uvádí pouze tehdy, pokud o ně uživatel výslovně požádá,",
             "odpovědi nesmějí zlehčovat situace související s ohrožením života, zdraví nebo majetku,",
             "odpovědi nemají vytvářet diskriminační, politický ani náboženský obsah."
           ]

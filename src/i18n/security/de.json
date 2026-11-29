@@ -2,7 +2,7 @@
   "nav": "Sicherheit",
   "crumb": "Sicherheit",
   "title": "Wie xomtra dein Zuhause schützt",
-  "desc": "xomtra liest Home Assistant nur, lässt nur Personen und Geräte zu, die du erlaubst, und behält den Verlauf auf deinem Rechner. So setzt der Code das um.",
+  "desc": "xomtra liest Home Assistant nur, lässt nur Personen und Geräte zu, die du erlaubst, und behält die Historie auf deinem Rechner. So setzt der Code das um.",
   "lead": "Die Historie von Home Assistant kann Hinweise darauf geben, wann Menschen zu Hause sind und wie ein Haushalt genutzt wird. Deshalb greift xomtra ausschließlich read only auf Daten zu, vergibt Zugriffsrechte entsprechend deinen Vorgaben und speichert alle Daten auf deinem eigenen System. Alle nachfolgend beschriebenen Mechanismen sind Bestandteil des Open-Source-Codes und können unabhängig überprüft werden.",
   "facts": [
     [
@@ -80,7 +80,7 @@
       "b": [
         "Die Anmeldung an der Administrationsoberfläche erfolgt über Home Assistant oder Microsoft Entra ID. Beim Home-Assistant-Add-on erfolgt die Anmeldung direkt aus Home Assistant heraus.",
         "Nach der Anmeldung macht xomtra das erhaltene Home-Assistant-Token ungültig und verwendet stattdessen eine eigene Sitzung in der xomtra-Datenbank. Durch das Abmelden wird die Sitzung beendet. Änderungen an Rollen werden bei der nächsten Anfrage wirksam.",
-        "Für jede Seite sind die zulässigen Rollen definiert. Der Server überprüft diese Berechtigungen bei jeder einzelnen Anfrage. Benutzer mit der Reader-Rolle sehen ausschließlich ihre eigenen MCP-Tokens sowie Verbindungsanleitungen für Clients. Alle anderen Zugriffe werden abgelehnt und im Audit-Protokoll festgehalten.",
+        "Für jede Seite sind die zulässigen Rollen definiert. Der Server überprüft diese Berechtigungen bei jeder einzelnen Anfrage. Benutzer mit der Rolle Reader sehen ausschließlich ihre eigenen MCP-Tokens sowie Verbindungsanleitungen für Clients. Alle anderen Zugriffe werden abgelehnt und im Audit-Protokoll festgehalten.",
         "Die Erstkonfiguration erfolgt über einen einmaligen Einrichtungslink mit einer maximalen Gültigkeit von 24 Stunden. Dieser Link kann nur von Benutzern erzeugt werden, die Befehle auf dem Server ausführen dürfen.",
         "Standardmäßig ist die Administrationsoberfläche nur aus dem lokalen Netzwerk beziehungsweise beim Home-Assistant-Add-on nur über Home Assistant erreichbar. Es werden keine externen Skripte oder Inhalte von Drittanbietern geladen, und sämtliche Formulare sind gegen Cross-Site-Request-Forgery geschützt."
       ]
@@ -93,7 +93,7 @@
           "ul": [
             "<b>Home-Assistant-Add-on:</b> Der MCP-Port ist für Clients im lokalen Netzwerk vorgesehen, beispielsweise Claude Desktop oder Claude Code. Die Kommunikation erfolgt über unverschlüsseltes HTTP und ist daher ausschließlich für vertrauenswürdige lokale Netzwerke vorgesehen. Sie ist nicht für eine direkte Veröffentlichung im Internet konzipiert.",
             "<b>Docker:</b> Die Kommunikation im Heimnetz erfolgt über HTTPS mit einer lokalen Zertifizierungsstelle von xomtra.",
-            "<b>Zugriff aus dem Internet</b> (für Claude.ai): xomtra wird hinter dem Reverse Proxy Caddy mit Let's-Encrypt-Zertifikaten betrieben. Aus dem Internet sind ausschließlich die Anmeldeseiten erreichbar. Datenschnittstellen antworten nur auf die veröffentlichten Claude-Endpunkte. Die Anmeldung erfolgt über dein Home-Assistant-Konto oder alternativ über Microsoft Entra ID, sofern diese verwendet wird."
+            "<b>Zugriff aus dem Internet</b> (für Claude.ai): xomtra wird hinter dem Reverse Proxy Caddy mit Let's-Encrypt-Zertifikaten betrieben. Aus dem Internet sind ausschließlich die Anmeldeseiten erreichbar. Datenschnittstellen antworten nur auf Anfragen von den veröffentlichten IP-Adressen von Claude. Die Anmeldung erfolgt über dein Home-Assistant-Konto oder alternativ über Microsoft Entra ID, sofern diese verwendet wird."
           ]
         }
       ]
@@ -131,8 +131,7 @@
         {
           "ul": [
             "Antworten basieren ausschließlich auf Daten, die in xomtra verfügbar sind.",
-            "Das System ist nicht zur Bewertung des Gesundheitszustands von Personen bestimmt.",
-            "Aussagen über Anwesenheit oder Schlaf von Personen werden nur getroffen, wenn der Benutzer ausdrücklich danach fragt.",
+            "Aussagen über Anwesenheit, Schlaf oder Gesundheitszustand von Personen werden nur getroffen, wenn der Benutzer ausdrücklich danach fragt.",
             "Antworten dürfen Situationen mit Gefährdung von Leben, Gesundheit oder Eigentum nicht verharmlosen.",
             "Antworten dürfen keine diskriminierenden, politischen oder religiösen Inhalte erzeugen."
           ]
