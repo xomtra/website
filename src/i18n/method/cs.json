@@ -3,22 +3,22 @@
   "crumb": "Metoda",
   "title": "Jak xomtra čte váš dům",
   "desc": "Statistika navržená pro domácnosti: jak xomtra z historie Home Assistantu vytváří nálezy, kterým se dá věřit, co testuje před každým vydáním a kde má hranice.",
-  "lead": "Každou noc xomtra projde historii vašeho domu a zjistí, co spolu souvisí, co bylo neobvyklé a co se změnilo natrvalo. Nikoli pevnými mezemi pro každý senzor, ale statistikou, která ví, kolik náhodných shod vznikne v běžném provozu domácnosti.",
+  "lead": "Každou noc xomtra projde historii vašeho domu a vyhodnotí, které jevy spolu souvisejí, co bylo neobvyklé a co se změnilo trvale. Nepoužívá pevné limity pro jednotlivé senzory, ale statistické metody, které zohledňují, jak často mohou podobné shody vznikat náhodou v běžném provozu domácnosti.",
   "facts": [
     [
       "Běží",
-      "každou noc, na vašem stroji"
+      "každou noc na vašem stroji"
     ],
     [
       "Čte",
-      "Home Assistant, nic v něm nemění"
+      "Home Assistant, read only"
     ],
     [
       "Metoda",
-      "open source, testy zveřejněné"
+      "open source, výsledky testů zveřejněné"
     ]
   ],
-  "illus": "Ilustrace, ne skutečná data",
+  "illus": "Ilustrace, nikoli skutečná data",
   "pipe": {
     "cap": "Od Home Assistantu k odpovědi",
     "frame": "xomtra, na vašem stroji",
@@ -28,11 +28,11 @@
       [
         "Home Assistant",
         "stavy a statistiky",
-        "vlastní účet"
+        "vlastní účet, read only"
       ],
       [
         "Sběr",
-        "jakákoli změna živě",
+        "změny v reálném čase",
         "+ historie z HA"
       ],
       [
@@ -47,13 +47,13 @@
       ],
       [
         "Nálezy",
-        "vysvětlené, seřazené",
+        "vysvětlené a seřazené",
         "týdenní shrnutí"
       ],
       [
         "Vaše AI",
-        "ptá se běžnou řečí",
-        "a vysvětluje"
+        "dotazy běžnou řečí",
+        "vysvětlení přes MCP"
       ]
     ]
   },
@@ -85,15 +85,17 @@
       "id": "collect",
       "h": "Jakákoli změna, od prvního dne",
       "b": [
-        "xomtra se připojuje k Home Assistantu a jen z něj čte: nikdy nevolá služby a nic nemění. Zaznamená každou změnu stavu hned, jak nastane, a ukládá dlouhodobé statistiky, které Home Assistant už počítá. Při prvním spuštění převezme historii, kterou Home Assistant ještě uchovává, a po výpadku spojení chybějící úsek sám doplní.",
-        "Entity, které se nemají analyzovat, označíte v Home Assistantu štítkem. Jiným štítkem je vyloučíte i z ukládání."
+        "xomtra se připojuje k Home Assistantu v režimu read only. Nikdy nevolá služby ani nemění konfiguraci nebo stavy zařízení.",
+        "Každou změnu stavu zaznamená ihned po jejím vzniku a ukládá také dlouhodobé statistiky, které Home Assistant již počítá. Při prvním spuštění převezme dostupnou historii z Home Assistantu a po obnovení spojení automaticky doplní chybějící data.",
+        "Entity, které nemají být analyzovány, lze označit příslušným štítkem. Samostatným štítkem je možné zabránit i jejich ukládání."
       ]
     },
     {
       "id": "store",
       "h": "Roky historie ve vlastním data lake",
       "b": [
-        "Data se ukládají do data lake na vašem disku: komprimované sloupcové soubory s malým katalogem (DuckLake). Databáze Home Assistantu zůstává beze změny a neroste a historie může sahat roky zpátky, ne jen dny."
+        "Data se ukládají do data lake na vašem disku ve formě komprimovaných sloupcových souborů s lehkým katalogem (DuckLake).",
+        "Databáze Home Assistantu zůstává beze změny a neroste kvůli dlouhodobé historii. Historie tak může sahat roky zpět, nikoli pouze několik dní nebo týdnů."
       ]
     },
     {
@@ -101,20 +103,39 @@
       "h": "Nejdřív odfiltrovat samozřejmé",
       "fig": "prep",
       "b": [
-        "Z každé vhodné entity vznikne jedna hodinová řada: u měření hodinový průměr, u měřičů spotřeba za hodinu, u spínačů a binárních senzorů podíl hodiny, kdy byly zapnuté.",
-        "Většina dění v domě se řídí denní dobou a počasím. xomtra proto nejdřív odfiltruje denní a týdenní rytmus, vliv venkovní teploty a pomalé trendy. Zbude to, co denní doba ani počasí nevysvětlí, a tam to začíná být zajímavé."
+        "Z každé vhodné entity vznikne jedna hodinová časová řada:",
+        {
+          "ul": [
+            "u měření hodinový průměr,",
+            "u měřičů spotřeba za hodinu,",
+            "u spínačů a binárních senzorů podíl času v hodině, kdy byly aktivní."
+          ]
+        },
+        "Většina dění v domácnosti souvisí s denní dobou, dnem v týdnu nebo počasím. xomtra proto nejprve odfiltruje pravidelné denní a týdenní rytmy, vliv venkovní teploty a dlouhodobé trendy.",
+        "Zůstává část dat, kterou běžné rytmy ani počasí nevysvětlují. Právě zde se často objevují zajímavé souvislosti a neobvyklé události."
       ]
     },
     {
       "id": "relations",
-      "h": "Co spolu souvisí, a ne náhodou",
+      "h": "Co spolu souvisí, a ne jen náhodou",
       "fig": "struct",
       "b": [
-        "xomtra porovná každou dvojici řad, i s posunem o několik hodin: topení se zapne a místnost se ohřeje až později. Při stovkách senzorů jde o desítky tisíc dvojic a některé z nich vypadají jako související čistě náhodou.",
-        "xomtra se proto z vašich vlastních dat učí, jak silnou souvislost dokáže vytvořit samotná náhoda, a hlídá podíl falešných nálezů souhrnně přes všechny dvojice, ne u každé zvlášť.",
-        "Pak vysvětlí, co vysvětlit jde: senzory v jedné místnosti, přítomnost obyvatel, třetí senzor mezi nimi, skrytou společnou příčinu nebo jednu veličinu měřenou dvakrát. Takové souvislosti jsou skutečné, ale nic nového neříkají, proto se řadí až za ostatní. Na prvních místech tak zůstanou překvapivé nálezy.",
+        "xomtra porovnává dvojice časových řad, a to i s časovým posunem. Například topení může začít topit nyní, zatímco zvýšení teploty v místnosti se projeví až za několik hodin.",
+        "Při stovkách senzorů vznikají desítky tisíc porovnání. Některé souvislosti přitom mohou vzniknout čistě náhodou.",
+        "xomtra proto z vašich dat odhaduje, jak silné statistické souvislosti mohou vznikat náhodně, a kontroluje podíl falešných nálezů napříč všemi porovnáními dohromady, nikoli pouze u každého z nich zvlášť.",
+        "Nalezené souvislosti se následně snaží vysvětlit známými faktory, například:",
         {
-          "note": "Korelace ukazuje, kam se podívat, ale nedokazuje příčinu. xomtra to uvádí a váš AI asistent také."
+          "ul": [
+            "zařízeními ve stejné místnosti,",
+            "přítomností obyvatel,",
+            "třetím senzorem ovlivňujícím obě veličiny,",
+            "společnou příčinou,",
+            "jednou veličinou měřenou více způsoby."
+          ]
+        },
+        "Takové souvislosti mohou být skutečné, ale často nepřinášejí novou informaci. Proto jsou řazeny za nálezy, které mají vyšší informační hodnotu.",
+        {
+          "note": "Korelace upozorňuje na možné souvislosti, nikoli na prokázanou příčinu. xomtra tuto skutečnost uvádí a stejným způsobem odpovídá i AI asistent."
         }
       ]
     },
@@ -123,57 +144,74 @@
       "h": "Co je ve vašem domě neobvyklé",
       "fig": "anom",
       "b": [
-        "Běžící televize v sobotu večer je normální, ve tři ráno v úterý už ne. xomtra porovnává každou řadu s tím, co je ve vaší historii obvyklé pro stejný čas v týdnu. Spotřebiče, které většinu času stojí, posuzuje podle jejich běžného provozu, ne podle šumu v klidovém stavu.",
-        "Neobvyklé časy tvoří epizody. Epizoda se hlásí jen tehdy, když je ojedinělá ve srovnání se všemi vašimi řadami dohromady. Samostatná kontrola hledá trvalé změny, například lednici, která teď každý den spotřebuje víc. Epizody za neobvyklého počasí, hodinové výkyvy a období těsně po trvalé změně se označí, aby nepřekryly ostatní nálezy."
+        "Zapnutá televize v sobotu večer je běžná událost. Zapnutá televize ve tři ráno v úterý může být neobvyklá.",
+        "xomtra porovnává každou časovou řadu s tím, co je ve vaší historii obvyklé pro stejný čas v týdnu. Spotřebiče, které většinu času neběží, posuzuje podle jejich běžného provozu, nikoli podle šumu v klidovém stavu.",
+        "Neobvyklé okamžiky se spojují do epizod. Epizoda je mezi nálezy zařazena pouze tehdy, pokud je výjimečná ve srovnání se všemi sledovanými řadami dohromady.",
+        "Samostatná kontrola hledá také trvalé změny, například lednici, která nyní dlouhodobě spotřebovává více energie než dříve.",
+        "Epizody způsobené mimořádným počasím, krátkodobé výkyvy nebo období krátce po zjištěné trvalé změně jsou označeny tak, aby nepřekryly ostatní nálezy."
       ]
     },
     {
       "id": "findings",
-      "h": "Nejdřív to překvapivé, každé pondělí shrnutí",
+      "h": "Nejdřív to důležité, každé pondělí shrnutí",
       "b": [
-        "Každý nález dostane sílu, váhu důkazu a kategorii podle veřejné sady pravidel: porucha, úspora, automatizace nebo chování. Triviální nálezy, například známá souvislost výroby fotovoltaiky se slunečním svitem, zůstávají skryté.",
-        "V pondělí ráno xomtra uloží přehled uplynulého týdne, takže se můžete zeptat, co je nového, co zmizelo a co bylo neobvyklé. Váš AI asistent čte nálezy přes MCP se stejnými nástroji read only jako jakýkoli jiný dotaz a převede je do lidské řeči. Jeho odpovědi se řídí mantinely xomtry: pevným jádrem, které například nevyvozuje závěry o přítomnosti nebo zdraví konkrétního člověka, pokud se nezeptáte, a sadou pokynů k odpovědím, kterou zvolíte v administraci."
+        "Každý nález získá skóre významnosti, sílu důkazů a kategorii podle veřejně dostupných pravidel:",
+        {
+          "ul": [
+            "porucha,",
+            "úspora,",
+            "automatizace,",
+            "chování domácnosti."
+          ]
+        },
+        "Triviální nálezy, například očekávaná souvislost mezi výrobou fotovoltaiky a slunečním svitem, zůstávají standardně skryté.",
+        "Každé pondělí ráno xomtra uloží přehled uplynulého týdne. Můžete se tak zeptat, co je nového, co zmizelo nebo co bylo neobvyklé.",
+        "Váš AI asistent čte nálezy přes MCP pomocí stejných nástrojů read only, jaké používá každý jiný dotaz, a převádí je do srozumitelné podoby.",
+        "Jeho odpovědi se řídí pravidly xomtry: pevným jádrem, které například nevyhodnocuje zdravotní stav osob a závěry o přítomnosti osob uvádí pouze tehdy, pokud o ně uživatel výslovně požádá, a sadou pokynů, kterou lze nastavit v administraci."
       ]
     },
     {
       "id": "confidence",
       "h": "Poctivě i v tom, co neví",
       "b": [
-        "Malý dům nebo dům, kde mnoho entit nemá přiřazenou oblast, dává analýze méně podkladů. Místo tichého odhadování xomtra takový běh označí jako běh s nízkou jistotou a jeho souvislosti předloží jako hypotézy. Jak mu potřebný kontext dodat, popisuje následující část.",
-        "Analýza dlouhého období u mnoha senzorů potřebuje hodně paměti. Velkou instalaci se stovkami senzorů proto doporučujeme provozovat na samostatném stroji, ne jako doplněk na malém hostiteli Home Assistantu."
+        "Malý dům nebo dům, kde mnoho entit nemá přiřazenou oblast, poskytuje analýze méně kontextu.",
+        "Místo vytváření nepodložených závěrů označí xomtra takový běh jako běh s nízkou jistotou a nalezené souvislosti předloží jako hypotézy, nikoli jako potvrzené závěry. Jak potřebný kontext doplnit, popisuje následující část.",
+        "Analýza dlouhých časových období u velkého množství senzorů může vyžadovat značné množství paměti. Instalace se stovkami senzorů proto doporučujeme provozovat na samostatném stroji, nikoli jako doplněk na malém hostiteli Home Assistantu."
       ]
     },
     {
       "id": "tips",
       "h": "Jak připravit Home Assistant pro xomtru",
       "b": [
-        "Nejlepší výsledky dává dobře popsaný dům. Pár úprav v Home Assistantu zabere chvíli a analýze výrazně pomůže:",
+        "Nejlepších výsledků dosahuje dobře popsaný dům. Několik drobných úprav v Home Assistantu může přesnost analýzy výrazně zlepšit.",
         {
           "ul": [
-            "<b>Přiřaďte zařízení do oblastí.</b> Každé zařízení dejte do místnosti, kde skutečně je. Entity oblast zdědí a xomtra pak pozná, které souvislosti vysvětluje jedna místnost. Když většina entit oblast nemá, běh dostane nízkou jistotu.",
-            "<b>Nastavte entitu přítomnosti.</b> Osoba s device trackerem, třeba z aplikace Home Assistant v telefonu, nebo senzor přítomnosti. Jinak xomtra nerozezná, že spolu dvě místnosti souvisí jen proto, že je někdo doma.",
-            "<b>Vyřaďte nefunkční a nepotřebná zařízení.</b> Štítek <code>xomtra_no_analysis</code> vyřadí entitu z analýzy, data ale zůstanou k dotazům. Štítek <code>xomtra_no_ingest</code> ji vůbec neukládá. Štítek na zařízení platí pro všechny jeho entity, i budoucí.",
-            "<b>Odstraňte zdvojené entity.</b> Když jeden senzor přichází přes dvě integrace, jednu z entit v Home Assistantu zakažte. Ubyde triviálních nálezů.",
-            "<b>Nechte senzory ukládat dlouhodobé statistiky.</b> Senzor potřebuje jednotku a třídu stavu (<code>measurement</code> nebo <code>total</code>). U vlastních a šablonových senzorů je často potřeba ji doplnit.",
-            "<b>Opravte zařízení, která často vypadávají.</b> Řada s mnoha výpadky se do analýzy nedostane, nebo dává horší výsledky."
+            "<b>Přiřaďte zařízení do oblastí.</b> Každé zařízení umístěte do místnosti, kde se skutečně nachází. Entity oblast zdědí a xomtra pak lépe rozpozná souvislosti vysvětlitelné umístěním. Pokud většina entit oblast nemá, běh bude označen jako běh s nízkou jistotou.",
+            "<b>Nastavte entitu přítomnosti.</b> Použijte například device tracker z mobilní aplikace Home Assistant nebo specializovaný senzor přítomnosti. Bez této informace nelze některé souvislosti správně vysvětlit.",
+            "<b>Vyřaďte nefunkční a nepotřebná zařízení.</b> Štítek <code>xomtra_no_analysis</code> vyřadí entitu z analýzy, ale data zůstanou dostupná pro dotazy. Štítek <code>xomtra_no_ingest</code> zabrání i ukládání dat. Štítek nastavený na zařízení se automaticky vztahuje na všechny jeho současné i budoucí entity.",
+            "<b>Odstraňte zdvojené entity.</b> Pokud jedno zařízení přichází přes dvě integrace, jednu z entit v Home Assistantu vypněte. Omezíte tím počet triviálních nálezů.",
+            "<b>Nechte senzory vytvářet dlouhodobé statistiky.</b> Senzory by měly mít správně nastavenou jednotku a třídu stavu (<code>measurement</code> nebo <code>total</code>). U vlastních a šablonových senzorů je často potřeba tyto údaje doplnit.",
+            "<b>Opravte zařízení s častými výpadky.</b> Řady s velkým množstvím chybějících dat mohou být z analýzy vyřazeny nebo vést k méně spolehlivým výsledkům."
           ]
         }
       ]
     },
     {
       "id": "tested",
-      "h": "Testované vědeckou metodou s veřejnými hypotézami, výsledky a závěry",
+      "h": "Testováno vědeckou metodou",
       "b": [
-        "Jakákoli změna analýz se před vydáním ověří měřením:",
+        "Každá změna analytických algoritmů prochází před vydáním měřením a ověřením. Výsledky zveřejňujeme včetně oblastí, které zatím nesplňují cílové parametry.",
+        "Ve veřejných datech jsou falešné souvislosti mezi různými domácnostmi vzácné. V syntetických domácnostech xomtra spolehlivě nachází silné známé souvislosti. Malé domácnosti, domácnosti bez přiřazených oblastí a domácnosti bez entity přítomnosti zatím vykazují více falešných souvislostí, než je cílová hodnota, a část středně silných anomálií může zůstat nezachycena.",
+        "Samostatně ověřujeme také praktickou užitečnost nálezů pro uživatele. Metodika hodnocení je zveřejněna předem, samotná uživatelská hodnocení zatím nejsou k dispozici.",
+        "Všechna naměřená čísla, běhy, které je vytvořily, i kritéria potřebná pro vydání nové verze jsou veřejně dostupná v dokumentu vyhodnocení na GitHubu.",
+        "Používané testy:",
         {
           "ul": [
-            "<b>Syntetické domácnosti se známou pravdou</b>, při každé změně kódu: simulované počasí, obyvatelé, místnosti a spotřebiče, souvislosti známé síly a zpoždění, nesouvisející senzory a vady, jaké mají skutečné senzory.",
-            "<b>Veřejná data skutečných domácností</b>, každou noc: řady z různých domácností spolu souviset nemohou, takže každá souvislost nalezená mezi nimi je falešná. Uměle vložené epizody ukazují, kolik anomálií xomtra najde.",
-            "<b>Dobrovolné metriky z beta instalací</b>: zatím plánované."
+            "<b>Syntetické domácnosti se známou pravdou</b>, při každé změně kódu: simulované počasí, obyvatelé, místnosti, spotřebiče, souvislosti se známou silou a zpožděním, nesouvisející senzory i typické chyby reálných zařízení.",
+            "<b>Veřejná data skutečných domácností</b>, každou noc: řady z různých domácností spolu nemohou souviset, takže každá nalezená souvislost představuje falešný nález. Uměle vložené epizody ukazují, jakou část anomálií xomtra zachytí.",
+            "<b>Dobrovolné metriky z beta instalací</b>: připravujeme."
           ]
-        },
-        "Výsledky zveřejňujeme takové, jaké jsou, včetně toho, co ještě není dost dobré. Falešné souvislosti mezi různými domácnostmi jsou ve veřejných datech vzácné a silné přímé souvislosti v syntetických domácnostech xomtra najde. Malé domácnosti, domácnosti bez oblastí a pohyb osob bez entity přítomnosti zatím dávají víc falešných souvislostí, než je cílová hodnota, a část středně silných anomálií zůstane nezachycena. Dalším testem je, zda jsou nálezy pro lidi užitečné: jeho postup je zveřejněný předem, hodnocení zatím sebraná nejsou.",
-        "Všechna čísla, běhy, které je naměřily, a kritéria, která musí vydání splnit, najdete v dokumentu o vyhodnocení na GitHubu."
+        }
       ]
     }
   ],
