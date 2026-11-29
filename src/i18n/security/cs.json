@@ -3,81 +3,144 @@
   "crumb": "Bezpečnost",
   "title": "Jak xomtra chrání váš dům",
   "desc": "xomtra z Home Assistantu jen čte, pustí dovnitř jen lidi a zařízení, které sami povolíte, a historii drží na vašem stroji. Jak to zajišťuje kód.",
-  "lead": "Historie Home Assistantu prozrazuje, kdy jsou lidé doma a jak žijí. xomtra s ní podle toho zachází: jen čte, každému dá přesně takový přístup, jaký zvolíte, a data drží na vašem vlastním stroji. Všechno, co tu popisujeme, je open source, takže nám nemusíte věřit na slovo.",
+  "lead": "Historie Home Assistantu může napovědět, kdy jsou lidé doma a jak domácnost funguje. xomtra proto přistupuje k datům v režimu read only, přiděluje přístupy podle vámi zvolených oprávnění a ukládá data na vašem vlastním stroji. Všechny níže popsané mechanismy jsou součástí open-source kódu a je možné je nezávisle ověřit.",
   "facts": [
-    ["Čte", "Home Assistant, nic v něm nemění"],
-    ["Data", "zůstávají na vašem stroji"],
-    ["Kód", "open source, podepsané obrazy"]
+    [
+      "Čte",
+      "Home Assistant, read only"
+    ],
+    [
+      "Data",
+      "zůstávají na vašem stroji"
+    ],
+    [
+      "Kód",
+      "open source, podepsané obrazy"
+    ]
   ],
   "sections": [
     {
       "id": "read-only",
-      "h": "Read only z principu",
+      "h": "Read only už z principu",
       "b": [
-        "xomtra čte z Home Assistantu stavy, historii a statistiky a nikdy nevolá jeho služby. Váš AI asistent komunikuje jen s xomtrou a dostává read only nástroje, které pracují s vlastní kopií dat v xomtře. Žádný z nich nic nezapíná, neotevírá ani nenastavuje.",
-        "Home Assistant read only tokeny nezná: každý token může totéž co jeho uživatel. Read only proto zaručuje kód xomtry, který si můžete sami přečíst. U Dockeru připojte xomtru jako samostatného uživatele Home Assistantu bez administrátorských práv; automatické testy ověřují, že takový uživatel nic nezmění.",
-        "Entity, které nechcete ukládat ani analyzovat, stačí v Home Assistantu označit štítkem."
+        "xomtra čte z Home Assistantu stavy, historii a statistiky a nikdy nevolá jeho služby. Váš AI asistent komunikuje pouze s xomtrou a dostává jen nástroje určené ke čtení nad vlastní kopií dat xomtry.",
+        "Žádný nástroj nemůže měnit stav zařízení ani konfiguraci Home Assistantu.",
+        "Home Assistant nenabízí read only tokeny. Každý token má stejná oprávnění jako uživatel, kterému patří. Chování xomtry je proto vynuceno její implementací, jejíž zdrojový kód je veřejně dostupný.",
+        "V nasazení přes Docker doporučujeme připojit xomtru jako samostatného uživatele Home Assistantu bez administrátorských práv. Automatické testy ověřují, že takový účet nemá oprávnění provádět změny.",
+        "Entity, které nechcete ukládat ani analyzovat, lze v Home Assistantu označit příslušným štítkem."
       ]
     },
     {
       "id": "access",
-      "h": "Dovnitř jen ten, koho pustíte",
+      "h": "Jen ti, které pustíte",
       "b": [
-        "Home Assistant (nebo Microsoft Entra ID, pokud ho zvolíte) jen ověří, kdo se přihlašuje. Roli přiděluje xomtra a ukládá ji ve vlastní databázi: administrátoři Home Assistantu mají vždy <code>xomtra.Admin</code>, nový účet nemá žádnou roli a kdokoli další se dovnitř dostane, až mu ji administrátor přidělí na stránce administrace <b>Přístup</b>. Lidi xomtra rozpoznává podle neměnného ID jejich účtu, nikdy podle jména nebo e-mailové adresy, které se mohou změnit.",
-        "V domácí síti dostane každé zařízení osobní token, který vytvoříte na stránce administrace <b>MCP Tokeny</b>. Token se zobrazí jen jednou; xomtra si ukládá jen jeho otisk, nikoli token samotný. Stejně jako dlouhodobý token v Home Assistantu patří token tomu, kdo ho vytvořil, a má jeho roli; administrátor ho může omezit na <code>xomtra.Reader</code>. Když se člověku změní role nebo přijde o přístup, jeho tokeny se tomu do 30 sekund přizpůsobí. Své tokeny může zrušit každý, administrátor jakýkoli.",
-        "Z internetu se Claude připojuje přes váš účet Home Assistantu, ve výchozím stavu jen s dvoufázovým ověřením. Před přihlášením xomtra vždy zobrazí stránku se souhlasem, na které je uvedený název klienta. Odkaz od cizího člověka tak k vašemu domu nemůže připojit jeho Claude.",
-        "Hned po přihlášení xomtra odvolá token Home Assistantu, který dostala, a dál používá vlastní relaci, ve výchozím stavu platnou 180 dní. Claude dostává přístupové tokeny s platností nejvýš 60 minut; každou jejich obnovu xomtra ověří proti této relaci a roli daného člověka, nikdy přes Home Assistant. Na stránce <b>Přístup</b> tlačítko <b>Odpojit</b> ukončí přihlášení do minuty a <b>Odpojit všude</b> ukončí všechny relace daného člověka včetně přihlášení do administrace.",
-        "Pokud xomtra čte Home Assistant administrátorským tokenem, načítá každých 5 minut seznam jeho uživatelů, takže odebraný nebo deaktivovaný uživatel přijde o přístup během několika minut. S tokenem bez administrátorských práv, jak doporučuje návod pro Docker, xomtra tento seznam nevidí. Když proto někoho v Home Assistantu odeberete, klikněte u něj i v xomtře na <b>Odpojit všude</b> a odeberte mu roli.",
-        "Role určují, co AI uvidí. Uživatel s rolí Reader ve výchozím stavu nevidí osoby, polohu, kamery, zámky, alarmy ani volný text v atributech; to vše se odfiltruje už v databázi, ještě než vznikne jakákoli odpověď. Administrátor může tento seznam upravit na stránce <b>Co Reader nevidí</b> a xomtra zaznamená, kdo ho změnil a proč.",
-        "MCP server, tedy část, se kterou komunikuje AI, nemá token Home Assistantu ani klíč k uloženému tokenu. Ani útočník, který by ho převzal, tak nemůže ovládat váš dům. S Home Assistantem komunikuje jen načítání dat a administrace, a to výhradně ke čtení. Výjimkou je doplněk: v něm vše běží v jednom kontejneru a sdílí token Supervisoru, a proto je jeho MCP port určený jen pro vaši vlastní síť."
+        "Home Assistant, případně Microsoft Entra ID, pokud jej používáte, pouze ověřuje identitu přihlašujícího se uživatele. Oprávnění přiděluje xomtra a ukládá je ve vlastní databázi.",
+        "Administrátoři Home Assistantu mají vždy roli <code>xomtra.Admin</code>. Nově vytvořený účet nemá žádnou roli a další oprávnění získá až po přiřazení administrátorem na stránce <b>Přístup</b>.",
+        "xomtra identifikuje uživatele podle jejich interního identifikátoru účtu, nikoli podle jména nebo e-mailové adresy, které se mohou změnit.",
+        "<b>MCP tokeny.</b> V domácí síti získává každé zařízení vlastní token vytvořený na stránce <b>MCP Tokeny</b>. Token se zobrazí pouze jednou. xomtra ukládá pouze jeho kryptografický otisk, nikoli samotnou hodnotu tokenu.",
+        "Token přebírá oprávnění uživatele, který jej vytvořil. Administrátor jej může omezit například pouze na roli <code>xomtra.Reader</code>. Změna role nebo ztráta oprávnění se do všech vydaných tokenů promítne do 30 sekund. Každý uživatel může své tokeny zrušit, administrátor může zrušit kterýkoli token.",
+        "<b>Přístup z internetu.</b> Při připojení například z Claude.ai probíhá přihlášení přes váš účet Home Assistantu. Ve výchozím nastavení vyžaduje dvoufázové ověření. Před udělením přístupu xomtra vždy zobrazí stránku se souhlasem, která jasně uvádí identitu klientské aplikace. Cizí aplikace tak nemůže získat přístup bez vašeho vědomého potvrzení.",
+        "Po dokončení přihlášení xomtra zneplatní přidělený token Home Assistantu a dále pracuje pouze s vlastní relací, která je ve výchozím nastavení platná 180 dní. Claude dostává přístupové tokeny s maximální platností 60 minut. Každé obnovení tokenu xomtra ověřuje vůči své vlastní relaci a aktuální roli uživatele.",
+        "Na stránce <b>Přístup</b> tlačítko <b>Odpojit</b> ukončí relaci do jedné minuty a tlačítko <b>Odpojit všude</b> ukončí všechny aktivní relace daného uživatele včetně administrace.",
+        "<b>Změny uživatelů.</b> Pokud xomtra používá administrátorský token Home Assistantu, každých pět minut synchronizuje seznam uživatelů. Odebraný nebo deaktivovaný uživatel tak ztratí přístup nejpozději do pěti minut.",
+        "Pokud xomtra běží s neadministrátorským účtem, jak doporučuje návod pro Docker, seznam uživatelů nevidí. V takovém případě je při odebrání uživatele potřeba také použít <b>Odpojit všude</b> a současně odebrat jeho roli v xomtře.",
+        "<b>Omezení dat podle rolí.</b> Role určují, která data jsou dostupná AI. Uživatel s rolí Reader ve výchozím stavu nevidí osoby, polohu, kamery, zámky, alarmy ani volné textové atributy. Tato data jsou odfiltrována již na úrovni databáze před vytvořením jakékoli odpovědi.",
+        "Administrátor může seznam upravit na stránce <b>Co Reader nevidí</b>. Každá změna se zapisuje do auditu včetně informace o tom, kdo ji provedl a proč.",
+        "<b>Oddělení MCP serveru.</b> MCP server, tedy část, se kterou komunikuje AI, nemá přístup k tokenu Home Assistantu ani ke klíčům potřebným pro jeho dešifrování. Jeho kompromitace proto sama o sobě neumožňuje ovládání zařízení přes Home Assistant.",
+        "S Home Assistantem komunikují pouze části zajišťující načítání dat a administraci, a to výhradně v režimu read only.",
+        "Výjimkou je doplněk Home Assistantu, kde všechny komponenty sdílejí jeden kontejner a token Supervisoru. Proto je MCP port v této variantě určen výhradně pro důvěryhodnou místní síť."
       ]
     },
     {
       "id": "queries",
-      "h": "Dotazy jen čtou",
+      "h": "Dotazy mohou jen číst",
       "b": [
-        "Když se AI ptá v SQL, hlídají dotaz tři vrstvy. Projde jen jediný čtecí dotaz nad pohledy, které role smí používat. Databáze je otevřená read only, bez přístupu k souborům a k síti. A samotné pohledy už vynechávají vše, co role vidět nesmí.",
-        "Každé volání se zaznamená: kdo se ptal, na co a zda to bylo povolené. Pokud záznam nejde uložit, AI dostane místo dat chybu."
+        "Pokud AI používá SQL dotazy, každý z nich prochází třemi vrstvami ochrany:",
+        {
+          "ul": [
+            "Je povolen pouze jeden čtecí dotaz.",
+            "Databáze je otevřena v režimu read only bez přístupu k síti a souborovému systému.",
+            "Dotazuje se pouze na pohledy, které již respektují omezení daná rolí uživatele."
+          ]
+        },
+        "Každé volání se zapisuje do auditu:",
+        {
+          "ul": [
+            "kdo dotaz provedl,",
+            "na jaká data se ptal,",
+            "zda byl dotaz povolen."
+          ]
+        },
+        "Pokud auditní záznam nelze uložit, požadavek je zamítnut a AI obdrží chybovou odpověď."
       ]
     },
     {
       "id": "admin",
-      "h": "Administrace",
+      "h": "Stránka administrace",
       "b": [
-        "Do administrace se přihlásíte účtem Home Assistantu nebo přes Microsoft Entra ID, v doplňku přímo z Home Assistantu. Po přihlášení xomtra token Home Assistantu, který dostala, odvolá, takže si od přihlášeného člověka žádný token Home Assistantu neponechává. Relace je uložená v databázi xomtry: odhlášením skončí a změna role platí od dalšího kliknutí.",
-        "U každé stránky je určeno, které role ji smějí otevřít, a server to ověřuje u každého požadavku. Uživatel s rolí Reader vidí jen své MCP tokeny a návod k připojení klientů; cokoli dalšího server odmítne a zapíše do auditu.",
-        "Nová instalace se poprvé otevírá odkazem pro nastavení, který lze použít jen jednou a platí nejvýš 24 hodin. Vytvořit ho může jen ten, kdo smí na serveru spustit příkaz.",
-        "Ve výchozím stavu je administrace dostupná jen z místní sítě, v doplňku jen přes Home Assistant. Nic nenačítá z cizích webů a každý formulář je chráněný proti podvrženým požadavkům."
+        "Do administrace se přihlásíte účtem Home Assistantu, případně přes Microsoft Entra ID. V doplňku Home Assistantu probíhá přihlášení přímo z prostředí Home Assistantu.",
+        "Po přihlášení xomtra zneplatní získaný token Home Assistantu a dále používá vlastní relaci uloženou ve své databázi. Odhlášení relaci ukončí a změna oprávnění se projeví při následujícím požadavku.",
+        "Každá stránka má definované role, které ji smějí otevřít. Server toto oprávnění ověřuje při každém požadavku. Čtenář vidí pouze své MCP tokeny a návody k připojení klientů. Ostatní požadavky server odmítne a zaznamená do auditu.",
+        "Počáteční konfigurace probíhá prostřednictvím jednorázového nastavovacího odkazu platného maximálně 24 hodin. Vytvořit jej může pouze uživatel, který má oprávnění spouštět příkazy na serveru.",
+        "Ve výchozím stavu administrace odpovídá pouze z místní sítě, v doplňku Home Assistantu pouze přes Home Assistant. Nenačítá externí skripty ani obsah třetích stran a všechny formuláře jsou chráněny proti podvrženým požadavkům."
       ]
     },
     {
       "id": "network",
-      "h": "V domácí síti, nebo opatrně z internetu",
+      "h": "V domácí síti, nebo opatrně na internetu",
       "b": [
         {
           "ul": [
-            "<b>Doplněk Home Assistantu:</b> port MCP slouží klientům v místní síti (Claude Desktop, Claude Code a další). Komunikace jde přes nešifrované HTTP, proto ho používejte jen v síti, které důvěřujete; není určený k tomu, aby byl dostupný z internetu.",
-            "<b>Docker:</b> HTTPS v domácí síti s vlastní místní certifikační autoritou xomtry.",
-            "<b>Přístup z internetu</b> (pro Claude.ai): xomtra běží za Caddy s certifikátem Let's Encrypt. Odkudkoli jsou dostupné jen přihlašovací stránky; datová rozhraní odpovídají jen na požadavky ze zveřejněných adres Claude. Přihlašujete se účtem Home Assistantu, nebo přes Microsoft Entra ID, pokud ho zvolíte."
+            "<b>Doplněk Home Assistantu:</b> MCP port je určen pro klienty v místní síti, například Claude Desktop nebo Claude Code. Komunikace probíhá přes nešifrované HTTP, proto je určena pouze pro důvěryhodnou místní síť. Není navržena pro přímé vystavení do internetu.",
+            "<b>Docker:</b> komunikace v domácí síti probíhá přes HTTPS s vlastní lokální certifikační autoritou xomtry.",
+            "<b>Přístup z internetu</b> (pro Claude.ai): xomtra je provozována za reverzní proxy Caddy s certifikáty Let's Encrypt. Z internetu jsou dostupné pouze přihlašovací stránky. Datová rozhraní odpovídají pouze na zveřejněné adresy Claude. Přihlášení probíhá pomocí účtu Home Assistantu nebo přes Microsoft Entra ID, pokud jej používáte."
           ]
         }
       ]
     },
     {
       "id": "build",
-      "h": "Sestaveno veřejně a podepsáno",
+      "h": "Stavěno veřejně, podepsáno",
       "b": [
-        "Obrazy pro vydání sestavuje výhradně GitHub Actions z veřejného kódu, prověří je na známé zranitelnosti a podepíše nástrojem cosign. Můžete si tak ověřit, že obraz pochází z repozitáře xomtry. Vydání obsahuje přesně ty obrazy, které prošly testy. Commity i tagy vydání jsou podepsané.",
-        "Klíče a hesla se generují při instalaci přímo na vašem stroji; kód neobsahuje žádná výchozí tajemství. Služby běží bez práv roota a se souborovým systémem v režimu read only."
+        "Produkční obrazy vytváří GitHub Actions přímo z veřejného zdrojového kódu. Před vydáním automaticky procházejí:",
+        {
+          "ul": [
+            "testy,",
+            "kontrolou známých zranitelností,",
+            "digitálním podepsáním pomocí nástroje cosign."
+          ]
+        },
+        "Je tak možné ověřit jejich původ i integritu. Do vydání se dostávají pouze obrazy, které úspěšně prošly všemi kontrolami. Commity i vydané tagy jsou podepsané.",
+        "Klíče a hesla se generují až při instalaci na vašem vlastním stroji. Zdrojový kód neobsahuje žádná výchozí tajemství. Služby standardně neběží s oprávněními uživatele root a používají souborový systém v režimu read only."
       ]
     },
     {
       "id": "data",
       "h": "Vaše data a vaše AI",
       "b": [
-        "Historie zůstává na stroji, kde xomtra běží, a xomtra sama ji nikam neposílá. To, co si váš AI klient pro odpověď vyžádá, odchází k jeho poskytovateli pod vaším vlastním účtem a podle podmínek tohoto poskytovatele. Co si může vyžádat, určují role a štítky.",
-        "xomtra váže svá data na jednu konkrétní instanci Home Assistantu. Pokud spojení vede na jinou, třeba po přeinstalaci Home Assistantu, xomtra z ní nic nezapíše, dokud administrátor nerozhodne na stránce <b>Instance HA</b>: buď data ponechat a opravit spojení, nebo je smazat a začít znovu s novou instancí.",
-        "xomtra dává AI také mantinely pro odpovědi. Vždy platí pevné jádro: jen hodnoty načtené z xomtry; žádné závěry o přítomnosti, spánku nebo zdraví konkrétního člověka, pokud se na ně sami nezeptáte; žádné vtipy o haváriích ani o ohrožení života a zdraví; a nic diskriminačního, politického ani náboženského. K jádru se přidává sada pokynů pro odpovědi, kterou zvolíte na stránce administrace <b>MCP Setup</b>. Sady jsou uložené na vašem stroji, měnit je smějí jen administrátoři a z xomtra.com nepřichází žádný text určený modelu. Mantinely model usměrňují, nejsou to ale bezpečnostní hranice."
+        "Historie zůstává na stroji, na kterém xomtra běží. xomtra sama data žádnému externímu systému nepředává.",
+        "Pokud si AI klient vyžádá data potřebná k odpovědi, jsou odeslána poskytovateli AI pod vaším vlastním účtem a podle jeho podmínek použití. Rozsah dat, která lze získat, určují role a štítky nastavené v xomtře.",
+        "<b>Vazba na konkrétní Home Assistant.</b> xomtra váže svá data ke konkrétní instanci Home Assistantu. Pokud se připojená instance Home Assistantu změní, například po přeinstalaci, xomtra nová data nezačne zapisovat automaticky. Administrátor musí na stránce <b>Instance HA</b> rozhodnout, zda:",
+        {
+          "ul": [
+            "zachová stávající data a opraví připojení,",
+            "nebo stávající data odstraní a zahájí sběr z nové instance."
+          ]
+        },
+        "<b>Mantinely pro AI odpovědi.</b> xomtra poskytuje AI také sadu pravidel pro odpovědi. Vždy platí pevné jádro:",
+        {
+          "ul": [
+            "odpovědi vycházejí pouze z dat dostupných v xomtře,",
+            "systém není určen k vyhodnocování zdravotního stavu osob,",
+            "závěry o přítomnosti nebo spánku osob uvádí pouze tehdy, pokud o ně uživatel výslovně požádá,",
+            "odpovědi nesmějí zlehčovat situace související s ohrožením života, zdraví nebo majetku,",
+            "odpovědi nemají vytvářet diskriminační, politický ani náboženský obsah."
+          ]
+        },
+        "K tomu se přidává sada pokynů zvolená administrátorem na stránce <b>MCP Setup</b>. Tyto pokyny jsou uložené pouze na vašem stroji, měnit je mohou jen administrátoři a z xomtra.com nepřichází žádný obsah určený pro model.",
+        {
+          "note": "Mantinely určují očekávané chování modelu. Nepředstavují však samostatnou bezpečnostní vrstvu."
+        }
       ]
     }
   ],
