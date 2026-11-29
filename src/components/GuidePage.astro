@@ -3,7 +3,7 @@
 import Base from "../layouts/Base.astro";
 import MyHaBadge from "./MyHaBadge.astro";
 import { REPO, SITE, guidePath, pathFor, type Lang } from "../config";
-import { T, G, CODE, GUIDES, stripTags, type Block, type Guide, type GuideSlug } from "../i18n";
+import { T, G, CODE, stripTags, type Block, type Guide, type GuideSlug } from "../i18n";
 
 interface Props { lang: Lang; slug: GuideSlug }
 const { lang, slug } = Astro.props;
@@ -18,7 +18,11 @@ const DOCS: Record<GuideSlug, string> = {
 // Links between guides are written as {docker} / {home-assistant} / {internet} in the texts.
 const html = (s: string) => s.replace(/\{(docker|home-assistant|internet)\}/g, (_, k) => guidePath(lang, k));
 const kind = (b: Block) => (typeof b === "string" ? "p" : Object.keys(b)[0]);
-const others = GUIDES.filter((s) => s !== slug);
+// Access from the internet is an option of the Docker install, not a way to install: it is
+// linked from the Docker guide and its breadcrumb goes through it.
+const INSTALLS: GuideSlug[] = ["home-assistant", "docker"];
+const others = INSTALLS.filter((s) => s !== slug);
+const parent: GuideSlug | null = slug === "internet" ? "docker" : null;
 
 const howto = {
   "@context": "https://schema.org",
@@ -40,13 +44,14 @@ const crumbs = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "xomtra", item: SITE + pathFor(lang) },
     { "@type": "ListItem", position: 2, name: ui.crumb, item: `${SITE}${pathFor(lang)}#install-${lang}` },
-    { "@type": "ListItem", position: 3, name: g.name, item: SITE + guidePath(lang, slug) },
+    ...(parent ? [{ "@type": "ListItem", position: 3, name: G[lang][parent].name, item: SITE + guidePath(lang, parent) }] : []),
+    { "@type": "ListItem", position: parent ? 4 : 3, name: g.name, item: SITE + guidePath(lang, slug) },
   ],
 };
 ---
 <Base lang={lang} title={`${g.title} · xomtra`} description={g.desc} path={(l) => guidePath(l, slug)} ld={[howto, crumbs]}>
 <div class="ghead"><div class="wrap guide">
-  <nav class="crumb" aria-label="Breadcrumb"><a href={pathFor(lang)}>xomtra</a> / <a href={`${pathFor(lang)}#install-${lang}`}>{ui.crumb}</a> / <span>{g.name}</span></nav>
+  <nav class="crumb" aria-label="Breadcrumb"><a href={pathFor(lang)}>xomtra</a> / <a href={`${pathFor(lang)}#install-${lang}`}>{ui.crumb}</a> / {parent && <><a href={guidePath(lang, parent)}>{G[lang][parent].name}</a> / </>}<span>{g.name}</span></nav>
   <h1>{g.title}</h1>
   <p class="lead">{g.lead}</p>
   <dl class="facts">{g.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

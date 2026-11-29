@@ -37,16 +37,11 @@
       {
         "h": "Nainstalujte a spusťte doplněk",
         "b": [
-          "Obnovte obchod, otevřete <b>xomtra</b> a zvolte <b>Instalovat</b>. Supervisor stáhne podepsaný obraz pro váš systém. Nechte zapnuté <b>Spustit při startu</b> a <b>Watchdog</b> a zvolte <b>Spustit</b>.",
-          "První start vytvoří databázi doplňku a všechny interní klíče v jeho vlastní datové složce; trvá asi minutu. Žádné heslo nemusíte zadávat. Pak xomtra na pozadí načte historii, kterou Home Assistant ještě drží."
-        ]
-      },
-      {
-        "h": "Nastavte adresu MCP",
-        "b": [
-          "MCP klienti se k xomtře připojují na portu 8000 hostitele Home Assistantu. Na kartě <b>Konfigurace</b> nastavte <code>mcp_url</code> na adresu, kterou vaše počítače používají pro Home Assistant, například:",
+          "Obnovte obchod, otevřete <b>xomtra</b> a zvolte <b>Instalovat</b>. Supervisor stáhne podepsaný obraz pro váš systém. Nechte zapnuté <b>Spustit při startu</b> a <b>Watchdog</b>.",
+          "Před spuštěním můžete na kartě <b>Konfigurace</b> nastavit <code>mcp_url</code>, adresu, na které MCP klienti dosáhnou xomtru (port 8000 hostitele Home Assistantu). Zobrazuje se u každého nového tokenu, například:",
           {"code": "ha_mcpurl"},
-          "Volba je nepovinná: bez ní administrace použije adresu, na které jste otevřeli Home Assistant. Zobrazuje se u každého nového tokenu, takže ji stačí nastavit jednou a pokyny budou vždy správné. Uložte a doplněk restartujte."
+          "Volba je nepovinná: bez ní administrace použije adresu, na které jste otevřeli Home Assistant. Pak zvolte <b>Spustit</b>.",
+          "První start vytvoří databázi doplňku a všechny interní klíče v jeho vlastní datové složce; trvá asi minutu. Žádné heslo nemusíte zadávat. Pak xomtra na pozadí načte historii, kterou Home Assistant ještě drží."
         ]
       },
       {
@@ -71,7 +66,7 @@
         ]
       },
       {
-        "h": "Zvolte, jak xomtra odpovídá",
+        "h": "Volitelně: Zvolte, jak xomtra odpovídá",
         "b": [
           "Na stránce administrace <b>MCP Setup</b> zvolíte mantinely pro odpovědi vašeho asistenta. Sada <b>Výchozí</b> nejdřív hledá relevantní data, začíná odpovědí, kterou pak doloží grafem nebo tabulkou, a mluví přátelským tónem. <b>Věcná</b> odpovídá co nejstručněji a kteroukoli sadu můžete zkopírovat a napsat si vlastní. Nad každou sadou vždy platí pevné jádro: jen hodnoty načtené z xomtry, žádné závěry o přítomnosti, spánku nebo zdraví konkrétního člověka, pokud se nezeptáte, a žádné vtipy o haváriích a ohrožení života a zdraví. Změna platí do 30 sekund, bez restartu."
         ]
@@ -80,7 +75,7 @@
         "h": "Zálohy a aktualizace",
         "b": [
           "Zálohy Home Assistantu obsahují tokeny, nastavení, sady odpovědí a odmítnuté nálezy xomtry, ale ne lake s historií (desítky GB). Po obnově xomtra založí nový lake, znovu načte historii tak daleko do minulosti, jak ji Home Assistant ještě drží, a nálezy spočítá znovu.",
-          "Nové verze se v Home Assistantu objeví jako aktualizace doplňku. Před aktualizací si přečtěte poznámky k vydání: před verzí 1.0 může vedlejší verze měnit nastavení."
+          "Nové verze se v Home Assistantu objeví jako aktualizace doplňku. Před aktualizací si přečtěte poznámky k vydání a v dialogu aktualizace nechte zapnutou zálohu: nová verze může převést databázi na nové schéma a starší verze ji pak nepřečte, takže cesta zpět vede jen přes tuto zálohu."
         ]
       }
     ]
@@ -119,11 +114,11 @@
         ]
       },
       {
-        "h": "Připněte obrazy",
+        "h": "Připravte soubor .env",
         "b": [
           "Žádná hesla nevyplňujete: interní hesla a klíče si xomtra při prvním spuštění vygeneruje sama. Jediný soubor, který vytvoříte, je <code>.env</code> s připnutými obrazy:",
           {"code": "dk_pin_new"},
-          "Volitelně: pokud chcete xomtru otevírat pod jménem místo adresy v LAN, přidejte ho teď, ještě před prvním spuštěním. Jméno musí na tento server ukazovat jen na vašich počítačích (například DNS záznam v routeru), veřejné DNS není potřeba. Později ho můžete změnit a spustit <code>docker compose up -d --force-recreate</code>.",
+          "Volitelně: pokud chcete xomtru otevírat pod jménem místo adresy v LAN, přidejte ho teď, ještě před prvním spuštěním. Jméno musí na tento server ukazovat jen na vašich počítačích (například DNS záznam v routeru), veřejné DNS není potřeba. Bez jména xomtra použije adresu serveru v LAN; v tom případě ji v routeru zarezervujte, aby ji DHCP nezměnil. Jméno můžete později změnit a spustit <code>docker compose up -d --force-recreate</code>.",
           {"code": "dk_host"}
         ]
       },
@@ -131,7 +126,7 @@
         "h": "Spusťte xomtru",
         "b": [
           {"code": "dk_up"},
-          "Při prvním spuštění jednorázová služba <code>secrets-init</code> vygeneruje všechna interní hesla a klíče do Docker volume <code>secrets</code> a zjistí adresu tohoto serveru ve vaší LAN; administrace pak běží na <code>https://&lt;server&gt;/admin/</code> (samotné <code>https://&lt;server&gt;/</code> žádná stránka není). Poprvé ji otevřete odkazem pro nastavení v kroku <b>Připojte Home Assistant</b>. Během pár minut by všechny služby měly být <code>running</code> nebo <code>healthy</code>. Samotné <code>docker compose up -d</code> jednorázový odkaz pro nastavení nevypíše; vypíše ho poslední příkaz (použijete ho v kroku <b>Připojte Home Assistant</b>)."
+          "Při prvním spuštění jednorázová služba <code>secrets-init</code> vygeneruje všechna interní hesla a klíče do Docker volume <code>secrets</code> a zjistí adresu tohoto serveru ve vaší LAN. Během pár minut by všechny služby měly být <code>running</code> nebo <code>healthy</code>. Administrace pak běží na <code>https://&lt;server&gt;/admin/</code> (samotné <code>https://&lt;server&gt;/</code> žádná stránka není); poprvé ji otevřete odkazem pro nastavení v kroku <b>Připojte Home Assistant</b>."
         ]
       },
       {
@@ -145,19 +140,8 @@
         "b": [
           "Dokud Home Assistant není připojený, vypíše tento příkaz jednorázový odkaz na nastavení (najdete ho i v logu služby admin):",
           {"code": "dk_setup"},
-          "Otevřete odkaz v prohlížeči ve vaší LAN (prohlížeč varuje kvůli certifikátu, to je v pořádku, viz další krok). Zadejte adresu Home Assistantu, jak ji vidí tento server, například <code>http://192.168.1.10:8123</code>, a token z předchozího kroku.",
+          "Otevřete odkaz v prohlížeči ve vaší LAN (prohlížeč varuje kvůli certifikátu, to je v pořádku). Zadejte adresu Home Assistantu, jak ji vidí tento server, například <code>http://192.168.1.10:8123</code>, a token z předchozího kroku.",
           "xomtra spojení před uložením ověří a token uloží zašifrovaný ve své databázi, ne do souboru. Odkaz platí jen jednou a nejvýš 24 hodin (nový vypíše tentýž příkaz); historie z Home Assistantu se pak načítá na pozadí. Adresu nebo token můžete později změnit v administraci na stránce <b>Přehled</b>."
-        ]
-      },
-      {
-        "h": "Důvěřujte certifikátu serveru",
-        "b": [
-          "Caddy vystaví certifikát pro váš server z vlastní místní certifikační autority. Jednou si stáhněte její certifikát z <code>https://&lt;server&gt;/xomtra-ca.crt</code> (prohlížeč poprvé varuje, to je v pořádku) a porovnejte jeho otisk s otiskem na serveru:",
-          {"code": "dk_ca"},
-          "Na vašem počítači musí stažený soubor ukázat stejný otisk:",
-          {"code": "dk_ca_local"},
-          "<b>Claude Desktop tu nic nepotřebuje</b>: rozšíření z administrace certifikát už nese. <b>Pro Claude Code je to nutné</b> (a pro Claude Desktop s rozšířením odjinud než z administrace): na rozdíl od prohlížeče varování přeskočit neumí a skončí chybou <code>unable to get local issuer certificate</code>. Spouštějte Claude Code s <code>NODE_EXTRA_CA_CERTS=/cesta/k/xomtra-ca.crt</code> (doporučeno, systém se nemění), nebo certifikátu důvěřujte v celém počítači:",
-          {"code": "dk_trust"}
         ]
       },
       {
@@ -165,13 +149,24 @@
         "b": [
           "Otevřete <code>https://&lt;server&gt;/admin/</code>, přihlaste se jako administrátor Home Assistantu a přejděte na <b>MCP Tokeny</b>. Vystavte jeden token pro každé zařízení (pro většinu <code>xomtra.Reader</code>, token s vaší rolí <code>xomtra.Admin</code> jen na vlastním zařízení); zobrazí se <b>jen jednou</b>. Další lidé z domácnosti se mohou přihlásit vlastním účtem Home Assistantu, jakmile jim na stránce <b>Přístup</b> přidělíte roli, a vystavit si vlastní tokeny.",
           "<b>Claude Desktop:</b> po vystavení tokenu klikněte na <b>Stáhnout pro Claude Desktop</b> (je i na stránce <b>Připojení klientů</b>), otevřete <code>xomtra.mcpb</code>, vložte token a nainstalujte. Soubor je udělaný pro váš server: adresa i certifikát jsou vyplněné a rozšíření důvěřuje jen tomuto certifikátu, takže do počítače není potřeba nic importovat. Token v souboru není, Claude Desktop si ho uloží jako tajný údaj.",
-          "<b>Claude Code</b> (pokud certifikát není v úložišti důvěryhodných certifikátů, spouštějte Claude Code s <code>NODE_EXTRA_CA_CERTS=/cesta/k/xomtra-ca.crt</code>):",
-          {"code": "dk_claude_code"},
-          {"note": "Claude na webu a v mobilních aplikacích se připojuje ze serverů Anthropicu a do vaší LAN nedosáhne. Pro něj přepněte instalaci na <a href=\"{internet}\">přístup z internetu</a>: pokročilé nastavení s vlastní doménou a přesměrováním portu, které nahradí osobní tokeny."}
+          "<b>Claude Code</b> musí certifikátu serveru důvěřovat: na rozdíl od prohlížeče varování přeskočit neumí a skončí chybou <code>unable to get local issuer certificate</code>. Caddy vystaví certifikát z vlastní místní certifikační autority. Jednou si stáhněte její certifikát z <code>https://&lt;server&gt;/xomtra-ca.crt</code> a porovnejte jeho otisk s otiskem na serveru:",
+          {"code": "dk_ca"},
+          "Na vašem počítači musí stažený soubor ukázat stejný otisk:",
+          {"code": "dk_ca_local"},
+          "Pak Claude Code spouštějte s <code>NODE_EXTRA_CA_CERTS=/cesta/k/xomtra-ca.crt</code> (doporučeno, systém se nemění), nebo certifikátu důvěřujte v celém počítači (platí i pro Claude Desktop s rozšířením odjinud než z administrace):",
+          {"code": "dk_trust"},
+          "Nakonec přidejte server:",
+          {"code": "dk_claude_code"}
         ]
       },
       {
-        "h": "Zvolte, jak xomtra odpovídá",
+        "h": "Volitelně: Přístup z internetu",
+        "b": [
+          "Claude na webu a v mobilních aplikacích se připojuje ze serverů Anthropicu a do vaší LAN nedosáhne. Pro něj přepněte instalaci na <a href=\"{internet}\">přístup z internetu</a>: pokročilé nastavení s vlastní doménou a přesměrováním portu, které nahradí osobní tokeny."
+        ]
+      },
+      {
+        "h": "Volitelně: Zvolte, jak xomtra odpovídá",
         "b": [
           "Na stránce administrace <b>MCP Setup</b> zvolíte mantinely pro odpovědi vašeho asistenta. Sada <b>Výchozí</b> nejdřív hledá relevantní data, začíná odpovědí, kterou pak doloží grafem nebo tabulkou, a mluví přátelským tónem. <b>Věcná</b> odpovídá co nejstručněji a kteroukoli sadu můžete zkopírovat a napsat si vlastní. Nad každou sadou vždy platí pevné jádro: jen hodnoty načtené z xomtry, žádné závěry o přítomnosti, spánku nebo zdraví konkrétního člověka, pokud se nezeptáte, a žádné vtipy o haváriích a ohrožení života a zdraví. Změna platí do 30 sekund, bez restartu."
         ]
@@ -179,13 +174,11 @@
       {
         "h": "Aktualizace",
         "b": [
-          "Nejdřív si přečtěte poznámky k vydáním mezi vaší a novou verzí. Pak v <code>xomtra/deploy/compose</code> nastavte <code>VERSION</code> jako v kroku 2 a spusťte:",
+          "Přečtěte si poznámky k vydáním mezi vaší a novou verzí a zazálohujte xomtru (studená záloha podle <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">dokumentace záloh</a> stačí). Pak v <code>xomtra/deploy/compose</code> zjistěte novou verzi stejně jako v kroku 2:",
+          {"code": "dk_version"},
+          "Stáhněte a ověřte nové vydání, rozbalte ho přes staré (váš <code>.env</code> v archivu není a zůstane), nahraďte piny obrazů a spusťte. Poslední příkaz musí u služeb xomtry ukázat novou verzi:",
           {"code": "dk_upgrade"},
-          "Připněte nové obrazy a restartujte:",
-          {"code": "dk_pin"},
-          {"code": "dk_pull"},
-          "Hesla a klíče zůstávají v Docker volume <code>secrets</code>. Instalace z doby před verzí 0.7.0 je má ještě v <code>.env</code>; první spuštění nové verze je převezme automaticky a pak je z <code>.env</code> můžete smazat.",
-          "Návrat zpět: stejně rozbalte archiv předchozí verze, obnovte zálohu <code>.env</code> a spusťte <code>docker compose up -d</code>. Stroj nebo Docker volumes pravidelně zálohujte: drží celou historii a bez volume <code>secrets</code> data nepřečtete."
+          "Cesta zpět: nová verze může převést databáze na nové schéma a starší verze je pak odmítne. Pro návrat obnovte zálohu pořízenou před aktualizací (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">postup obnovy</a>), rozbalte archiv předchozí verze a vraťte <code>.env</code> ze zálohy <code>.env.bak-…</code>."
         ]
       },
       {
@@ -213,18 +206,14 @@
     "facts": [["Čas", "asi 30 minut"], ["Potřebujete", "vlastní doménu v Cloudflare, port 443"], ["Přístup", "claude.ai, přihlášení přes Home Assistant"]],
     "steps": [
       {
-        "h": "Rozhodněte, jestli ho potřebujete",
+        "h": "Než začnete",
         "b": [
           {"ul": [
             "<b>Vždy jen jeden režim přístupu.</b> xomtra běží buď s lokálním přístupem (osobní tokeny, jen LAN), nebo s přístupem z internetu (claude.ai, přihlášení OAuth). MCP server ověřuje volající jedním způsobem a Caddy má jednu konfiguraci, takže osobní tokeny z internetu nikdy neprojdou.",
             "<b>Osobní tokeny přestanou fungovat.</b> Claude Desktop s rozšířením a Claude Code ztratí spojení; v Claude Desktop pak použijte konektor z claude.ai. Vystavené tokeny zůstanou uložené a po návratu zase fungují.",
             "<b>Přepíná se v <code>.env</code></b>, ne v administraci, a pak <code>docker compose up -d --force-recreate</code>. Data, nastavení i připojení k Home Assistantu zůstanou."
-          ]}
-        ]
-      },
-      {
-        "h": "Zkontrolujte požadavky",
-        "b": [
+          ]},
+          "Potřebujete:",
           {"ul": [
             "Funkční instalace podle návodu <a href=\"{docker}\">Docker Compose</a> s připojeným Home Assistantem. Začněte lokálně, ověřte, že funguje, a pak přepněte.",
             "<b>Vlastní doména s DNS v Cloudflare</b> (stačí bezplatný tarif) a záznam A, např. <code>xomtra.example.org</code>, na veřejnou IPv4 adresu vaší domácnosti, <b>DNS only</b> (šedý mráček). Dynamická adresa potřebuje DDNS; CGNAT nefunguje.",
