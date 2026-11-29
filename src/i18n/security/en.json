@@ -131,8 +131,7 @@
         {
           "ul": [
             "answers are based only on data available in xomtra,",
-            "the system is not meant for assessing anyone's health,",
-            "conclusions about a person's presence or sleep are given only when the user explicitly asks for them,",
+            "conclusions about a person's presence, sleep or health are given only when the user explicitly asks for them,",
             "answers must not make light of situations that threaten life, health or property,",
             "answers are not to produce discriminatory, political or religious content."
           ]

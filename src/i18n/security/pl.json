@@ -131,8 +131,7 @@
         {
           "ul": [
             "odpowiedzi opierają się wyłącznie na danych dostępnych w xomtrze,",
-            "system nie służy do oceny stanu zdrowia osób,",
-            "wnioski o obecności lub śnie osób są podawane tylko wtedy, gdy użytkownik wyraźnie o nie poprosi,",
+            "wnioski o obecności, śnie lub stanie zdrowia osób są podawane tylko wtedy, gdy użytkownik wyraźnie o nie poprosi,",
             "odpowiedzi nie mogą bagatelizować sytuacji związanych z zagrożeniem życia, zdrowia lub mienia,",
             "odpowiedzi nie powinny tworzyć treści dyskryminujących, politycznych ani religijnych."
           ]
@@ -145,5 +144,5 @@
     }
   ],
   "docs": "Zasady bezpieczeństwa w kodzie, na GitHubie",
-  "help": "Znalazłeś podatność? Zgłoś ją poufnie przez GitHub (Security → Report a vulnerability), nie w publicznym issue. Inne pytania: support@xomtra.com."
+  "help": "Masz informację o podatności? Zgłoś ją poufnie przez GitHub (Security → Report a vulnerability), nie w publicznym issue. Inne pytania: support@xomtra.com."
 }
