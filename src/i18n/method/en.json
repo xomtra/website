@@ -37,7 +37,7 @@
       ],
       [
         "Store",
-        "your own data lake",
+        "your own Data Lake",
         "years, compressed"
       ],
       [
@@ -92,9 +92,9 @@
     },
     {
       "id": "store",
-      "h": "Years of history, in a data lake of its own",
+      "h": "Years of history, in a Data Lake of its own",
       "b": [
-        "The data are stored in a data lake on your disk, as compressed column files with a lightweight catalog (DuckLake).",
+        "The data are stored in a Data Lake on your disk, as compressed column files with a lightweight catalog (DuckLake).",
         "Your Home Assistant database stays unchanged and does not grow because of the long-term history. The history can therefore reach back years, not just a few days or weeks."
       ]
     },
@@ -117,7 +117,7 @@
     },
     {
       "id": "relations",
-      "h": "What is related, and not by chance",
+      "h": "What is related, and not just by chance",
       "fig": "struct",
       "b": [
         "xomtra compares pairs of time series, including with a time shift. For example, the heating may start now, while the temperature in the room rises only a few hours later.",
@@ -167,7 +167,7 @@
         "Trivial findings, for example the expected link between solar production and sunshine, stay hidden by default.",
         "Every Monday morning xomtra saves an overview of the past week, so you can ask what is new, what has disappeared or what was unusual.",
         "Your AI assistant reads the findings over MCP with the same read only tools as any other question and turns them into plain language.",
-        "Its answers follow xomtra's rules: a fixed core that, for example, does not assess anyone's health and gives conclusions about a person's presence only when the user explicitly asks for them, and a set of instructions that can be configured on the admin page."
+        "Its answers follow xomtra's rules: a fixed core that, for example, gives conclusions about a person's presence or health only when the user explicitly asks for them, and a set of instructions that can be configured on the admin page."
       ]
     },
     {
@@ -201,7 +201,7 @@
       "h": "Tested by the scientific method",
       "b": [
         "Every change to the analysis algorithms goes through measurement and verification before a release. We publish the results, including the areas that do not yet meet the target values.",
-        "In public data, false relations between different homes are rare. In synthetic homes, xomtra reliably finds strong known relations. Small homes, homes without assigned areas and homes without a presence entity still show more false relations than the target value, and part of the moderately strong anomalies may go undetected.",
+        "In public data, false relations between different homes are rare. In synthetic homes, xomtra reliably finds strong direct relations. Small homes, homes without assigned areas and homes without a presence entity still show more false relations than the target value, and part of the anomalies, especially moderately strong ones, may go undetected.",
         "We also verify separately how useful the findings are in practice. The evaluation procedure is published in advance; the user ratings themselves are not available yet.",
         "All the measured numbers, the runs that produced them and the criteria a new release has to meet are publicly available in the evaluation document on GitHub.",
         "Tests used:",

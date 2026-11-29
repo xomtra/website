@@ -37,7 +37,7 @@
       ],
       [
         "Zapis",
-        "własny data lake",
+        "własny Data Lake",
         "lata, skompresowane"
       ],
       [
@@ -92,9 +92,9 @@
     },
     {
       "id": "store",
-      "h": "Lata historii we własnym data lake",
+      "h": "Lata historii we własnym Data Lake",
       "b": [
-        "Dane są zapisywane w data lake na Twoim dysku, w postaci skompresowanych plików kolumnowych z lekkim katalogiem (DuckLake).",
+        "Dane są zapisywane w Data Lake na Twoim dysku, w postaci skompresowanych plików kolumnowych z lekkim katalogiem (DuckLake).",
         "Baza danych Home Assistant pozostaje bez zmian i nie rośnie z powodu długoterminowej historii. Historia może więc sięgać lata wstecz, a nie tylko kilka dni czy tygodni."
       ]
     },
@@ -167,7 +167,7 @@
         "Trywialne wnioski, na przykład oczekiwane powiązanie produkcji z fotowoltaiki ze słońcem, domyślnie pozostają ukryte.",
         "W każdy poniedziałek rano xomtra zapisuje przegląd minionego tygodnia. Możesz więc zapytać, co jest nowego, co zniknęło albo co było nietypowe.",
         "Twój asystent AI czyta wnioski przez MCP tymi samymi narzędziami read only co przy każdym innym pytaniu i przekłada je na zrozumiały język.",
-        "Jego odpowiedzi kierują się zasadami xomtry: stałym rdzeniem, który na przykład nie ocenia stanu zdrowia osób, a wnioski o obecności osób podaje tylko wtedy, gdy użytkownik wyraźnie o nie poprosi, oraz zestawem wskazówek, który można ustawić w administracji."
+        "Jego odpowiedzi kierują się zasadami xomtry: stałym rdzeniem, który na przykład wnioski o obecności lub stanie zdrowia osób podaje tylko wtedy, gdy użytkownik wyraźnie o nie poprosi, oraz zestawem wskazówek, który można ustawić w administracji."
       ]
     },
     {
@@ -191,7 +191,7 @@
             "<b>Pomiń niesprawne i niepotrzebne urządzenia.</b> Etykieta <code>xomtra_no_analysis</code> wyłącza encję z analizy, ale dane pozostają dostępne dla pytań. Etykieta <code>xomtra_no_ingest</code> zapobiega też zapisywaniu danych. Etykieta ustawiona na urządzeniu automatycznie obejmuje wszystkie jego obecne i przyszłe encje.",
             "<b>Usuń zdublowane encje.</b> Jeśli jedno urządzenie przychodzi przez dwie integracje, wyłącz jedną z encji w Home Assistant. Ograniczysz w ten sposób liczbę trywialnych wniosków.",
             "<b>Pozwól czujnikom prowadzić długoterminowe statystyki.</b> Czujniki powinny mieć poprawnie ustawioną jednostkę i klasę stanu (<code>measurement</code> lub <code>total</code>). W czujnikach własnych i szablonowych często trzeba te dane uzupełnić.",
-            "<b>Napraw urządzenia, które często znikają.</b> Szeregi z dużą ilością brakujących danych mogą zostać wyłączone z analizy albo prowadzić do mniej wiarygodnych wyników."
+            "<b>Napraw urządzenia, które często tracą połączenie.</b> Szeregi z dużą ilością brakujących danych mogą zostać wyłączone z analizy albo prowadzić do mniej wiarygodnych wyników."
           ]
         }
       ]
@@ -201,7 +201,7 @@
       "h": "Testowane metodą naukową",
       "b": [
         "Każda zmiana algorytmów analizy przechodzi przed wydaniem pomiar i weryfikację. Wyniki publikujemy łącznie z obszarami, które jeszcze nie spełniają wartości docelowych.",
-        "W danych publicznych fałszywe powiązania między różnymi domami są rzadkie. W syntetycznych domach xomtra niezawodnie znajduje silne znane powiązania. Małe domy, domy bez przypisanych obszarów i domy bez encji obecności wciąż wykazują więcej fałszywych powiązań niż wartość docelowa, a część średnio silnych anomalii może pozostać niewykryta.",
+        "W danych publicznych fałszywe powiązania między różnymi domami są rzadkie. W syntetycznych domach xomtra niezawodnie znajduje silne bezpośrednie powiązania. Małe domy, domy bez przypisanych obszarów i domy bez encji obecności wciąż wykazują więcej fałszywych powiązań niż wartość docelowa, a część anomalii, zwłaszcza średnio silnych, może pozostać niewykryta.",
         "Osobno sprawdzamy też praktyczną przydatność wniosków dla użytkowników. Metodyka oceny jest opublikowana z wyprzedzeniem, same oceny użytkowników nie są jeszcze dostępne.",
         "Wszystkie zmierzone liczby, przebiegi, które je dały, oraz kryteria, które musi spełnić nowe wydanie, są publicznie dostępne w dokumencie ewaluacji na GitHubie.",
         "Stosowane testy:",

@@ -28,7 +28,7 @@
       [
         "Home Assistant",
         "toestand, statistieken",
-        "eigen account"
+        "eigen account, read only"
       ],
       [
         "Verzamelen",
@@ -37,7 +37,7 @@
       ],
       [
         "Opslaan",
-        "eigen data lake",
+        "eigen Data Lake",
         "jaren, gecomprimeerd"
       ],
       [
@@ -92,9 +92,9 @@
     },
     {
       "id": "store",
-      "h": "Jaren geschiedenis, in een eigen data lake",
+      "h": "Jaren geschiedenis, in een eigen Data Lake",
       "b": [
-        "De gegevens worden opgeslagen in een data lake op je schijf, als gecomprimeerde kolombestanden met een lichte catalogus (DuckLake).",
+        "De gegevens worden opgeslagen in een Data Lake op je schijf, als gecomprimeerde kolombestanden met een lichte catalogus (DuckLake).",
         "De database van Home Assistant blijft ongewijzigd en groeit niet door de langetermijngeschiedenis. De geschiedenis kan daardoor jaren teruggaan, niet slechts enkele dagen of weken."
       ]
     },
@@ -117,7 +117,7 @@
     },
     {
       "id": "relations",
-      "h": "Wat met elkaar samenhangt, en niet toevallig",
+      "h": "Wat met elkaar samenhangt, en niet alleen toevallig",
       "fig": "struct",
       "b": [
         "xomtra vergelijkt paren tijdreeksen, ook met een tijdverschuiving. De verwarming kan bijvoorbeeld nu aanslaan, terwijl de temperatuur in de kamer pas een paar uur later stijgt.",
@@ -167,7 +167,7 @@
         "Triviale bevindingen, zoals het verwachte verband tussen de opbrengst van zonnepanelen en zonneschijn, blijven standaard verborgen.",
         "Elke maandagochtend slaat xomtra een overzicht van de afgelopen week op. Zo kun je vragen wat er nieuw is, wat er verdwenen is of wat ongewoon was.",
         "Je AI-assistent leest de bevindingen via MCP met dezelfde read only-tools als bij elke andere vraag en zet ze om in begrijpelijke taal.",
-        "Zijn antwoorden volgen de regels van xomtra: een vaste kern die bijvoorbeeld niemands gezondheid beoordeelt en alleen conclusies over iemands aanwezigheid geeft als de gebruiker daar uitdrukkelijk om vraagt, en een set instructies die je op de beheerpagina kunt instellen."
+        "Zijn antwoorden volgen de regels van xomtra: een vaste kern die bijvoorbeeld alleen conclusies over iemands aanwezigheid of gezondheid geeft als de gebruiker daar uitdrukkelijk om vraagt, en een set instructies die je op de beheerpagina kunt instellen."
       ]
     },
     {
@@ -201,7 +201,7 @@
       "h": "Getest volgens de wetenschappelijke methode",
       "b": [
         "Elke wijziging in de analysealgoritmes wordt vóór een release gemeten en gecontroleerd. We publiceren de resultaten, ook voor de onderdelen die de streefwaarden nog niet halen.",
-        "In openbare data zijn valse verbanden tussen verschillende huishoudens zeldzaam. In synthetische huishoudens vindt xomtra sterke bekende verbanden betrouwbaar terug. Kleine huishoudens, huishoudens zonder toegewezen ruimtes en huishoudens zonder aanwezigheidsentiteit laten nog meer valse verbanden zien dan de streefwaarde, en een deel van de middelsterke anomalieën kan onopgemerkt blijven.",
+        "In openbare data zijn valse verbanden tussen verschillende huishoudens zeldzaam. In synthetische huishoudens vindt xomtra sterke directe verbanden betrouwbaar terug. Kleine huishoudens, huishoudens zonder toegewezen ruimtes en huishoudens zonder aanwezigheidsentiteit laten nog meer valse verbanden zien dan de streefwaarde, en een deel van de anomalieën, vooral middelsterke, kan onopgemerkt blijven.",
         "Daarnaast toetsen we apart hoe nuttig de bevindingen in de praktijk zijn voor gebruikers. De beoordelingsmethode is vooraf gepubliceerd; de beoordelingen van gebruikers zelf zijn nog niet beschikbaar.",
         "Alle gemeten cijfers, de runs die ze opleverden en de criteria waaraan een nieuwe release moet voldoen, staan openbaar in het evaluatiedocument op GitHub.",
         "Gebruikte tests:",
