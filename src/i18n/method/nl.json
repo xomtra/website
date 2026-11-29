@@ -3,19 +3,19 @@
   "crumb": "Methode",
   "title": "Hoe xomtra je huis leest",
   "desc": "Statistiek ontworpen voor huizen: hoe xomtra de geschiedenis van Home Assistant omzet in bevindingen die je kunt vertrouwen, wat er voor elke release wordt getest en waar de grenzen liggen.",
-  "lead": "Elke nacht loopt xomtra de geschiedenis van je huis door en zoekt uit wat met elkaar samenhangt, wat ongewoon was en wat blijvend is veranderd. Niet met vaste grenzen per sensor, maar met statistiek die weet hoeveel toevallige overeenkomsten het dagelijks leven in een huis oplevert.",
+  "lead": "Elke nacht loopt xomtra de geschiedenis van je huis door en beoordeelt welke gebeurtenissen met elkaar samenhangen, wat ongewoon was en wat blijvend is veranderd. In plaats van vaste grenzen per sensor gebruikt het statistische methoden die er rekening mee houden hoe vaak vergelijkbare samenvallende gebeurtenissen in een gewoon huishouden door toeval kunnen ontstaan.",
   "facts": [
     [
       "Draait",
-      "elke nacht, op je eigen machine"
+      "elke nacht op je eigen machine"
     ],
     [
       "Leest",
-      "Home Assistant, verandert niets"
+      "Home Assistant, read only"
     ],
     [
       "Methode",
-      "open source, tests gepubliceerd"
+      "open source, testresultaten gepubliceerd"
     ]
   ],
   "illus": "Illustratie, geen echte data",
@@ -27,12 +27,12 @@
     "nodes": [
       [
         "Home Assistant",
-        "states en statistieken",
+        "toestand, statistieken",
         "eigen account"
       ],
       [
         "Verzamelen",
-        "elke wijziging live",
+        "wijzigingen realtime",
         "+ historie uit HA"
       ],
       [
@@ -52,8 +52,8 @@
       ],
       [
         "Je AI",
-        "vraagt in gewone taal",
-        "en legt uit"
+        "vragen in gewone taal",
+        "uitleg via MCP"
       ]
     ]
   },
@@ -85,15 +85,17 @@
       "id": "collect",
       "h": "Elke wijziging, vanaf de eerste dag",
       "b": [
-        "xomtra maakt verbinding met Home Assistant en leest alleen: het roept nooit diensten aan en verandert niets. Het legt elke statuswijziging vast zodra die gebeurt en bewaart de langetermijnstatistieken die Home Assistant al berekent. Bij de eerste start neemt het de geschiedenis over die Home Assistant nog bewaart, en na een verbroken verbinding vult het het ontbrekende stuk zelf aan.",
-        "Entiteiten die niet geanalyseerd mogen worden, geef je in Home Assistant een label. Met een ander label sluit je ze ook uit van opslag."
+        "xomtra maakt verbinding met Home Assistant in read only-modus. Het roept nooit services aan en wijzigt nooit de configuratie of de toestand van apparaten.",
+        "Elke toestandswijziging legt het vast op het moment dat ze plaatsvindt, en het slaat ook de langetermijnstatistieken op die Home Assistant al berekent. Bij de eerste start neemt het de beschikbare geschiedenis uit Home Assistant over, en zodra een verbroken verbinding is hersteld, vult het de ontbrekende gegevens automatisch aan.",
+        "Entiteiten die niet geanalyseerd moeten worden, kun je markeren met het bijbehorende label. Met een apart label voorkom je ook dat ze worden opgeslagen."
       ]
     },
     {
       "id": "store",
       "h": "Jaren geschiedenis, in een eigen data lake",
       "b": [
-        "De data worden opgeslagen in een data lake op je eigen schijf: gecomprimeerde kolombestanden met een kleine catalogus (DuckLake). De database van Home Assistant blijft ongewijzigd en groeit niet, en de geschiedenis kan jaren teruggaan, niet alleen dagen."
+        "De gegevens worden opgeslagen in een data lake op je schijf, als gecomprimeerde kolombestanden met een lichte catalogus (DuckLake).",
+        "De database van Home Assistant blijft ongewijzigd en groeit niet door de langetermijngeschiedenis. De geschiedenis kan daardoor jaren teruggaan, niet slechts enkele dagen of weken."
       ]
     },
     {
@@ -101,8 +103,16 @@
       "h": "Eerst het voor de hand liggende eruit filteren",
       "fig": "prep",
       "b": [
-        "Elke geschikte entiteit wordt één uurreeks: het uurgemiddelde voor metingen, het uurverbruik voor meters en voor schakelaars en binaire sensoren het deel van het uur dat ze aan stonden.",
-        "Het meeste wat er in een huis gebeurt, volgt het tijdstip van de dag en het weer. Daarom filtert xomtra eerst het dag- en weekritme, de invloed van de buitentemperatuur en langzame trends eruit. Wat overblijft, verklaren tijdstip en weer niet, en daar begint het interessant te worden."
+        "Van elke geschikte entiteit wordt één tijdreeks per uur gemaakt:",
+        {
+          "ul": [
+            "bij metingen het uurgemiddelde,",
+            "bij meters het verbruik per uur,",
+            "bij schakelaars en binaire sensoren het deel van het uur dat ze actief waren."
+          ]
+        },
+        "Het meeste wat er in een huishouden gebeurt, hangt samen met het tijdstip, de dag van de week of het weer. Daarom filtert xomtra eerst de vaste dag- en weekritmes, de invloed van de buitentemperatuur en langetermijntrends eruit.",
+        "Wat overblijft, is het deel van de gegevens dat noch de gewone ritmes noch het weer verklaren. Juist daar duiken vaak interessante verbanden en ongewone gebeurtenissen op."
       ]
     },
     {
@@ -110,11 +120,22 @@
       "h": "Wat met elkaar samenhangt, en niet toevallig",
       "fig": "struct",
       "b": [
-        "xomtra vergelijkt elk paar reeksen, ook een paar uur verschoven: de verwarming gaat aan en de kamer wordt pas later warm. Met honderden sensoren zijn dat tienduizenden paren, en sommige lijken puur toevallig met elkaar samen te hangen.",
-        "Daarom leert xomtra uit je eigen data hoe sterk een verband kan zijn dat alleen het toeval oplevert, en het houdt het aandeel valse bevindingen in de hand over alle paren samen, niet per paar.",
-        "Daarna verklaart het wat te verklaren valt: sensoren in één kamer, de aanwezigheid van de bewoners, een derde sensor ertussen, een verborgen gemeenschappelijke oorzaak of één grootheid die twee keer gemeten wordt. Zulke verbanden zijn echt, maar zeggen niets nieuws, dus komen ze na de andere. Bovenaan blijven de verrassende bevindingen.",
+        "xomtra vergelijkt paren tijdreeksen, ook met een tijdverschuiving. De verwarming kan bijvoorbeeld nu aanslaan, terwijl de temperatuur in de kamer pas een paar uur later stijgt.",
+        "Met honderden sensoren ontstaan tienduizenden vergelijkingen, en sommige verbanden kunnen puur toevallig ontstaan.",
+        "Daarom schat xomtra uit je eigen gegevens hoe sterk een statistisch verband door toeval kan zijn, en het houdt het aandeel valse bevindingen onder controle over alle vergelijkingen samen, niet alleen per vergelijking afzonderlijk.",
+        "Vervolgens probeert het de gevonden verbanden te verklaren met bekende factoren, bijvoorbeeld:",
         {
-          "note": "Een correlatie laat zien waar je moet kijken, maar bewijst geen oorzaak. xomtra zegt dat, en je AI-assistent ook."
+          "ul": [
+            "apparaten in dezelfde kamer,",
+            "de aanwezigheid van de bewoners,",
+            "een derde sensor die beide grootheden beïnvloedt,",
+            "een gemeenschappelijke oorzaak,",
+            "één grootheid die op meerdere manieren wordt gemeten."
+          ]
+        },
+        "Zulke verbanden kunnen echt zijn, maar leveren vaak geen nieuwe informatie op. Daarom worden ze gerangschikt na bevindingen met een hogere informatiewaarde.",
+        {
+          "note": "Een correlatie wijst op een mogelijk verband, niet op een bewezen oorzaak. xomtra vermeldt dat, en je AI-assistent antwoordt op dezelfde manier."
         }
       ]
     },
@@ -123,57 +144,74 @@
       "h": "Wat ongewoon is in jouw huis",
       "fig": "anom",
       "b": [
-        "Een tv die op zaterdagavond aanstaat is normaal, om drie uur 's nachts op een dinsdag niet. xomtra vergelijkt elke reeks met wat in je geschiedenis gebruikelijk is voor hetzelfde moment van de week. Apparaten die meestal stilstaan, worden beoordeeld op hun gewone gebruik, niet op hun ruis in rust.",
-        "Ongewone momenten vormen episodes. Een episode wordt alleen gemeld als ze zeldzaam is vergeleken met al je reeksen samen. Een aparte controle zoekt blijvende veranderingen, zoals een koelkast die nu elke dag meer verbruikt. Episodes bij ongewoon weer, uitschieters van één uur en de periode direct na een blijvende verandering worden gemarkeerd, zodat ze de andere bevindingen niet ondersneeuwen."
+        "Een televisie die op zaterdagavond aanstaat, is heel gewoon. Een televisie die op dinsdag om drie uur 's nachts aanstaat, kan ongewoon zijn.",
+        "xomtra vergelijkt elke tijdreeks met wat in jouw geschiedenis gebruikelijk is voor hetzelfde moment van de week. Apparaten die het grootste deel van de tijd uitstaan, beoordeelt het op hun gewone gebruik, niet op hun ruis in rust.",
+        "Ongewone momenten worden samengevoegd tot episodes. Een episode komt alleen bij de bevindingen als ze uitzonderlijk is in vergelijking met alle gevolgde reeksen samen.",
+        "Een aparte controle zoekt ook naar blijvende veranderingen, bijvoorbeeld een koelkast die nu op lange termijn meer energie verbruikt dan vroeger.",
+        "Episodes door extreem weer, kortstondige uitschieters of de periode kort na een vastgestelde blijvende verandering worden gemarkeerd, zodat ze de andere bevindingen niet overschaduwen."
       ]
     },
     {
       "id": "findings",
-      "h": "Het verrassende eerst, elke maandag een overzicht",
+      "h": "Het belangrijkste eerst, elke maandag een overzicht",
       "b": [
-        "Elke bevinding krijgt een sterkte, een gewicht van het bewijs en een categorie uit een openbaar regelboek: storing, besparing, automatisering of gedrag. Triviale bevindingen, zoals het bekende verband tussen zonnestroom en zonneschijn, blijven verborgen.",
-        "Op maandagochtend bewaart xomtra een overzicht van de afgelopen week, zodat je kunt vragen wat nieuw is, wat verdwenen is en wat ongewoon was. Je AI-assistent leest de bevindingen via MCP met dezelfde read only tools als elke andere vraag en zet ze om in gewone taal. Zijn antwoorden volgen de vangrails van xomtra: een vaste kern die bijvoorbeeld geen conclusies trekt over iemands aanwezigheid of gezondheid tenzij je ernaar vraagt, en de set antwoordrichtlijnen die je op de beheerpagina kiest."
+        "Elke bevinding krijgt een significantiescore, een bewijskracht en een categorie volgens openbare regels:",
+        {
+          "ul": [
+            "storing,",
+            "besparing,",
+            "automatisering,",
+            "gedrag van het huishouden."
+          ]
+        },
+        "Triviale bevindingen, zoals het verwachte verband tussen de opbrengst van zonnepanelen en zonneschijn, blijven standaard verborgen.",
+        "Elke maandagochtend slaat xomtra een overzicht van de afgelopen week op. Zo kun je vragen wat er nieuw is, wat er verdwenen is of wat ongewoon was.",
+        "Je AI-assistent leest de bevindingen via MCP met dezelfde read only-tools als bij elke andere vraag en zet ze om in begrijpelijke taal.",
+        "Zijn antwoorden volgen de regels van xomtra: een vaste kern die bijvoorbeeld niemands gezondheid beoordeelt en alleen conclusies over iemands aanwezigheid geeft als de gebruiker daar uitdrukkelijk om vraagt, en een set instructies die je op de beheerpagina kunt instellen."
       ]
     },
     {
       "id": "confidence",
       "h": "Eerlijk over wat het niet weet",
       "b": [
-        "Een klein huis, of een huis waar veel entiteiten geen ruimte toegewezen hebben, geeft de analyse minder om mee te werken. In plaats van stilletjes te gokken, markeert xomtra zo'n run als weinig zeker en presenteert het de verbanden als hypotheses. Hoe je het de nodige context geeft, staat in het volgende deel.",
-        "Een lange periode over veel sensoren analyseren vraagt veel geheugen. Voor een grote installatie met honderden sensoren raden we daarom een eigen machine aan in plaats van de add-on op een kleine Home Assistant-host."
+        "Een klein huis, of een huis waar veel entiteiten geen ruimte hebben, geeft de analyse minder context.",
+        "In plaats van ongefundeerde conclusies te trekken, markeert xomtra zo'n run als run met lage betrouwbaarheid en presenteert het de gevonden verbanden als hypotheses, niet als bevestigde conclusies. Hoe je de nodige context aanvult, beschrijft het volgende deel.",
+        "Het analyseren van lange perioden over veel sensoren kan veel geheugen vragen. Installaties met honderden sensoren raden we daarom aan op een eigen machine te draaien, niet als add-on op een kleine Home Assistant-host."
       ]
     },
     {
       "id": "tips",
-      "h": "Home Assistant klaarmaken voor xomtra",
+      "h": "Zo maak je Home Assistant klaar voor xomtra",
       "b": [
-        "Een goed beschreven huis geeft de beste resultaten. Een paar aanpassingen in Home Assistant kosten minuten en helpen de analyse veel:",
+        "Een goed beschreven huis geeft de beste resultaten. Een paar kleine aanpassingen in Home Assistant kunnen de nauwkeurigheid van de analyse flink verbeteren.",
         {
           "ul": [
-            "<b>Deel apparaten in ruimtes in.</b> Wijs elk apparaat toe aan de kamer waar het echt staat. De entiteiten nemen de ruimte over, en xomtra herkent welke verbanden één kamer verklaart. Hebben de meeste entiteiten geen ruimte, dan krijgt de run een lage zekerheid.",
-            "<b>Zorg voor een aanwezigheidsentiteit.</b> Een persoon met een device tracker, bijvoorbeeld uit de Home Assistant-app op een telefoon, of een aanwezigheidssensor. Anders kan xomtra niet zien dat twee kamers alleen samenhangen omdat er iemand thuis is.",
-            "<b>Sluit kapotte en overbodige apparaten uit.</b> Het label <code>xomtra_no_analysis</code> haalt een entiteit uit de analyse, de data blijven beschikbaar voor vragen. Het label <code>xomtra_no_ingest</code> slaat haar helemaal niet op. Een label op een apparaat geldt voor al zijn entiteiten, ook toekomstige.",
-            "<b>Verwijder dubbele entiteiten.</b> Komt één sensor binnen via twee integraties, schakel dan een van de entiteiten in Home Assistant uit. Dat geeft minder triviale bevindingen.",
-            "<b>Laat sensoren langetermijnstatistieken bijhouden.</b> Een sensor heeft een eenheid en een state class nodig (<code>measurement</code> of <code>total</code>). Bij eigen en template-sensoren ontbreekt die vaak.",
-            "<b>Repareer apparaten die vaak wegvallen.</b> Een reeks met veel gaten valt uit de analyse of geeft zwakkere resultaten."
+            "<b>Wijs apparaten toe aan ruimtes.</b> Zet elk apparaat in de kamer waar het echt staat. De entiteiten erven de ruimte, en xomtra herkent dan beter verbanden die door de locatie te verklaren zijn. Als de meeste entiteiten geen ruimte hebben, wordt de run gemarkeerd als run met lage betrouwbaarheid.",
+            "<b>Stel een aanwezigheidsentiteit in.</b> Gebruik bijvoorbeeld een device tracker uit de mobiele app van Home Assistant of een speciale aanwezigheidssensor. Zonder deze informatie kunnen sommige verbanden niet goed worden verklaard.",
+            "<b>Laat kapotte en overbodige apparaten weg.</b> Het label <code>xomtra_no_analysis</code> sluit een entiteit uit van de analyse, terwijl de gegevens beschikbaar blijven voor vragen. Het label <code>xomtra_no_ingest</code> voorkomt ook dat de gegevens worden opgeslagen. Een label op een apparaat geldt automatisch voor al zijn huidige en toekomstige entiteiten.",
+            "<b>Verwijder dubbele entiteiten.</b> Als één apparaat via twee integraties binnenkomt, schakel dan een van de entiteiten in Home Assistant uit. Zo beperk je het aantal triviale bevindingen.",
+            "<b>Laat sensoren langetermijnstatistieken bijhouden.</b> Sensoren moeten een correct ingestelde eenheid en toestandsklasse hebben (<code>measurement</code> of <code>total</code>). Bij eigen sensoren en templatesensoren moeten deze gegevens vaak nog worden aangevuld.",
+            "<b>Repareer apparaten die vaak uitvallen.</b> Reeksen met veel ontbrekende gegevens kunnen uit de analyse worden weggelaten of tot minder betrouwbare resultaten leiden."
           ]
         }
       ]
     },
     {
       "id": "tested",
-      "h": "Getest volgens de wetenschappelijke methode, met openbare hypotheses, resultaten en conclusies",
+      "h": "Getest volgens de wetenschappelijke methode",
       "b": [
-        "Elke wijziging aan de analyses wordt vóór een release met metingen gecontroleerd:",
+        "Elke wijziging in de analysealgoritmes wordt vóór een release gemeten en gecontroleerd. We publiceren de resultaten, ook voor de onderdelen die de streefwaarden nog niet halen.",
+        "In openbare data zijn valse verbanden tussen verschillende huishoudens zeldzaam. In synthetische huishoudens vindt xomtra sterke bekende verbanden betrouwbaar terug. Kleine huishoudens, huishoudens zonder toegewezen ruimtes en huishoudens zonder aanwezigheidsentiteit laten nog meer valse verbanden zien dan de streefwaarde, en een deel van de middelsterke anomalieën kan onopgemerkt blijven.",
+        "Daarnaast toetsen we apart hoe nuttig de bevindingen in de praktijk zijn voor gebruikers. De beoordelingsmethode is vooraf gepubliceerd; de beoordelingen van gebruikers zelf zijn nog niet beschikbaar.",
+        "Alle gemeten cijfers, de runs die ze opleverden en de criteria waaraan een nieuwe release moet voldoen, staan openbaar in het evaluatiedocument op GitHub.",
+        "Gebruikte tests:",
         {
           "ul": [
-            "<b>Synthetische huizen met een bekende waarheid</b>, bij elke codewijziging: gesimuleerd weer, bewoners, kamers en apparaten, verbanden van bekende sterkte en vertraging, ongerelateerde sensoren en de gebreken die echte sensoren hebben.",
-            "<b>Openbare data van echte huizen</b>, elke nacht: reeksen uit verschillende huizen kunnen niet samenhangen, dus elk verband dat ertussen wordt gevonden is vals. Kunstmatig geplante episodes laten zien hoeveel anomalieën xomtra vindt.",
-            "<b>Vrijwillige metrieken uit bèta-installaties</b>: gepland."
+            "<b>Synthetische huishoudens met een bekende waarheid</b>, bij elke codewijziging: gesimuleerd weer, bewoners, kamers, apparaten, verbanden met bekende sterkte en vertraging, ongerelateerde sensoren en de typische fouten van echte apparaten.",
+            "<b>Openbare data van echte huishoudens</b>, elke nacht: reeksen uit verschillende huishoudens kunnen niet met elkaar samenhangen, dus elk gevonden verband tussen hen is een valse bevinding. Kunstmatig ingevoegde episodes laten zien welk deel van de anomalieën xomtra vindt.",
+            "<b>Vrijwillige metingen uit bèta-installaties</b>: in voorbereiding."
           ]
-        },
-        "We publiceren de resultaten zoals ze zijn, ook wat nog niet goed genoeg is. Valse verbanden tussen verschillende huizen zijn in openbare data zeldzaam, en sterke directe verbanden in synthetische huizen vindt xomtra. Kleine huizen, huizen zonder ruimtes en bewoners die zich verplaatsen zonder aanwezigheidsentiteit geven nog meer valse verbanden dan de doelwaarde, en een deel van de matige anomalieën blijft onopgemerkt. De volgende test is of mensen iets aan de bevindingen hebben: de opzet is vooraf gepubliceerd, de beoordelingen zijn nog niet verzameld.",
-        "Alle cijfers, de runs die ze maten en de criteria waaraan een release moet voldoen, staan in het evaluatiedocument op GitHub."
+        }
       ]
     }
   ],

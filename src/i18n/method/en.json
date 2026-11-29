@@ -3,19 +3,19 @@
   "crumb": "Method",
   "title": "How xomtra reads your home",
   "desc": "Statistics designed for homes: how xomtra turns Home Assistant history into findings you can trust, what it tests before every release and where its limits are.",
-  "lead": "Every night xomtra goes through the history of your home and finds what is related, what was unusual and what has changed for good. Not with fixed limits per sensor, but with statistics that know how many coincidences the everyday running of a home produces.",
+  "lead": "Every night xomtra goes through the history of your home and assesses which events are related, what was unusual and what has changed for good. Instead of fixed limits for individual sensors, it uses statistical methods that take into account how often similar coincidences can arise by chance in the everyday running of a home.",
   "facts": [
     [
       "Runs",
-      "every night, on your machine"
+      "every night on your machine"
     ],
     [
       "Reads",
-      "Home Assistant, changes nothing"
+      "Home Assistant, read only"
     ],
     [
       "Method",
-      "open source, tests published"
+      "open source, test results published"
     ]
   ],
   "illus": "Illustration, not real data",
@@ -28,12 +28,12 @@
       [
         "Home Assistant",
         "states and statistics",
-        "own account"
+        "own account, read only"
       ],
       [
         "Collect",
-        "any change, live",
-        "+ the history HA keeps"
+        "changes in real time",
+        "+ history from HA"
       ],
       [
         "Store",
@@ -47,13 +47,13 @@
       ],
       [
         "Findings",
-        "explained, ranked",
+        "explained and ranked",
         "weekly summary"
       ],
       [
         "Your AI",
-        "asks in plain words",
-        "and explains"
+        "ask in plain words",
+        "explained over MCP"
       ]
     ]
   },
@@ -85,15 +85,17 @@
       "id": "collect",
       "h": "Any change, from the first day",
       "b": [
-        "xomtra connects to Home Assistant and only reads from it: it never calls services and changes nothing. It records every state change the moment it happens and stores the long-term statistics Home Assistant already computes. On the first start it takes over the history Home Assistant still keeps, and after a lost connection it fills in the missing stretch by itself.",
-        "Entities that should not be analysed get a label in Home Assistant. Another label keeps them out of storage too."
+        "xomtra connects to Home Assistant in read only mode. It never calls services and never changes the configuration or the state of devices.",
+        "It records every state change the moment it happens and also stores the long-term statistics Home Assistant already computes. On the first start it takes over the history available in Home Assistant, and once a lost connection is restored it fills in the missing data automatically.",
+        "Entities that should not be analysed can be marked with the appropriate label. A separate label also keeps them out of storage."
       ]
     },
     {
       "id": "store",
       "h": "Years of history, in a data lake of its own",
       "b": [
-        "The data are stored in a data lake on your own disk: compressed column files with a small catalog (DuckLake). Your Home Assistant database stays unchanged and does not grow, and the history can reach back years, not just days."
+        "The data are stored in a data lake on your disk, as compressed column files with a lightweight catalog (DuckLake).",
+        "Your Home Assistant database stays unchanged and does not grow because of the long-term history. The history can therefore reach back years, not just a few days or weeks."
       ]
     },
     {
@@ -101,8 +103,16 @@
       "h": "First, filter out the obvious",
       "fig": "prep",
       "b": [
-        "Every suitable entity becomes one hourly series: the hourly average for measurements, the hourly consumption for meters, and for switches and binary sensors the share of the hour they were on.",
-        "Most of what happens in a home follows the time of day and the weather. So xomtra first filters out the daily and weekly rhythm, the effect of the outside temperature and slow trends. What is left is what neither the time of day nor the weather explains, and that is where it starts to get interesting."
+        "Every suitable entity becomes one hourly time series:",
+        {
+          "ul": [
+            "for measurements, the hourly average,",
+            "for meters, the consumption per hour,",
+            "for switches and binary sensors, the share of the hour they were active."
+          ]
+        },
+        "Most of what happens in a home is tied to the time of day, the day of the week or the weather. So xomtra first filters out the regular daily and weekly rhythms, the effect of the outside temperature and long-term trends.",
+        "What remains is the part of the data that neither the usual rhythms nor the weather explain. That is where interesting relations and unusual events often show up."
       ]
     },
     {
@@ -110,11 +120,22 @@
       "h": "What is related, and not by chance",
       "fig": "struct",
       "b": [
-        "xomtra compares every pair of series, also shifted by a few hours: the heating switches on and the room warms up later. With hundreds of sensors that means tens of thousands of pairs, and some of them look related by pure chance.",
-        "So xomtra learns from your own data how strong a relation chance alone can produce, and it keeps the share of false findings in check across all pairs together, not for each pair separately.",
-        "Then it explains what can be explained: sensors in one room, the presence of the residents, a third sensor in between, a hidden common cause, or one quantity measured twice. Such relations are real but say nothing new, so they are ranked after the others. The surprising findings stay at the top.",
+        "xomtra compares pairs of time series, including with a time shift. For example, the heating may start now, while the temperature in the room rises only a few hours later.",
+        "With hundreds of sensors there are tens of thousands of comparisons, and some relations can arise purely by chance.",
+        "That is why xomtra estimates from your own data how strong a statistical relation can arise by chance, and it keeps the share of false findings in check across all comparisons together, not just for each one separately.",
+        "It then tries to explain the relations it has found with known factors, for example:",
         {
-          "note": "A correlation shows where to look, but it does not prove a cause. xomtra says so, and so does your AI assistant."
+          "ul": [
+            "devices in the same room,",
+            "the presence of the residents,",
+            "a third sensor that affects both quantities,",
+            "a common cause,",
+            "one quantity measured in several ways."
+          ]
+        },
+        "Such relations may be real, but they often bring no new information. They are therefore ranked after findings with a higher information value.",
+        {
+          "note": "A correlation points to a possible relation, not to a proven cause. xomtra says so, and your AI assistant answers the same way."
         }
       ]
     },
@@ -123,57 +144,74 @@
       "h": "What is unusual in your home",
       "fig": "anom",
       "b": [
-        "A TV running on Saturday evening is normal; at three in the morning on a Tuesday it is not. xomtra compares each series with what is usual in your history for the same time of the week. Appliances that are idle most of the time are judged by their ordinary use, not by their noise at rest.",
-        "Unusual times form episodes. An episode is reported only when it is rare compared with all your series together. A separate check looks for lasting changes, such as a fridge that now uses more every day. Episodes during unusual weather, one-hour blips and the period right after a lasting change are marked, so they do not bury the other findings."
+        "A TV running on Saturday evening is ordinary. A TV running at three in the morning on a Tuesday may be unusual.",
+        "xomtra compares each time series with what is usual in your history for the same time of the week. Appliances that are idle most of the time are judged by their ordinary use, not by their noise at rest.",
+        "Unusual moments are joined into episodes. An episode is included among the findings only when it is exceptional compared with all monitored series together.",
+        "A separate check also looks for lasting changes, for example a fridge that now uses more energy over the long term than it used to.",
+        "Episodes caused by extreme weather, short-term blips or the period shortly after a detected lasting change are marked so that they do not bury the other findings."
       ]
     },
     {
       "id": "findings",
-      "h": "The surprising first, a summary every Monday",
+      "h": "What matters first, a summary every Monday",
       "b": [
-        "Every finding gets a strength, a weight of evidence and a category from a public rulebook: fault, savings, automation or behaviour. Trivial findings, such as the known link between solar power and sunshine, stay hidden.",
-        "On Monday morning xomtra saves an overview of the past week, so you can ask what is new, what is gone and what was unusual. Your AI assistant reads the findings over MCP with the same read only tools as any other question and translates them into plain language. Its answers follow xomtra's guardrails: a fixed core that, for example, draws no conclusions about a person's presence or health unless you ask, and the set of answer guidelines you choose on the admin page."
+        "Every finding gets a significance score, a strength of evidence and a category according to publicly available rules:",
+        {
+          "ul": [
+            "fault,",
+            "savings,",
+            "automation,",
+            "household behaviour."
+          ]
+        },
+        "Trivial findings, for example the expected link between solar production and sunshine, stay hidden by default.",
+        "Every Monday morning xomtra saves an overview of the past week, so you can ask what is new, what has disappeared or what was unusual.",
+        "Your AI assistant reads the findings over MCP with the same read only tools as any other question and turns them into plain language.",
+        "Its answers follow xomtra's rules: a fixed core that, for example, does not assess anyone's health and gives conclusions about a person's presence only when the user explicitly asks for them, and a set of instructions that can be configured on the admin page."
       ]
     },
     {
       "id": "confidence",
       "h": "Honest about what it does not know",
       "b": [
-        "A small home, or one where many entities have no area assigned, gives the analysis less to work with. Instead of quietly guessing, xomtra marks such a run as low confidence and presents its relations as hypotheses. The next section shows how to give it the context it needs.",
-        "Analysing a long period over many sensors takes a lot of memory. For a large installation with hundreds of sensors we therefore recommend a machine of its own rather than the add-on on a small Home Assistant host."
+        "A small home, or one where many entities have no area assigned, gives the analysis less context.",
+        "Instead of drawing unfounded conclusions, xomtra marks such a run as low confidence and presents the relations it found as hypotheses, not as confirmed conclusions. The next section describes how to add the context it needs.",
+        "Analysing long periods across a large number of sensors can take a considerable amount of memory. For installations with hundreds of sensors we therefore recommend a machine of their own rather than the add-on on a small Home Assistant host."
       ]
     },
     {
       "id": "tips",
-      "h": "Get Home Assistant ready for xomtra",
+      "h": "How to get Home Assistant ready for xomtra",
       "b": [
-        "A well described home gives the best results. A few changes in Home Assistant take minutes and help the analysis a lot:",
+        "A well described home gives the best results. A few small changes in Home Assistant can improve the accuracy of the analysis considerably.",
         {
           "ul": [
-            "<b>Put devices into areas.</b> Assign every device to the room it is really in. Its entities inherit the area, and xomtra can tell which relations one room explains. When most entities have no area, the run gets low confidence.",
-            "<b>Have a presence entity.</b> A person with a device tracker, for example from the Home Assistant app on a phone, or a presence sensor. Otherwise xomtra cannot tell that two rooms move together only because someone is home.",
-            "<b>Leave out broken and unneeded devices.</b> The label <code>xomtra_no_analysis</code> keeps an entity out of the analysis while its data stay available for questions. The label <code>xomtra_no_ingest</code> does not store it at all. A label on a device covers all its entities, future ones too.",
-            "<b>Remove duplicate entities.</b> When one sensor comes in through two integrations, disable one of the entities in Home Assistant. There will be fewer trivial findings.",
-            "<b>Let sensors keep long-term statistics.</b> A sensor needs a unit and a state class (<code>measurement</code> or <code>total</code>). Custom and template sensors often lack it.",
-            "<b>Fix devices that drop out often.</b> A series with many gaps is left out of the analysis or gives weaker results."
+            "<b>Assign devices to areas.</b> Put every device in the room where it really is. Its entities inherit the area, and xomtra can then better recognise relations that the location explains. If most entities have no area, the run is marked as low confidence.",
+            "<b>Set up a presence entity.</b> Use, for example, a device tracker from the Home Assistant mobile app or a dedicated presence sensor. Without this information some relations cannot be explained correctly.",
+            "<b>Leave out broken and unneeded devices.</b> The label <code>xomtra_no_analysis</code> keeps an entity out of the analysis, while its data stay available for questions. The label <code>xomtra_no_ingest</code> also prevents its data from being stored. A label set on a device automatically applies to all its current and future entities.",
+            "<b>Remove duplicate entities.</b> If one device comes in through two integrations, disable one of the entities in Home Assistant. This reduces the number of trivial findings.",
+            "<b>Let sensors keep long-term statistics.</b> Sensors should have a correctly set unit and state class (<code>measurement</code> or <code>total</code>). Custom and template sensors often need these details added.",
+            "<b>Fix devices that drop out often.</b> Series with a lot of missing data may be left out of the analysis or lead to less reliable results."
           ]
         }
       ]
     },
     {
       "id": "tested",
-      "h": "Tested by the scientific method, with public hypotheses, results and conclusions",
+      "h": "Tested by the scientific method",
       "b": [
-        "Any change to the analyses is verified by measurement before a release:",
+        "Every change to the analysis algorithms goes through measurement and verification before a release. We publish the results, including the areas that do not yet meet the target values.",
+        "In public data, false relations between different homes are rare. In synthetic homes, xomtra reliably finds strong known relations. Small homes, homes without assigned areas and homes without a presence entity still show more false relations than the target value, and part of the moderately strong anomalies may go undetected.",
+        "We also verify separately how useful the findings are in practice. The evaluation procedure is published in advance; the user ratings themselves are not available yet.",
+        "All the measured numbers, the runs that produced them and the criteria a new release has to meet are publicly available in the evaluation document on GitHub.",
+        "Tests used:",
         {
           "ul": [
-            "<b>Synthetic homes with a known truth</b>, on every code change: simulated weather, residents, rooms and appliances, relations of known strength and delay, unrelated sensors and the defects real sensors have.",
-            "<b>Public data of real homes</b>, every night: series from different homes cannot be related, so every relation found between them is a false one. Artificially planted episodes show how many anomalies xomtra finds.",
-            "<b>Opt-in metrics from beta installations</b>: planned."
+            "<b>Synthetic homes with a known truth</b>, on every code change: simulated weather, residents, rooms, appliances, relations of known strength and delay, unrelated sensors and the typical defects of real devices.",
+            "<b>Public data of real homes</b>, every night: series from different homes cannot be related, so every relation found between them is a false finding. Artificially planted episodes show what share of anomalies xomtra detects.",
+            "<b>Opt-in metrics from beta installations</b>: in preparation."
           ]
-        },
-        "We publish the results as they are, including what is not good enough yet. False relations between different homes are rare in public data, and xomtra finds strong direct relations in synthetic homes. Small homes, homes without areas and people moving around without a presence entity still give more false relations than the target, and part of the moderate anomalies go undetected. The next test is whether people find the findings useful: its procedure is published in advance, the ratings have not been collected yet.",
-        "Every number, the runs that measured it and the criteria a release has to meet are in the evaluation document on GitHub."
+        }
       ]
     }
   ],
