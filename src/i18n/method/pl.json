@@ -3,19 +3,19 @@
   "crumb": "Metoda",
   "title": "Jak xomtra czyta Twój dom",
   "desc": "Statystyka zaprojektowana dla domów: jak xomtra zamienia historię Home Assistanta we wnioski, którym można ufać, co testuje przed każdym wydaniem i gdzie są jej granice.",
-  "lead": "Każdej nocy xomtra przegląda historię Twojego domu i ustala, co jest ze sobą powiązane, co było nietypowe i co zmieniło się na stałe. Nie stałymi progami dla każdego czujnika, lecz statystyką, która wie, ile przypadkowych zbieżności powstaje w codziennym życiu domu.",
+  "lead": "Każdej nocy xomtra przegląda historię Twojego domu i ocenia, które zjawiska są ze sobą powiązane, co było nietypowe i co zmieniło się na stałe. Zamiast stałych limitów dla poszczególnych czujników stosuje metody statystyczne, które uwzględniają, jak często podobne zbieżności mogą powstawać przypadkiem w zwykłym funkcjonowaniu domu.",
   "facts": [
     [
       "Działa",
-      "każdej nocy, na Twoim komputerze"
+      "każdej nocy na Twoim komputerze"
     ],
     [
       "Czyta",
-      "Home Assistant, niczego nie zmienia"
+      "Home Assistant, read only"
     ],
     [
       "Metoda",
-      "open source, testy opublikowane"
+      "open source, wyniki testów opublikowane"
     ]
   ],
   "illus": "Ilustracja, nie prawdziwe dane",
@@ -28,16 +28,16 @@
       [
         "Home Assistant",
         "stany i statystyki",
-        "własne konto"
+        "własne konto, read only"
       ],
       [
         "Zbieranie",
-        "każda zmiana na żywo",
+        "zmiany na bieżąco",
         "+ historia z HA"
       ],
       [
         "Zapis",
-        "własny data lake",
+        "własny Data Lake",
         "lata, skompresowane"
       ],
       [
@@ -52,8 +52,8 @@
       ],
       [
         "Twoje AI",
-        "pyta po ludzku",
-        "i wyjaśnia"
+        "pytania po ludzku",
+        "wyjaśnienie przez MCP"
       ]
     ]
   },
@@ -85,15 +85,17 @@
       "id": "collect",
       "h": "Każda zmiana, od pierwszego dnia",
       "b": [
-        "xomtra łączy się z Home Assistantem i tylko z niego czyta: nigdy nie wywołuje usług i niczego nie zmienia. Rejestruje każdą zmianę stanu w chwili, gdy następuje, i zapisuje długoterminowe statystyki, które Home Assistant już liczy. Przy pierwszym uruchomieniu przejmuje historię, którą Home Assistant jeszcze przechowuje, a po utracie połączenia sam uzupełnia brakujący fragment.",
-        "Encje, które nie mają być analizowane, oznaczasz w Home Assistancie etykietą. Inna etykieta wyklucza je także z zapisu."
+        "xomtra łączy się z Home Assistant w trybie read only. Nigdy nie wywołuje usług ani nie zmienia konfiguracji czy stanów urządzeń.",
+        "Każdą zmianę stanu zapisuje natychmiast po jej wystąpieniu, a do tego przechowuje długoterminowe statystyki, które Home Assistant już oblicza. Przy pierwszym uruchomieniu przejmuje dostępną historię z Home Assistant, a po przywróceniu połączenia automatycznie uzupełnia brakujące dane.",
+        "Encje, które nie mają być analizowane, możesz oznaczyć odpowiednią etykietą. Osobna etykieta zapobiega także ich przechowywaniu."
       ]
     },
     {
       "id": "store",
-      "h": "Lata historii we własnym data lake",
+      "h": "Lata historii we własnym Data Lake",
       "b": [
-        "Dane są zapisywane w data lake na Twoim dysku: skompresowane pliki kolumnowe z małym katalogiem (DuckLake). Baza danych Home Assistanta pozostaje bez zmian i nie rośnie, a historia może sięgać lat, nie tylko dni."
+        "Dane są zapisywane w Data Lake na Twoim dysku, w postaci skompresowanych plików kolumnowych z lekkim katalogiem (DuckLake).",
+        "Baza danych Home Assistant pozostaje bez zmian i nie rośnie z powodu długoterminowej historii. Historia może więc sięgać lata wstecz, a nie tylko kilka dni czy tygodni."
       ]
     },
     {
@@ -101,8 +103,16 @@
       "h": "Najpierw odfiltrować oczywiste",
       "fig": "prep",
       "b": [
-        "Każda odpowiednia encja staje się jednym szeregiem godzinowym: średnia godzinowa dla pomiarów, zużycie w ciągu godziny dla liczników, a dla przełączników i czujników binarnych udział godziny, w którym były włączone.",
-        "Większość tego, co dzieje się w domu, zależy od pory dnia i pogody. Dlatego xomtra najpierw odfiltrowuje rytm dobowy i tygodniowy, wpływ temperatury zewnętrznej i powolne trendy. Zostaje to, czego nie wyjaśnia ani pora dnia, ani pogoda, i tam zaczyna się robić ciekawie."
+        "Z każdej odpowiedniej encji powstaje jeden godzinowy szereg czasowy:",
+        {
+          "ul": [
+            "dla pomiarów średnia godzinowa,",
+            "dla liczników zużycie na godzinę,",
+            "dla przełączników i czujników binarnych udział czasu w godzinie, w którym były aktywne."
+          ]
+        },
+        "Większość tego, co dzieje się w domu, zależy od pory dnia, dnia tygodnia lub pogody. Dlatego xomtra najpierw odfiltrowuje regularne rytmy dobowe i tygodniowe, wpływ temperatury zewnętrznej i długoterminowe trendy.",
+        "Pozostaje ta część danych, której nie wyjaśniają ani zwykłe rytmy, ani pogoda. Właśnie tam często pojawiają się ciekawe powiązania i nietypowe zdarzenia."
       ]
     },
     {
@@ -110,11 +120,22 @@
       "h": "Co jest ze sobą powiązane, i to nie przypadkiem",
       "fig": "struct",
       "b": [
-        "xomtra porównuje każdą parę szeregów, także przesuniętych o kilka godzin: ogrzewanie się włącza, a pokój nagrzewa się dopiero później. Przy setkach czujników to dziesiątki tysięcy par, a niektóre z nich wyglądają na powiązane czystym przypadkiem.",
-        "Dlatego xomtra uczy się z Twoich własnych danych, jak silne powiązanie może wytworzyć sam przypadek, i pilnuje odsetka fałszywych wniosków łącznie dla wszystkich par, a nie dla każdej osobno.",
-        "Potem wyjaśnia to, co da się wyjaśnić: czujniki w jednym pokoju, obecność domowników, trzeci czujnik pośrodku, ukrytą wspólną przyczynę albo jedną wielkość mierzoną dwa razy. Takie powiązania są prawdziwe, ale nie mówią nic nowego, dlatego trafiają za pozostałe. Na górze zostają zaskakujące wnioski.",
+        "xomtra porównuje pary szeregów czasowych, także z przesunięciem w czasie. Na przykład ogrzewanie może włączyć się teraz, a temperatura w pokoju wzrośnie dopiero po kilku godzinach.",
+        "Przy setkach czujników powstają dziesiątki tysięcy porównań, a niektóre powiązania mogą pojawić się czysto przypadkiem.",
+        "Dlatego xomtra na podstawie Twoich danych szacuje, jak silne powiązania statystyczne mogą powstawać przypadkiem, i kontroluje odsetek fałszywych wniosków łącznie dla wszystkich porównań, a nie tylko dla każdego z osobna.",
+        "Następnie próbuje wyjaśnić znalezione powiązania znanymi czynnikami, na przykład:",
         {
-          "note": "Korelacja pokazuje, gdzie patrzeć, ale nie dowodzi przyczyny. xomtra to mówi, i Twój asystent AI też."
+          "ul": [
+            "urządzeniami w tym samym pokoju,",
+            "obecnością domowników,",
+            "trzecim czujnikiem wpływającym na obie wielkości,",
+            "wspólną przyczyną,",
+            "jedną wielkością mierzoną na kilka sposobów."
+          ]
+        },
+        "Takie powiązania mogą być prawdziwe, ale często nie wnoszą nowej informacji. Dlatego są umieszczane za wnioskami o wyższej wartości informacyjnej.",
+        {
+          "note": "Korelacja wskazuje na możliwe powiązanie, a nie na udowodnioną przyczynę. xomtra to zaznacza i tak samo odpowiada Twój asystent AI."
         }
       ]
     },
@@ -123,57 +144,74 @@
       "h": "Co jest nietypowe w Twoim domu",
       "fig": "anom",
       "b": [
-        "Włączony telewizor w sobotni wieczór to norma, o trzeciej w nocy we wtorek już nie. xomtra porównuje każdy szereg z tym, co w Twojej historii jest typowe dla tej samej pory tygodnia. Urządzenia, które przez większość czasu stoją, ocenia według ich zwykłej pracy, a nie szumu w spoczynku.",
-        "Nietypowe pory tworzą epizody. Epizod jest zgłaszany tylko wtedy, gdy jest rzadki na tle wszystkich Twoich szeregów razem. Osobne sprawdzenie szuka trwałych zmian, na przykład lodówki, która teraz codziennie zużywa więcej. Epizody przy nietypowej pogodzie, jednogodzinne skoki i okres tuż po trwałej zmianie są oznaczane, żeby nie przysłoniły pozostałych wniosków."
+        "Telewizor włączony w sobotni wieczór to zwykła sprawa. Telewizor włączony o trzeciej nad ranem we wtorek może być czymś nietypowym.",
+        "xomtra porównuje każdy szereg czasowy z tym, co w Twojej historii jest typowe dla tej samej pory tygodnia. Urządzenia, które przez większość czasu nie pracują, ocenia według ich zwykłej pracy, a nie według szumu w stanie spoczynku.",
+        "Nietypowe chwile łączą się w epizody. Epizod trafia do wniosków tylko wtedy, gdy jest wyjątkowy w porównaniu ze wszystkimi monitorowanymi szeregami razem.",
+        "Osobna kontrola szuka też trwałych zmian, na przykład lodówki, która teraz długoterminowo zużywa więcej energii niż wcześniej.",
+        "Epizody spowodowane ekstremalną pogodą, krótkie wahania lub okres tuż po wykrytej trwałej zmianie są oznaczane tak, by nie przesłaniały pozostałych wniosków."
       ]
     },
     {
       "id": "findings",
-      "h": "Najpierw to, co zaskakuje, w poniedziałek podsumowanie",
+      "h": "Najpierw to, co ważne, w poniedziałek podsumowanie",
       "b": [
-        "Każdy wniosek dostaje siłę, wagę dowodu i kategorię z publicznego zbioru reguł: usterka, oszczędność, automatyzacja albo zachowanie. Wnioski trywialne, jak znane powiązanie produkcji fotowoltaiki z nasłonecznieniem, pozostają ukryte.",
-        "W poniedziałek rano xomtra zapisuje przegląd minionego tygodnia, więc możesz zapytać, co nowego, co zniknęło i co było nietypowe. Twój asystent AI czyta wnioski przez MCP tymi samymi narzędziami read only co każde inne pytanie i przekłada je na zwykły język. Jego odpowiedzi podlegają zasadom xomtry: stałemu rdzeniowi, który na przykład nie wyciąga wniosków o obecności czy zdrowiu konkretnej osoby, chyba że zapytasz, oraz zestawowi wskazówek do odpowiedzi, który wybierzesz na stronie administracji."
+        "Każdy wniosek dostaje ocenę istotności, siłę dowodów i kategorię według publicznie dostępnych reguł:",
+        {
+          "ul": [
+            "awaria,",
+            "oszczędność,",
+            "automatyzacja,",
+            "zachowanie domowników."
+          ]
+        },
+        "Trywialne wnioski, na przykład oczekiwane powiązanie produkcji z fotowoltaiki ze słońcem, domyślnie pozostają ukryte.",
+        "W każdy poniedziałek rano xomtra zapisuje przegląd minionego tygodnia. Możesz więc zapytać, co jest nowego, co zniknęło albo co było nietypowe.",
+        "Twój asystent AI czyta wnioski przez MCP tymi samymi narzędziami read only co przy każdym innym pytaniu i przekłada je na zrozumiały język.",
+        "Jego odpowiedzi kierują się zasadami xomtry: stałym rdzeniem, który na przykład wnioski o obecności lub stanie zdrowia osób podaje tylko wtedy, gdy użytkownik wyraźnie o nie poprosi, oraz zestawem wskazówek, który można ustawić w administracji."
       ]
     },
     {
       "id": "confidence",
       "h": "Uczciwie o tym, czego nie wie",
       "b": [
-        "Mały dom albo taki, w którym wiele encji nie ma przypisanego obszaru, daje analizie mniej materiału. Zamiast po cichu zgadywać, xomtra oznacza taki przebieg jako przebieg o niskiej pewności i przedstawia jego powiązania jako hipotezy. Jak dać mu potrzebny kontekst, pokazuje następna część.",
-        "Analiza długiego okresu dla wielu czujników wymaga dużo pamięci. Dużą instalację z setkami czujników zalecamy więc uruchamiać na osobnej maszynie, a nie jako dodatek na małym hoście Home Assistanta."
+        "Mały dom albo dom, w którym wiele encji nie ma przypisanego obszaru, daje analizie mniej kontekstu.",
+        "Zamiast wyciągać niepoparte wnioski, xomtra oznacza taki przebieg jako przebieg o niskiej pewności i przedstawia znalezione powiązania jako hipotezy, a nie potwierdzone wnioski. Jak uzupełnić potrzebny kontekst, opisuje następna część.",
+        "Analiza długich okresów dla dużej liczby czujników może wymagać sporo pamięci. Instalacje z setkami czujników zalecamy więc uruchamiać na osobnym komputerze, a nie jako dodatek na małym hoście Home Assistant."
       ]
     },
     {
       "id": "tips",
       "h": "Jak przygotować Home Assistanta dla xomtry",
       "b": [
-        "Najlepsze wyniki daje dobrze opisany dom. Kilka zmian w Home Assistancie zajmuje chwilę i bardzo pomaga analizie:",
+        "Najlepsze wyniki daje dobrze opisany dom. Kilka drobnych zmian w Home Assistant może wyraźnie poprawić dokładność analizy.",
         {
           "ul": [
-            "<b>Przypisz urządzenia do obszarów.</b> Każde urządzenie przypisz do pokoju, w którym naprawdę stoi. Jego encje dziedziczą obszar, a xomtra rozpoznaje, które powiązania wyjaśnia jeden pokój. Gdy większość encji nie ma obszaru, przebieg dostaje niską pewność.",
-            "<b>Miej encję obecności.</b> Osoba z device trackerem, na przykład z aplikacji Home Assistant w telefonie, albo czujnik obecności. Inaczej xomtra nie rozpozna, że dwa pokoje są powiązane tylko dlatego, że ktoś jest w domu.",
-            "<b>Wyklucz niesprawne i niepotrzebne urządzenia.</b> Etykieta <code>xomtra_no_analysis</code> wyłącza encję z analizy, a jej dane zostają dostępne dla pytań. Etykieta <code>xomtra_no_ingest</code> w ogóle jej nie zapisuje. Etykieta na urządzeniu obejmuje wszystkie jego encje, także przyszłe.",
-            "<b>Usuń zdublowane encje.</b> Gdy jeden czujnik przychodzi przez dwie integracje, wyłącz jedną z encji w Home Assistancie. Będzie mniej trywialnych wniosków.",
-            "<b>Pozwól czujnikom prowadzić statystyki długoterminowe.</b> Czujnik potrzebuje jednostki i klasy stanu (<code>measurement</code> lub <code>total</code>). Czujnikom własnym i szablonowym często jej brakuje.",
-            "<b>Napraw urządzenia, które często znikają.</b> Szereg z wieloma przerwami wypada z analizy albo daje słabsze wyniki."
+            "<b>Przypisz urządzenia do obszarów.</b> Umieść każde urządzenie w pokoju, w którym naprawdę się znajduje. Encje dziedziczą obszar, a xomtra lepiej rozpoznaje wtedy powiązania wyjaśniane lokalizacją. Jeśli większość encji nie ma obszaru, przebieg zostanie oznaczony jako przebieg o niskiej pewności.",
+            "<b>Ustaw encję obecności.</b> Użyj na przykład device trackera z aplikacji mobilnej Home Assistant albo dedykowanego czujnika obecności. Bez tej informacji niektórych powiązań nie da się poprawnie wyjaśnić.",
+            "<b>Pomiń niesprawne i niepotrzebne urządzenia.</b> Etykieta <code>xomtra_no_analysis</code> wyłącza encję z analizy, ale dane pozostają dostępne dla pytań. Etykieta <code>xomtra_no_ingest</code> zapobiega też zapisywaniu danych. Etykieta ustawiona na urządzeniu automatycznie obejmuje wszystkie jego obecne i przyszłe encje.",
+            "<b>Usuń zdublowane encje.</b> Jeśli jedno urządzenie przychodzi przez dwie integracje, wyłącz jedną z encji w Home Assistant. Ograniczysz w ten sposób liczbę trywialnych wniosków.",
+            "<b>Pozwól czujnikom prowadzić długoterminowe statystyki.</b> Czujniki powinny mieć poprawnie ustawioną jednostkę i klasę stanu (<code>measurement</code> lub <code>total</code>). W czujnikach własnych i szablonowych często trzeba te dane uzupełnić.",
+            "<b>Napraw urządzenia, które często tracą połączenie.</b> Szeregi z dużą ilością brakujących danych mogą zostać wyłączone z analizy albo prowadzić do mniej wiarygodnych wyników."
           ]
         }
       ]
     },
     {
       "id": "tested",
-      "h": "Testowane metodą naukową, z publicznymi hipotezami, wynikami i wnioskami",
+      "h": "Testowane metodą naukową",
       "b": [
-        "Każda zmiana analiz jest przed wydaniem sprawdzana pomiarem:",
+        "Każda zmiana algorytmów analizy przechodzi przed wydaniem pomiar i weryfikację. Wyniki publikujemy łącznie z obszarami, które jeszcze nie spełniają wartości docelowych.",
+        "W danych publicznych fałszywe powiązania między różnymi domami są rzadkie. W syntetycznych domach xomtra niezawodnie znajduje silne bezpośrednie powiązania. Małe domy, domy bez przypisanych obszarów i domy bez encji obecności wciąż wykazują więcej fałszywych powiązań niż wartość docelowa, a część anomalii, zwłaszcza średnio silnych, może pozostać niewykryta.",
+        "Osobno sprawdzamy też praktyczną przydatność wniosków dla użytkowników. Metodyka oceny jest opublikowana z wyprzedzeniem, same oceny użytkowników nie są jeszcze dostępne.",
+        "Wszystkie zmierzone liczby, przebiegi, które je dały, oraz kryteria, które musi spełnić nowe wydanie, są publicznie dostępne w dokumencie ewaluacji na GitHubie.",
+        "Stosowane testy:",
         {
           "ul": [
-            "<b>Syntetyczne domy ze znaną prawdą</b>, przy każdej zmianie kodu: symulowana pogoda, domownicy, pokoje i urządzenia, powiązania o znanej sile i opóźnieniu, niepowiązane czujniki i wady, jakie mają prawdziwe czujniki.",
-            "<b>Publiczne dane prawdziwych domów</b>, każdej nocy: szeregi z różnych domów nie mogą być powiązane, więc każde powiązanie znalezione między nimi jest fałszywe. Sztucznie wstawione epizody pokazują, ile anomalii xomtra znajduje.",
-            "<b>Dobrowolne metryki z instalacji beta</b>: planowane."
+            "<b>Syntetyczne domy ze znaną prawdą</b>, przy każdej zmianie kodu: symulowana pogoda, domownicy, pokoje, urządzenia, powiązania o znanej sile i opóźnieniu, niepowiązane czujniki i typowe usterki prawdziwych urządzeń.",
+            "<b>Publiczne dane prawdziwych domów</b>, każdej nocy: szeregi z różnych domów nie mogą być ze sobą powiązane, więc każde znalezione między nimi powiązanie jest fałszywym wnioskiem. Sztucznie wstawione epizody pokazują, jaką część anomalii xomtra wykrywa.",
+            "<b>Dobrowolne metryki z instalacji beta</b>: w przygotowaniu."
           ]
-        },
-        "Publikujemy wyniki takie, jakie są, także to, co jeszcze nie jest wystarczająco dobre. Fałszywe powiązania między różnymi domami są w danych publicznych rzadkie, a silne bezpośrednie powiązania w syntetycznych domach xomtra znajduje. Małe domy, domy bez obszarów i ruch domowników bez encji obecności wciąż dają więcej fałszywych powiązań, niż zakłada cel, a część umiarkowanych anomalii pozostaje niewykryta. Kolejny test sprawdzi, czy wnioski są dla ludzi przydatne: jego przebieg opublikowano z góry, oceny nie zostały jeszcze zebrane.",
-        "Wszystkie liczby, przebiegi, które je zmierzyły, i kryteria, które musi spełnić wydanie, są w dokumencie ewaluacji na GitHubie."
+        }
       ]
     }
   ],

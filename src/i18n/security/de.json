@@ -2,82 +2,144 @@
   "nav": "Sicherheit",
   "crumb": "Sicherheit",
   "title": "Wie xomtra dein Zuhause schützt",
-  "desc": "xomtra liest Home Assistant nur, lässt nur Personen und Geräte zu, die du erlaubst, und behält den Verlauf auf deinem Rechner. Wie der Code das macht.",
-  "lead": "Der Verlauf von Home Assistant zeigt, wann jemand zu Hause ist und wie man lebt. xomtra geht entsprechend damit um: Es liest nur, gibt jeder Person genau den Zugriff, den du wählst, und behält die Daten auf deinem eigenen Rechner. Alles hier ist Open Source, du musst uns also nicht aufs Wort glauben.",
+  "desc": "xomtra liest Home Assistant nur, lässt nur Personen und Geräte zu, die du erlaubst, und behält die Historie auf deinem Rechner. So setzt der Code das um.",
+  "lead": "Die Historie von Home Assistant kann Hinweise darauf geben, wann Menschen zu Hause sind und wie ein Haushalt genutzt wird. Deshalb greift xomtra ausschließlich read only auf Daten zu, vergibt Zugriffsrechte entsprechend deinen Vorgaben und speichert alle Daten auf deinem eigenen System. Alle nachfolgend beschriebenen Mechanismen sind Bestandteil des Open-Source-Codes und können unabhängig überprüft werden.",
   "facts": [
-    ["Liest", "Home Assistant, ändert nichts"],
-    ["Daten", "bleiben auf deinem Rechner"],
-    ["Code", "Open Source, Images signiert"]
+    [
+      "Liest",
+      "Home Assistant, read only"
+    ],
+    [
+      "Daten",
+      "bleiben auf deinem eigenen System"
+    ],
+    [
+      "Code",
+      "Open Source, signierte Images"
+    ]
   ],
   "sections": [
     {
       "id": "read-only",
-      "h": "Read only aus Prinzip",
+      "h": "Read only als Grundprinzip",
       "b": [
-        "xomtra liest Zustände, Verlauf und Statistiken aus Home Assistant und ruft nie dessen Dienste auf. Dein KI-Assistent spricht nur mit xomtra und bekommt Read-only-Werkzeuge über xomtras eigene Kopie der Daten. Kein Werkzeug schaltet, öffnet oder stellt etwas ein.",
-        "Home Assistant hat keine Read-only-Tokens: Jeder Token kann, was sein Benutzer kann. Die Garantie ist xomtras Code, den du lesen kannst. Mit Docker verbindest du xomtra als eigenen Home-Assistant-Benutzer ohne Administratorrechte; automatische Tests prüfen, dass ein solcher Benutzer nichts ändern kann.",
-        "Entitäten, die nicht gespeichert oder analysiert werden sollen, bekommen in Home Assistant ein Label."
+        "xomtra liest Zustände, Historien und Statistiken aus Home Assistant und ruft niemals dessen Dienste auf. Dein KI-Assistent kommuniziert ausschließlich mit xomtra und erhält nur Werkzeuge mit Lesezugriff auf die eigene Datenkopie von xomtra.",
+        "Kein Werkzeug kann Gerätezustände oder die Konfiguration von Home Assistant verändern.",
+        "Home Assistant bietet keine Read-only-Tokens an. Jedes Token verfügt über dieselben Berechtigungen wie der Benutzer, zu dem es gehört. Das Verhalten von xomtra wird daher durch die Implementierung erzwungen, deren Quellcode öffentlich verfügbar ist.",
+        "Bei einer Docker-Installation empfehlen wir, xomtra als eigenen Home-Assistant-Benutzer ohne Administratorrechte einzubinden. Automatisierte Tests überprüfen, dass ein solches Konto keine Änderungen durchführen kann.",
+        "Entitäten, die weder gespeichert noch analysiert werden sollen, können in Home Assistant mit entsprechenden Labels gekennzeichnet werden."
       ]
     },
     {
       "id": "access",
-      "h": "Nur, wen du hereinlässt",
+      "h": "Nur wer Zugriff erhalten soll",
       "b": [
-        "Home Assistant, oder Microsoft Entra ID, wenn du es wählst, bestätigt nur, wer sich anmeldet. Die Rolle vergibt xomtra und speichert sie in seiner eigenen Datenbank: Home-Assistant-Administratoren haben immer <code>xomtra.Admin</code>, ein neues Konto hat keine Rolle, und alle anderen kommen erst hinein, wenn ein Administrator ihnen auf der Admin-Seite <b>Zugriff</b> eine gibt. xomtra erkennt Personen an der festen ID ihres Kontos, nie an einem Namen oder einer E-Mail-Adresse, die sich ändern können.",
-        "Im Heimnetz bekommt jedes Gerät einen persönlichen Token von der Admin-Seite <b>MCP-Tokens</b>. Er wird einmal angezeigt; xomtra speichert nur seinen Fingerabdruck, nicht den Token selbst. Wie ein langlebiger Token in Home Assistant gehört ein Token der Person, die ihn ausgestellt hat, und hat ihre Rolle; ein Administrator kann ihn auf <code>xomtra.Reader</code> beschränken. Ändert sich die Rolle oder verliert die Person den Zugriff, folgen ihre Tokens innerhalb von 30 Sekunden. Jede Person kann ihre eigenen Tokens widerrufen, ein Administrator jeden.",
-        "Aus dem Internet verbindet sich Claude über dein Home-Assistant-Konto, standardmäßig nur mit Zwei-Faktor-Authentifizierung. Vor der Anmeldung zeigt xomtra immer eine Zustimmungsseite, die den Client nennt, damit ein Link von jemand anderem nicht dessen Claude mit deinem Zuhause verbinden kann.",
-        "Direkt nach der Anmeldung widerruft xomtra den erhaltenen Home-Assistant-Token und führt eine eigene Sitzung, standardmäßig 180 Tage. Claude bekommt Zugriffstokens, die höchstens 60 Minuten gelten; jede Erneuerung prüft xomtra gegen diese Sitzung und die Rolle der Person, nie über Home Assistant. Auf der Seite <b>Zugriff</b> beendet <b>Trennen</b> eine Anmeldung innerhalb einer Minute, und <b>Überall trennen</b> beendet alle Sitzungen einer Person, auch auf der Admin-Seite.",
-        "Liest xomtra Home Assistant mit einem Administrator-Token, lädt es alle 5 Minuten die Benutzerliste von Home Assistant: Ein entfernter oder deaktivierter Benutzer verliert den Zugriff innerhalb weniger Minuten. Mit einem Token ohne Administratorrechte, wie ihn die Docker-Anleitung empfiehlt, sieht xomtra diese Liste nicht. Entfernst du jemanden in Home Assistant, klicke deshalb in xomtra auch auf <b>Überall trennen</b> und nimm der Person die Rolle.",
-        "Rollen bestimmen, was die KI sieht. Ein Leser sieht standardmäßig keine Personen, Standorte, Kameras, Schlösser, Alarmanlagen und keinen Freitext von Attributen; diese werden schon in der Datenbank herausgefiltert, bevor eine Antwort entsteht. Ein Administrator passt diese Liste auf der Seite <b>Für Reader verborgen</b> an, und xomtra hält fest, wer sie geändert hat und warum.",
-        "Der MCP-Server, also der Teil, mit dem die KI spricht, hat weder einen Home-Assistant-Token noch den Schlüssel zum gespeicherten Token. Selbst wer ihn übernimmt, kann dein Zuhause also nicht steuern. Mit Home Assistant sprechen nur der Datenimport und die Admin-Seite, und nur lesend. Die Ausnahme ist das Add-on, in dem alles einen Container und den Token des Supervisors teilt; deshalb ist sein MCP-Port nur für dein eigenes Netz gedacht."
+        "Home Assistant oder Microsoft Entra ID, sofern verwendet, übernehmen ausschließlich die Authentifizierung des Benutzers. Berechtigungen werden von xomtra vergeben und in der eigenen Datenbank gespeichert.",
+        "Administratoren von Home Assistant erhalten immer die Rolle <code>xomtra.Admin</code>. Neu angelegte Benutzer besitzen zunächst keine Rolle. Weitere Berechtigungen werden erst durch einen Administrator auf der Seite <b>Zugriff</b> vergeben.",
+        "xomtra identifiziert Benutzer anhand ihrer internen Konto-ID und nicht anhand von Namen oder E-Mail-Adressen, da sich diese ändern können.",
+        "<b>MCP-Tokens.</b> Innerhalb des Heimnetzwerks erhält jedes Gerät ein eigenes Token, das auf der Seite <b>MCP-Tokens</b> erstellt wird. Das Token wird nur einmal angezeigt. xomtra speichert lediglich dessen kryptografischen Fingerabdruck, nicht den eigentlichen Tokenwert.",
+        "Ein Token übernimmt die Berechtigungen des Benutzers, der es erstellt hat. Administratoren können es beispielsweise auf die Rolle <code>xomtra.Reader</code> beschränken. Änderungen an Rollen oder Entzug von Berechtigungen werden innerhalb von 30 Sekunden auf alle ausgegebenen Tokens übertragen. Jeder Benutzer kann seine eigenen Tokens widerrufen. Administratoren können beliebige Tokens widerrufen.",
+        "<b>Zugriff über das Internet.</b> Bei einer Verbindung über Claude.ai erfolgt die Anmeldung über dein Home-Assistant-Konto. Standardmäßig wird dabei eine Zwei-Faktor-Authentifizierung verlangt. Vor der Freigabe des Zugriffs zeigt xomtra immer eine Zustimmungsseite an, auf der die Identität der anfragenden Anwendung eindeutig angegeben wird. Dadurch kann keine fremde Anwendung ohne deine ausdrückliche Zustimmung Zugriff erhalten.",
+        "Nach Abschluss der Anmeldung macht xomtra das erhaltene Home-Assistant-Token ungültig und arbeitet ausschließlich mit einer eigenen Sitzung weiter, die standardmäßig 180 Tage gültig ist. Claude erhält Zugriffstokens mit einer maximalen Gültigkeit von 60 Minuten. Jede Verlängerung wird anhand der aktiven Sitzung und der aktuellen Benutzerrolle geprüft.",
+        "Auf der Seite <b>Zugriff</b> beendet die Schaltfläche <b>Trennen</b> eine Sitzung innerhalb einer Minute. Die Schaltfläche <b>Überall trennen</b> beendet sämtliche aktiven Sitzungen eines Benutzers einschließlich des Zugriffs auf die Administrationsoberfläche.",
+        "<b>Änderungen an Benutzern.</b> Wenn xomtra ein administratives Home-Assistant-Token verwendet, wird die Benutzerliste alle fünf Minuten synchronisiert. Entfernte oder deaktivierte Benutzer verlieren dadurch innerhalb weniger Minuten ihren Zugriff.",
+        "Wenn xomtra mit einem nicht-administrativen Konto betrieben wird, wie in der Docker-Anleitung empfohlen, kann die Benutzerliste nicht eingesehen werden. In diesem Fall sollte zusätzlich zu <b>Überall trennen</b> auch die entsprechende Rolle in xomtra entfernt werden.",
+        "<b>Datenzugriff nach Rollen.</b> Rollen bestimmen, welche Daten einer KI zur Verfügung stehen. Benutzer mit der Rolle Reader sehen standardmäßig keine Personen, Standortdaten, Kameras, Türschlösser, Alarme oder Freitextattribute. Diese Daten werden bereits auf Datenbankebene gefiltert, bevor eine Antwort erzeugt wird.",
+        "Administratoren können die Liste auf der Seite <b>Für Reader verborgen</b> anpassen. Jede Änderung wird inklusive Benutzer und Begründung im Audit-Protokoll gespeichert.",
+        "<b>Trennung des MCP-Servers.</b> Der MCP-Server, also die Komponente, mit der die KI kommuniziert, besitzt keinen Zugriff auf das Home-Assistant-Token und auch nicht auf die Schlüssel, die für dessen Entschlüsselung erforderlich wären. Eine Kompromittierung des MCP-Servers allein ermöglicht daher keine Steuerung von Geräten über Home Assistant.",
+        "Mit Home Assistant kommunizieren ausschließlich die Komponenten für Datenerfassung und Administration, und dies nur read only.",
+        "Eine Ausnahme bildet das Home-Assistant-Add-on, bei dem alle Komponenten denselben Container und dasselbe Supervisor-Token verwenden. Aus diesem Grund ist der MCP-Port in dieser Variante ausschließlich für vertrauenswürdige lokale Netzwerke vorgesehen."
       ]
     },
     {
       "id": "queries",
-      "h": "Abfragen können nur lesen",
+      "h": "Abfragen dürfen nur lesen",
       "b": [
-        "Fragt die KI in SQL, prüfen drei Ebenen die Abfrage: nur eine lesende Abfrage über die Views, die ihre Rolle erlaubt, eine read only geöffnete Datenbank ohne Zugriff auf Dateien oder Netzwerk und Views, die schon weglassen, was die Rolle nicht sehen darf.",
-        "Jeder Aufruf wird protokolliert: wer gefragt hat, was, und ob es erlaubt war. Kann der Eintrag nicht gespeichert werden, bekommt die KI einen Fehler statt der Daten."
+        "Wenn eine KI SQL-Abfragen verwendet, durchläuft jede Anfrage drei Schutzebenen:",
+        {
+          "ul": [
+            "Es ist ausschließlich eine einzelne Leseabfrage erlaubt.",
+            "Die Datenbank wird read only ohne Zugriff auf Netzwerk oder Dateisystem geöffnet.",
+            "Es können nur Views abgefragt werden, die die Rollenbeschränkungen des jeweiligen Benutzers bereits berücksichtigen."
+          ]
+        },
+        "Jeder Aufruf wird im Audit-Protokoll gespeichert:",
+        {
+          "ul": [
+            "welcher Benutzer die Anfrage gestellt hat,",
+            "auf welche Daten zugegriffen werden sollte,",
+            "ob die Anfrage zulässig war."
+          ]
+        },
+        "Kann der Audit-Eintrag nicht gespeichert werden, wird die Anfrage abgelehnt und die KI erhält eine Fehlermeldung."
       ]
     },
     {
       "id": "admin",
-      "h": "Die Admin-Seite",
+      "h": "Administrationsoberfläche",
       "b": [
-        "Du meldest dich mit deinem Home-Assistant-Konto an oder mit Microsoft Entra ID, im Add-on direkt aus Home Assistant. Nach der Anmeldung widerruft xomtra den erhaltenen Home-Assistant-Token und behält so keinen Home-Assistant-Token der angemeldeten Person. Die Sitzung liegt in xomtras Datenbank: Abmelden beendet sie, und eine geänderte Rolle gilt ab dem nächsten Klick.",
-        "Jede Seite legt fest, welche Rollen sie öffnen dürfen, und der Server prüft das bei jeder Anfrage. Ein Leser sieht nur seine eigenen MCP-Tokens und die Anleitung zum Verbinden von Clients; alles andere lehnt der Server ab und schreibt es ins Audit-Log.",
-        "Eine neue Installation öffnest du mit einem Einrichtungslink, der nur einmal und höchstens 24 Stunden gilt. Erzeugen kann ihn nur, wer auf dem Server einen Befehl ausführen darf.",
-        "Standardmäßig antwortet die Admin-Seite nur im lokalen Netz, im Add-on nur über Home Assistant. Sie lädt nichts von fremden Seiten und schützt jedes Formular gegen gefälschte Anfragen."
+        "Die Anmeldung an der Administrationsoberfläche erfolgt über Home Assistant oder Microsoft Entra ID. Beim Home-Assistant-Add-on erfolgt die Anmeldung direkt aus Home Assistant heraus.",
+        "Nach der Anmeldung macht xomtra das erhaltene Home-Assistant-Token ungültig und verwendet stattdessen eine eigene Sitzung in der xomtra-Datenbank. Durch das Abmelden wird die Sitzung beendet. Änderungen an Rollen werden bei der nächsten Anfrage wirksam.",
+        "Für jede Seite sind die zulässigen Rollen definiert. Der Server überprüft diese Berechtigungen bei jeder einzelnen Anfrage. Benutzer mit der Rolle Reader sehen ausschließlich ihre eigenen MCP-Tokens sowie Verbindungsanleitungen für Clients. Alle anderen Zugriffe werden abgelehnt und im Audit-Protokoll festgehalten.",
+        "Die Erstkonfiguration erfolgt über einen einmaligen Einrichtungslink mit einer maximalen Gültigkeit von 24 Stunden. Dieser Link kann nur von Benutzern erzeugt werden, die Befehle auf dem Server ausführen dürfen.",
+        "Standardmäßig ist die Administrationsoberfläche nur aus dem lokalen Netzwerk beziehungsweise beim Home-Assistant-Add-on nur über Home Assistant erreichbar. Es werden keine externen Skripte oder Inhalte von Drittanbietern geladen, und sämtliche Formulare sind gegen Cross-Site-Request-Forgery geschützt."
       ]
     },
     {
       "id": "network",
-      "h": "Im Heimnetz, oder vorsichtig im Internet",
+      "h": "Im Heimnetz oder kontrolliert über das Internet",
       "b": [
         {
           "ul": [
-            "<b>Home-Assistant-Add-on:</b> Der MCP-Port ist für Clients im lokalen Netz (Claude Desktop, Claude Code und andere). Er nutzt unverschlüsseltes HTTP, verwende ihn also nur in einem Netz, dem du vertraust; er ist nicht dafür gedacht, ins Internet geöffnet zu werden.",
-            "<b>Docker:</b> HTTPS im Heimnetz mit xomtras eigener lokaler Zertifizierungsstelle.",
-            "<b>Zugriff aus dem Internet</b> (für Claude.ai): xomtra steht hinter Caddy mit einem Let's-Encrypt-Zertifikat. Von überall erreichbar sind nur die Anmeldeseiten; die Datenschnittstellen antworten nur den veröffentlichten Adressen von Claude. Angemeldet wird mit einem Home-Assistant-Konto oder, wenn du es wählst, mit Microsoft Entra ID."
+            "<b>Home-Assistant-Add-on:</b> Der MCP-Port ist für Clients im lokalen Netzwerk vorgesehen, beispielsweise Claude Desktop oder Claude Code. Die Kommunikation erfolgt über unverschlüsseltes HTTP und ist daher ausschließlich für vertrauenswürdige lokale Netzwerke vorgesehen. Sie ist nicht für eine direkte Veröffentlichung im Internet konzipiert.",
+            "<b>Docker:</b> Die Kommunikation im Heimnetz erfolgt über HTTPS mit einer lokalen Zertifizierungsstelle von xomtra.",
+            "<b>Zugriff aus dem Internet</b> (für Claude.ai): xomtra wird hinter dem Reverse Proxy Caddy mit Let's-Encrypt-Zertifikaten betrieben. Aus dem Internet sind ausschließlich die Anmeldeseiten erreichbar. Datenschnittstellen antworten nur auf Anfragen von den veröffentlichten IP-Adressen von Claude. Die Anmeldung erfolgt über dein Home-Assistant-Konto oder alternativ über Microsoft Entra ID, sofern diese verwendet wird."
           ]
         }
       ]
     },
     {
       "id": "build",
-      "h": "Offen gebaut, signiert",
+      "h": "Öffentlich entwickelt, signiert ausgeliefert",
       "b": [
-        "Release-Images baut nur GitHub Actions aus dem öffentlichen Code, prüft sie auf bekannte Schwachstellen und signiert sie mit cosign, sodass du prüfen kannst, dass ein Image aus dem xomtra-Repository stammt. Ein Release liefert genau die Images aus, die die Tests bestanden haben. Commits und Release-Tags sind signiert.",
-        "Schlüssel und Passwörter werden bei der Installation auf deinem Rechner erzeugt; der Code hat keine voreingestellten Geheimnisse. Die Dienste laufen ohne Root-Rechte und mit einem schreibgeschützten Dateisystem."
+        "Produktive Images werden von GitHub Actions direkt aus dem öffentlichen Quellcode erstellt. Vor einer Veröffentlichung durchlaufen sie automatisch:",
+        {
+          "ul": [
+            "Tests,",
+            "Prüfungen auf bekannte Sicherheitslücken,",
+            "eine digitale Signierung mit cosign."
+          ]
+        },
+        "Dadurch können Herkunft und Integrität der Images überprüft werden. In eine Veröffentlichung gelangen ausschließlich Images, die sämtliche Prüfungen erfolgreich bestanden haben. Sowohl Commits als auch Release-Tags sind signiert.",
+        "Schlüssel und Passwörter werden erst während der Installation auf deinem System erzeugt. Der Quellcode enthält keine fest eingebetteten Geheimnisse. Die Dienste laufen standardmäßig nicht mit Root-Rechten und verwenden ein schreibgeschütztes Dateisystem."
       ]
     },
     {
       "id": "data",
       "h": "Deine Daten und deine KI",
       "b": [
-        "Der Verlauf bleibt auf dem Rechner, auf dem xomtra läuft, und xomtra selbst schickt ihn nirgendwohin. Was dein KI-Client für eine Antwort abruft, geht unter deinem eigenen Konto und nach dessen Bedingungen an seinen Anbieter. Was er abrufen kann, bestimmen Rollen und Labels.",
-        "xomtra bindet seine Daten an eine Home-Assistant-Instanz. Führt eine Verbindung zu einer anderen, etwa nach einer Neuinstallation von Home Assistant, schreibt xomtra nichts von ihr, bis ein Administrator auf der Seite <b>HA-Instanz</b> entscheidet: die Daten behalten und die Verbindung korrigieren, oder sie löschen und mit der neuen Instanz neu beginnen.",
-        "xomtra gibt der KI außerdem Leitplanken für ihre Antworten. Der feste Kern gilt immer: nur Werte, die aus xomtra abgerufen wurden, keine Schlüsse über Anwesenheit, Schlaf oder Gesundheit einer Person, wenn du nicht danach fragst, keine Witze über Unfälle oder Gefahren für Leben und Gesundheit und nichts Diskriminierendes, Politisches oder Religiöses. Dazu kommt das Set von Antwortrichtlinien, das du auf der Admin-Seite <b>MCP-Setup</b> wählst. Die Sets liegen auf deinem Rechner, nur Administratoren können sie ändern, und kein Text für das Modell kommt von xomtra.com. Die Leitplanken leiten das Modell, sie sind keine Sicherheitsgrenze."
+        "Die Historie verbleibt auf dem System, auf dem xomtra ausgeführt wird. xomtra selbst übermittelt keine Daten an externe Systeme.",
+        "Fordert ein KI-Client Daten zur Beantwortung einer Anfrage an, werden diese unter deinem eigenen Benutzerkonto und gemäß den Bedingungen des jeweiligen KI-Anbieters übertragen. Welche Daten verfügbar sind, bestimmen die in xomtra konfigurierten Rollen und Labels.",
+        "<b>Bindung an eine bestimmte Home-Assistant-Instanz.</b> xomtra verknüpft seine Daten mit einer konkreten Home-Assistant-Instanz. Wenn sich die angebundene Home-Assistant-Instanz ändert, beispielsweise nach einer Neuinstallation, beginnt xomtra nicht automatisch mit dem Schreiben neuer Daten. Der Administrator muss auf der Seite <b>HA-Instanz</b> entscheiden, ob:",
+        {
+          "ul": [
+            "bestehende Daten erhalten und die Verbindung korrigiert werden sollen,",
+            "oder die vorhandenen Daten gelöscht und die Datenerfassung mit der neuen Instanz neu begonnen werden soll."
+          ]
+        },
+        "<b>Leitplanken für KI-Antworten.</b> xomtra stellt der KI zusätzlich Regeln für Antworten zur Verfügung. Folgende Grundregeln gelten immer:",
+        {
+          "ul": [
+            "Antworten basieren ausschließlich auf Daten, die in xomtra verfügbar sind.",
+            "Aussagen über Anwesenheit, Schlaf oder Gesundheitszustand von Personen werden nur getroffen, wenn der Benutzer ausdrücklich danach fragt.",
+            "Antworten dürfen Situationen mit Gefährdung von Leben, Gesundheit oder Eigentum nicht verharmlosen.",
+            "Antworten dürfen keine diskriminierenden, politischen oder religiösen Inhalte erzeugen."
+          ]
+        },
+        "Ergänzt werden diese Regeln durch einen Anweisungssatz, den Administratoren auf der Seite <b>MCP-Setup</b> auswählen können. Diese Anweisungen werden ausschließlich auf deinem eigenen System gespeichert, können nur von Administratoren geändert werden, und von xomtra.com wird kein Text zur Steuerung des Modells bereitgestellt.",
+        {
+          "note": "Die Leitplanken definieren das gewünschte Verhalten des Modells. Sie stellen jedoch keine eigenständige Sicherheitsschicht dar."
+        }
       ]
     }
   ],
