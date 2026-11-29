@@ -37,7 +37,7 @@
       ],
       [
         "Uložení",
-        "vlastní data lake",
+        "vlastní Data Lake",
         "roky, komprimovaně"
       ],
       [
@@ -92,9 +92,9 @@
     },
     {
       "id": "store",
-      "h": "Roky historie ve vlastním data lake",
+      "h": "Roky historie ve vlastním Data Lake",
       "b": [
-        "Data se ukládají do data lake na vašem disku ve formě komprimovaných sloupcových souborů s lehkým katalogem (DuckLake).",
+        "Data se ukládají do Data Lake na vašem disku ve formě komprimovaných sloupcových souborů s lehkým katalogem (DuckLake).",
         "Databáze Home Assistantu zůstává beze změny a neroste kvůli dlouhodobé historii. Historie tak může sahat roky zpět, nikoli pouze několik dní nebo týdnů."
       ]
     },
@@ -167,7 +167,7 @@
         "Triviální nálezy, například očekávaná souvislost mezi výrobou fotovoltaiky a slunečním svitem, zůstávají standardně skryté.",
         "Každé pondělí ráno xomtra uloží přehled uplynulého týdne. Můžete se tak zeptat, co je nového, co zmizelo nebo co bylo neobvyklé.",
         "Váš AI asistent čte nálezy přes MCP pomocí stejných nástrojů read only, jaké používá každý jiný dotaz, a převádí je do srozumitelné podoby.",
-        "Jeho odpovědi se řídí pravidly xomtry: pevným jádrem, které například nevyhodnocuje zdravotní stav osob a závěry o přítomnosti osob uvádí pouze tehdy, pokud o ně uživatel výslovně požádá, a sadou pokynů, kterou lze nastavit v administraci."
+        "Jeho odpovědi se řídí pravidly xomtry: pevným jádrem, které například závěry o přítomnosti nebo zdravotním stavu osob uvádí pouze tehdy, pokud o ně uživatel výslovně požádá, a sadou pokynů, kterou lze nastavit v administraci."
       ]
     },
     {
@@ -201,7 +201,7 @@
       "h": "Testováno vědeckou metodou",
       "b": [
         "Každá změna analytických algoritmů prochází před vydáním měřením a ověřením. Výsledky zveřejňujeme včetně oblastí, které zatím nesplňují cílové parametry.",
-        "Ve veřejných datech jsou falešné souvislosti mezi různými domácnostmi vzácné. V syntetických domácnostech xomtra spolehlivě nachází silné známé souvislosti. Malé domácnosti, domácnosti bez přiřazených oblastí a domácnosti bez entity přítomnosti zatím vykazují více falešných souvislostí, než je cílová hodnota, a část středně silných anomálií může zůstat nezachycena.",
+        "Ve veřejných datech jsou falešné souvislosti mezi různými domácnostmi vzácné. V syntetických domácnostech xomtra spolehlivě nachází silné přímé souvislosti. Malé domácnosti, domácnosti bez přiřazených oblastí a domácnosti bez entity přítomnosti zatím vykazují více falešných souvislostí, než je cílová hodnota, a část anomálií, zejména středně silných, může zůstat nezachycena.",
         "Samostatně ověřujeme také praktickou užitečnost nálezů pro uživatele. Metodika hodnocení je zveřejněna předem, samotná uživatelská hodnocení zatím nejsou k dispozici.",
         "Všechna naměřená čísla, běhy, které je vytvořily, i kritéria potřebná pro vydání nové verze jsou veřejně dostupná v dokumentu vyhodnocení na GitHubu.",
         "Používané testy:",

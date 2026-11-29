@@ -2,7 +2,7 @@
   "nav": "Methode",
   "crumb": "Methode",
   "title": "Wie xomtra dein Zuhause versteht",
-  "desc": "Statistik für Haushalte: wie xomtra aus der Home-Assistant-Historie Befunde macht, denen man trauen kann, was vor jedem Release getestet wird und wo die Grenzen liegen.",
+  "desc": "Statistik für Haushalte: wie xomtra aus der Home-Assistant-Historie Erkenntnisse macht, denen man trauen kann, was vor jedem Release getestet wird und wo die Grenzen liegen.",
   "lead": "Jede Nacht analysiert xomtra die Historie deines Zuhauses und bewertet, welche Ereignisse zusammenhängen, was ungewöhnlich war und was sich dauerhaft verändert hat. Statt fester Grenzwerte für einzelne Sensoren nutzt xomtra statistische Verfahren, die berücksichtigen, wie häufig ähnliche Zusammenhänge im normalen Haushaltsbetrieb zufällig entstehen können.",
   "facts": [
     [
@@ -28,7 +28,7 @@
       [
         "Home Assistant",
         "Zustände, Statistiken",
-        "eigenes Konto"
+        "eigenes Konto, read only"
       ],
       [
         "Erfassung",
@@ -167,7 +167,7 @@
         "Triviale Erkenntnisse, beispielsweise der erwartbare Zusammenhang zwischen Photovoltaik-Ertrag und Sonneneinstrahlung, bleiben standardmäßig ausgeblendet.",
         "Jeden Montagmorgen erstellt xomtra eine Zusammenfassung der vergangenen Woche. Dadurch kannst du nachfragen, was neu ist, was verschwunden ist oder welche ungewöhnlichen Ereignisse aufgetreten sind.",
         "Dein KI-Assistent greift über MCP mit denselben Read-only-Werkzeugen auf die Erkenntnisse zu wie jede andere Anfrage und übersetzt sie in verständliche Sprache.",
-        "Seine Antworten folgen den Regeln von xomtra: einem festen Kern, der beispielsweise keine Aussagen über den Gesundheitszustand von Personen trifft und Informationen zur Anwesenheit von Personen nur dann ausgibt, wenn der Benutzer ausdrücklich danach fragt, sowie einem konfigurierbaren Satz von Anweisungen in der Administrationsoberfläche."
+        "Seine Antworten folgen den Regeln von xomtra: einem festen Kern, der beispielsweise Aussagen über die Anwesenheit oder den Gesundheitszustand von Personen nur dann trifft, wenn der Benutzer ausdrücklich danach fragt, sowie einem konfigurierbaren Satz von Anweisungen in der Administrationsoberfläche."
       ]
     },
     {
@@ -201,7 +201,7 @@
       "h": "Wissenschaftlich getestet",
       "b": [
         "Jede Änderung an den Analysealgorithmen wird vor der Veröffentlichung gemessen und überprüft. Wir veröffentlichen die Ergebnisse einschließlich der Bereiche, die die Zielwerte noch nicht erfüllen.",
-        "In öffentlichen Datensätzen sind falsche Zusammenhänge zwischen verschiedenen Haushalten selten. In synthetischen Haushalten erkennt xomtra zuverlässig bekannte starke Zusammenhänge. Kleine Haushalte, Haushalte ohne Bereichszuordnung und Haushalte ohne Anwesenheitsentität erzeugen derzeit noch mehr falsche Zusammenhänge als angestrebt, und ein Teil mittelstarker Anomalien kann unentdeckt bleiben.",
+        "In öffentlichen Datensätzen sind falsche Zusammenhänge zwischen verschiedenen Haushalten selten. In synthetischen Haushalten erkennt xomtra zuverlässig starke direkte Zusammenhänge. Kleine Haushalte, Haushalte ohne Bereichszuordnung und Haushalte ohne Anwesenheitsentität erzeugen derzeit noch mehr falsche Zusammenhänge als angestrebt, und ein Teil der Anomalien, vor allem mittelstarker, kann unentdeckt bleiben.",
         "Zusätzlich überprüfen wir den praktischen Nutzen der Erkenntnisse für Anwender. Die Bewertungsmethodik wird vorab veröffentlicht, Anwenderbewertungen liegen derzeit jedoch noch nicht vor.",
         "Alle Messwerte, die zugrunde liegenden Testläufe sowie die Kriterien für die Veröffentlichung neuer Versionen sind öffentlich im Evaluierungsdokument auf GitHub einsehbar.",
         "Verwendete Tests:",
@@ -216,6 +216,6 @@
     }
   ],
   "docs": "Evaluation der Analysen auf GitHub",
-  "help": "Fragen, oder ein Befund, der falsch aussieht? Schreib an support@xomtra.com oder eröffne ein Issue auf GitHub.",
+  "help": "Fragen, oder eine Erkenntnis, die falsch aussieht? Schreib an support@xomtra.com oder eröffne ein Issue auf GitHub.",
   "more": "So funktioniert die Analyse"
 }
