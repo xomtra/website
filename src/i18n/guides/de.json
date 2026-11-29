@@ -37,16 +37,11 @@
       {
         "h": "Add-on installieren und starten",
         "b": [
-          "Lade den Store neu, öffne <b>xomtra</b> und wähle <b>Installieren</b>. Der Supervisor lädt das signierte Image für dein System. Lass <b>Beim Booten starten</b> und <b>Watchdog</b> an und wähle <b>Starten</b>.",
-          "Der erste Start legt die Datenbank und alle internen Schlüssel im Datenordner des Add-ons an; das dauert etwa eine Minute. Niemand muss ein Passwort eintippen. Danach lädt xomtra im Hintergrund den Verlauf, den Home Assistant noch hat."
-        ]
-      },
-      {
-        "h": "MCP-Adresse setzen",
-        "b": [
-          "MCP-Clients erreichen xomtra auf Port 8000 deines Home Assistant Hosts. Setze im Tab <b>Konfiguration</b> <code>mcp_url</code> auf die Adresse, unter der deine Computer Home Assistant erreichen, zum Beispiel:",
+          "Lade den Store neu, öffne <b>xomtra</b> und wähle <b>Installieren</b>. Der Supervisor lädt das signierte Image für dein System. Lass <b>Beim Booten starten</b> und <b>Watchdog</b> an.",
+          "Vor dem Start kannst du im Tab <b>Konfiguration</b> <code>mcp_url</code> setzen: die Adresse, unter der MCP-Clients xomtra erreichen (Port 8000 deines Home Assistant Hosts). Sie steht bei jedem neuen Token, zum Beispiel:",
           {"code": "ha_mcpurl"},
-          "Die Einstellung ist optional: Ohne sie nimmt die Admin-Seite den Host, unter dem du Home Assistant geöffnet hast. Sie steht bei jedem neuen Token, also einmal setzen und die Anleitungen stimmen immer. Speichern und das Add-on neu starten."
+          "Die Einstellung ist optional: Ohne sie nimmt die Admin-Seite den Host, unter dem du Home Assistant geöffnet hast. Wähle dann <b>Starten</b>.",
+          "Der erste Start legt die Datenbank und alle internen Schlüssel im Datenordner des Add-ons an; das dauert etwa eine Minute. Niemand muss ein Passwort eintippen. Danach lädt xomtra im Hintergrund den Verlauf, den Home Assistant noch hat."
         ]
       },
       {
@@ -71,7 +66,7 @@
         ]
       },
       {
-        "h": "Wählen, wie xomtra antwortet",
+        "h": "Optional: Wählen, wie xomtra antwortet",
         "b": [
           "Auf der Admin-Seite <b>MCP-Setup</b> wählst du die Leitplanken für die Antworten deines Assistenten. Das Set <b>Standard</b> sucht zuerst die relevanten Daten, gibt zuerst die Antwort und dann die Belege als Diagramm oder Tabelle, in freundlichem Ton. <b>Knapp</b> antwortet so knapp wie möglich, und du kannst jedes Set duplizieren und ein eigenes schreiben. Über jedem Set gilt immer ein fester Kern: nur Werte, die aus xomtra abgerufen wurden, keine Schlüsse über Anwesenheit, Schlaf oder Gesundheit einer Person, wenn du nicht danach fragst, und keine Witze über Unfälle oder Gefahren für Leben und Gesundheit. Eine Änderung gilt innerhalb von 30 Sekunden, ohne Neustart."
         ]
@@ -80,7 +75,7 @@
         "h": "Backups und Updates",
         "b": [
           "Home-Assistant-Backups enthalten Tokens, Einstellungen, Antwort-Sets und verworfene Befunde von xomtra, aber nicht den Lake mit dem Verlauf (zig GB). Nach einer Wiederherstellung legt xomtra einen neuen Lake an, lädt den Verlauf so weit zurück, wie Home Assistant ihn noch hat, und berechnet die Befunde neu.",
-          "Neue Versionen erscheinen in Home Assistant als Add-on-Updates. Lies vor dem Update die Release Notes: Vor Version 1.0 kann ein Minor-Release Einstellungen ändern."
+          "Neue Versionen erscheinen in Home Assistant als Add-on-Updates. Lies vor dem Update die Release Notes und lass im Update-Dialog das Backup an: Eine neue Version kann die Datenbank auf ein neues Schema bringen, das eine ältere Version nicht mehr liest; zurück geht es dann nur über dieses Backup."
         ]
       }
     ]
@@ -119,11 +114,11 @@
         ]
       },
       {
-        "h": "Images pinnen",
+        "h": "Die Datei .env anlegen",
         "b": [
           "Du musst keine Passwörter ausfüllen: Die internen Passwörter und Schlüssel erzeugt xomtra beim ersten Start selbst. Die einzige Datei, die du anlegst, ist <code>.env</code> mit den gepinnten Images:",
           {"code": "dk_pin_new"},
-          "Optional: Soll xomtra unter einem Namen statt der LAN-Adresse erreichbar sein, trage den Namen jetzt ein, noch vor dem ersten Start. Er muss nur auf deinen eigenen Rechnern zu diesem Server auflösen (zum Beispiel ein DNS-Eintrag im Router); öffentliches DNS ist nicht nötig. Du kannst ihn später ändern und dann <code>docker compose up -d --force-recreate</code> ausführen.",
+          "Optional: Soll xomtra unter einem Namen statt der LAN-Adresse erreichbar sein, trage den Namen jetzt ein, noch vor dem ersten Start. Er muss nur auf deinen eigenen Rechnern zu diesem Server auflösen (zum Beispiel ein DNS-Eintrag im Router); öffentliches DNS ist nicht nötig. Ohne Namen nimmt xomtra die LAN-Adresse des Servers; reserviere sie dann im Router, damit DHCP sie nicht ändert. Den Namen kannst du später ändern und dann <code>docker compose up -d --force-recreate</code> ausführen.",
           {"code": "dk_host"}
         ]
       },
@@ -131,7 +126,7 @@
         "h": "xomtra starten",
         "b": [
           {"code": "dk_up"},
-          "Beim ersten Start erzeugt der einmalige Dienst <code>secrets-init</code> alle internen Passwörter und Schlüssel im Docker Volume <code>secrets</code> und ermittelt die Adresse dieses Servers in deinem LAN; die Admin-Seite läuft dann unter <code>https://&lt;server&gt;/admin/</code> (das bloße <code>https://&lt;server&gt;/</code> ist keine Seite). Zum ersten Mal öffnest du sie über den Einrichtungslink im Schritt <b>Home Assistant verbinden</b>. Nach wenigen Minuten sollten alle Dienste <code>running</code> oder <code>healthy</code> sein. <code>docker compose up -d</code> selbst gibt den einmaligen Einrichtungslink nicht aus; das macht der letzte Befehl (du brauchst ihn im Schritt <b>Home Assistant verbinden</b>)."
+          "Beim ersten Start erzeugt der einmalige Dienst <code>secrets-init</code> alle internen Passwörter und Schlüssel im Docker Volume <code>secrets</code> und ermittelt die Adresse dieses Servers in deinem LAN. Nach wenigen Minuten sollten alle Dienste <code>running</code> oder <code>healthy</code> sein. Die Admin-Seite läuft dann unter <code>https://&lt;server&gt;/admin/</code> (das bloße <code>https://&lt;server&gt;/</code> ist keine Seite); zum ersten Mal öffnest du sie über den Einrichtungslink im Schritt <b>Home Assistant verbinden</b>."
         ]
       },
       {
@@ -145,19 +140,8 @@
         "b": [
           "Solange Home Assistant nicht verbunden ist, gibt dieser Befehl einen einmaligen Einrichtungslink aus (er steht auch im Log des Admin-Dienstes):",
           {"code": "dk_setup"},
-          "Öffne den Link in einem Browser in deinem LAN (der Browser warnt wegen des Zertifikats, das ist erwartet; siehe nächster Schritt). Gib die Home Assistant URL ein, wie dieser Server sie erreicht, zum Beispiel <code>http://192.168.1.10:8123</code>, und den Token aus dem vorigen Schritt.",
+          "Öffne den Link in einem Browser in deinem LAN (der Browser warnt wegen des Zertifikats, das ist erwartet). Gib die Home Assistant URL ein, wie dieser Server sie erreicht, zum Beispiel <code>http://192.168.1.10:8123</code>, und den Token aus dem vorigen Schritt.",
           "xomtra prüft die Verbindung vor dem Speichern und legt den Token verschlüsselt in seiner Datenbank ab, nicht in einer Datei. Der Link gilt nur einmal und höchstens 24 Stunden (derselbe Befehl gibt einen neuen aus); danach lädt der Verlauf aus Home Assistant im Hintergrund. URL oder Token kannst du später auf der Admin-Seite unter <b>Übersicht</b> ändern."
-        ]
-      },
-      {
-        "h": "Dem Zertifikat des Servers vertrauen",
-        "b": [
-          "Caddy stellt das Zertifikat deines Servers aus einer eigenen lokalen Zertifizierungsstelle aus. Lade sie einmal von <code>https://&lt;server&gt;/xomtra-ca.crt</code> (der Browser warnt beim ersten Mal, das ist erwartet) und vergleiche den Fingerabdruck mit dem Server:",
-          {"code": "dk_ca"},
-          "Auf deinem Computer muss die heruntergeladene Datei denselben Fingerabdruck zeigen:",
-          {"code": "dk_ca_local"},
-          "<b>Claude Desktop braucht hier nichts</b>: Die Erweiterung von der Admin-Seite bringt das Zertifikat mit. <b>Für Claude Code ist das nötig</b> (und für Claude Desktop mit einer Erweiterung, die nicht von der Admin-Seite stammt): Anders als der Browser kann es die Warnung nicht übergehen und bricht mit <code>unable to get local issuer certificate</code> ab. Starte Claude Code mit <code>NODE_EXTRA_CA_CERTS=/pfad/zu/xomtra-ca.crt</code> (empfohlen, ohne Änderung am System) oder vertraue dem Zertifikat auf dem ganzen Computer:",
-          {"code": "dk_trust"}
         ]
       },
       {
@@ -165,13 +149,24 @@
         "b": [
           "Öffne <code>https://&lt;server&gt;/admin/</code>, melde dich als Home Assistant Administrator an und gehe zu <b>MCP-Tokens</b>. Stelle einen Token pro Gerät aus (<code>xomtra.Reader</code> für die meisten, einen Token mit deiner Rolle <code>xomtra.Admin</code> nur auf deinem eigenen Gerät); er wird <b>nur einmal</b> angezeigt. Andere Personen im Haushalt können sich mit ihrem eigenen Home-Assistant-Konto anmelden, sobald du ihnen auf der Seite <b>Zugriff</b> eine Rolle gibst, und eigene Tokens ausstellen.",
           "<b>Claude Desktop:</b> Klicke nach dem Ausstellen des Tokens auf <b>Für Claude Desktop herunterladen</b> (auch auf <b>Clients verbinden</b>), öffne <code>xomtra.mcpb</code>, füge den Token ein und installiere. Die Datei ist für deinen Server gemacht: Adresse und Zertifikat sind eingetragen und die Erweiterung vertraut nur diesem Zertifikat, daher muss nichts in den Computer importiert werden. Der Token ist nicht in der Datei, Claude Desktop speichert ihn als Geheimnis.",
-          "<b>Claude Code</b> (ist das Zertifikat nicht im Zertifikatsspeicher, starte Claude Code mit <code>NODE_EXTRA_CA_CERTS=/pfad/zu/xomtra-ca.crt</code>):",
-          {"code": "dk_claude_code"},
-          {"note": "Claude im Web und in den Handy-Apps verbindet sich von den Servern von Anthropic und erreicht dein LAN nicht. Dafür stellst du die Installation auf <a href=\"{internet}\">Zugriff aus dem Internet</a> um: eine fortgeschrittene Einrichtung mit eigener Domain und Portweiterleitung, die die persönlichen Tokens ersetzt."}
+          "<b>Claude Code</b> muss dem Zertifikat des Servers vertrauen: Anders als der Browser kann es die Warnung nicht übergehen und bricht mit <code>unable to get local issuer certificate</code> ab. Caddy stellt das Zertifikat aus einer eigenen lokalen Zertifizierungsstelle aus. Lade ihr Zertifikat einmal von <code>https://&lt;server&gt;/xomtra-ca.crt</code> und vergleiche den Fingerabdruck mit dem Server:",
+          {"code": "dk_ca"},
+          "Auf deinem Computer muss die heruntergeladene Datei denselben Fingerabdruck zeigen:",
+          {"code": "dk_ca_local"},
+          "Starte Claude Code dann mit <code>NODE_EXTRA_CA_CERTS=/pfad/zu/xomtra-ca.crt</code> (empfohlen, ohne Änderung am System) oder vertraue dem Zertifikat auf dem ganzen Computer (das gilt auch für Claude Desktop mit einer Erweiterung, die nicht von der Admin-Seite stammt):",
+          {"code": "dk_trust"},
+          "Zum Schluss fügst du den Server hinzu:",
+          {"code": "dk_claude_code"}
         ]
       },
       {
-        "h": "Wählen, wie xomtra antwortet",
+        "h": "Optional: Zugriff aus dem Internet",
+        "b": [
+          "Claude im Web und in den Handy-Apps verbindet sich von den Servern von Anthropic und erreicht dein LAN nicht. Dafür stellst du die Installation auf <a href=\"{internet}\">Zugriff aus dem Internet</a> um: eine fortgeschrittene Einrichtung mit eigener Domain und Portweiterleitung, die die persönlichen Tokens ersetzt."
+        ]
+      },
+      {
+        "h": "Optional: Wählen, wie xomtra antwortet",
         "b": [
           "Auf der Admin-Seite <b>MCP-Setup</b> wählst du die Leitplanken für die Antworten deines Assistenten. Das Set <b>Standard</b> sucht zuerst die relevanten Daten, gibt zuerst die Antwort und dann die Belege als Diagramm oder Tabelle, in freundlichem Ton. <b>Knapp</b> antwortet so knapp wie möglich, und du kannst jedes Set duplizieren und ein eigenes schreiben. Über jedem Set gilt immer ein fester Kern: nur Werte, die aus xomtra abgerufen wurden, keine Schlüsse über Anwesenheit, Schlaf oder Gesundheit einer Person, wenn du nicht danach fragst, und keine Witze über Unfälle oder Gefahren für Leben und Gesundheit. Eine Änderung gilt innerhalb von 30 Sekunden, ohne Neustart."
         ]
@@ -179,13 +174,11 @@
       {
         "h": "Upgrade",
         "b": [
-          "Lies zuerst die Release Notes zwischen deiner und der neuen Version. Setze dann in <code>xomtra/deploy/compose</code> <code>VERSION</code> wie in Schritt 2 und führe aus:",
+          "Lies die Release Notes zwischen deiner und der neuen Version und sichere xomtra (ein kaltes Backup wie in der <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">Backup-Anleitung</a> reicht). Ermittle dann in <code>xomtra/deploy/compose</code> die neue Version wie in Schritt 2:",
+          {"code": "dk_version"},
+          "Lade das neue Release, prüfe es, entpacke es über das alte (deine <code>.env</code> ist nicht im Archiv und bleibt), ersetze die Image-Pins und starte. Der letzte Befehl muss bei den xomtra-Diensten die neue Version zeigen:",
           {"code": "dk_upgrade"},
-          "Pinne die neuen Images und starte neu:",
-          {"code": "dk_pin"},
-          {"code": "dk_pull"},
-          "Passwörter und Schlüssel bleiben im Docker Volume <code>secrets</code>. Eine Installation von vor Version 0.7.0 hat sie noch in <code>.env</code>; der erste Start der neuen Version übernimmt sie automatisch, danach kannst du sie aus <code>.env</code> löschen.",
-          "Zurück geht es mit dem Archiv der vorherigen Version, genauso entpackt, dem Backup der <code>.env</code> und <code>docker compose up -d</code>. Sichere die Maschine oder die Docker Volumes regelmäßig: Sie enthalten den ganzen Verlauf, und ohne das Volume <code>secrets</code> lassen sich die Daten nicht lesen."
+          "Zurück: Eine neue Version kann die Datenbanken auf ein neues Schema bringen, und eine ältere Version lehnt sie dann ab. Für den Weg zurück stellst du das Backup von vor dem Upgrade wieder her (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">Wiederherstellung</a>), entpackst das Archiv der vorherigen Version und holst die <code>.env</code> aus <code>.env.bak-…</code> zurück."
         ]
       },
       {
@@ -213,18 +206,14 @@
     "facts": [["Dauer", "etwa 30 Minuten"], ["Voraussetzung", "eigene Domain bei Cloudflare, Port 443"], ["Zugriff", "claude.ai, Anmeldung mit Home Assistant"]],
     "steps": [
       {
-        "h": "Entscheide, ob du es brauchst",
+        "h": "Bevor du anfängst",
         "b": [
           {"ul": [
             "<b>Immer nur ein Zugriffsmodus.</b> xomtra läuft entweder mit lokalem Zugriff (persönliche Tokens, nur LAN) oder mit Zugriff aus dem Internet (claude.ai, OAuth-Anmeldung). Der MCP-Server prüft Aufrufer auf eine Art und Caddy hat eine Konfiguration, persönliche Tokens werden also nie aus dem Internet angenommen.",
             "<b>Persönliche Tokens funktionieren nicht mehr.</b> Claude Desktop mit der Erweiterung und Claude Code verlieren die Verbindung; in Claude Desktop nimmst du dann den Connector von claude.ai. Ausgestellte Tokens bleiben gespeichert und gelten nach dem Zurückschalten wieder.",
             "<b>Umgeschaltet wird in <code>.env</code></b>, nicht auf der Admin-Seite, danach <code>docker compose up -d --force-recreate</code>. Daten, Einstellungen und die Verbindung zu Home Assistant bleiben."
-          ]}
-        ]
-      },
-      {
-        "h": "Prüfe die Voraussetzungen",
-        "b": [
+          ]},
+          "Du brauchst:",
           {"ul": [
             "Eine funktionierende Installation nach der Anleitung <a href=\"{docker}\">Docker Compose</a> mit verbundenem Home Assistant. Starte lokal, prüfe, dass es läuft, und schalte dann um.",
             "<b>Eine eigene Domain mit DNS bei Cloudflare</b> (der kostenlose Tarif reicht) und ein A-Record, z. B. <code>xomtra.example.org</code>, auf die öffentliche IPv4-Adresse deines Zuhauses, <b>DNS only</b> (graue Wolke). Eine dynamische Adresse braucht DDNS; CGNAT funktioniert nicht.",
