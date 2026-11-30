@@ -77,7 +77,7 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
   <h2>{t.c_h}</h2><div style="height:20px"></div>
   <div class="cmp"><table>
     <thead><tr>{t.c_cols.map((c) => <th>{c}</th>)}</tr></thead>
-    <tbody>{t.c_rows.map((r) => <tr><td>{r[0]}</td><td class="n">{r[1]}</td><td class="y">{r[2]}</td></tr>)}</tbody>
+    <tbody>{t.c_rows.map((r) => <tr><td>{r[0]}</td><td class="n">{r[1]}</td>{r.slice(2).map((c) => <td class="y">{c}</td>)}</tr>)}</tbody>
   </table></div>
 </div></section>
 
