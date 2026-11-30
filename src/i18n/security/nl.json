@@ -35,13 +35,13 @@
       "h": "Alleen wie jij binnenlaat",
       "b": [
         "Home Assistant, of Microsoft Entra ID als je dat gebruikt, controleert alleen de identiteit van wie zich aanmeldt. Rechten worden door xomtra toegekend en in zijn eigen database opgeslagen.",
-        "Beheerders van Home Assistant hebben altijd de rol <code>xomtra.Admin</code>. Een nieuw aangemaakt account heeft geen rol en krijgt pas verdere rechten wanneer een beheerder die toekent op de pagina <b>Toegang</b>.",
+        "Beheerders van Home Assistant hebben altijd de rol <code>xomtra.Admin</code>. Een nieuw aangemaakt account heeft geen rol en krijgt pas verdere rechten wanneer een beheerder die toekent op de pagina <b>Gebruikers</b>.",
         "xomtra herkent gebruikers aan de interne ID van hun account, niet aan een naam of e-mailadres, want die kunnen veranderen.",
         "<b>MCP-tokens.</b> In je thuisnetwerk krijgt elk apparaat een eigen token, aangemaakt op de pagina <b>MCP-tokens</b>. Het token wordt maar één keer getoond. xomtra bewaart alleen de cryptografische vingerafdruk ervan, nooit de waarde van het token zelf.",
         "Een token neemt de rechten over van de gebruiker die het heeft aangemaakt. Een beheerder kan het beperken, bijvoorbeeld tot alleen de rol <code>xomtra.Reader</code>. Een rolwijziging of het verlies van toegang wordt binnen 30 seconden in alle uitgegeven tokens doorgevoerd. Elke gebruiker kan zijn eigen tokens intrekken, een beheerder kan elk token intrekken.",
         "<b>Toegang vanaf internet.</b> Als je verbinding maakt, bijvoorbeeld vanuit Claude.ai, meld je je aan met je Home Assistant-account. Standaard is daarbij tweestapsverificatie vereist. Voordat xomtra toegang verleent, toont het altijd een toestemmingspagina die duidelijk vermeldt welke clientapplicatie het verzoek doet. Een vreemde applicatie kan dus geen toegang krijgen zonder jouw bewuste bevestiging.",
         "Na het aanmelden trekt xomtra het ontvangen Home Assistant-token in en werkt daarna alleen nog met een eigen sessie, die standaard 180 dagen geldig is. Claude krijgt toegangstokens die maximaal 60 minuten geldig zijn. Elke verlenging controleert xomtra tegen zijn eigen sessie en de huidige rol van de gebruiker.",
-        "Op de pagina <b>Toegang</b> beëindigt de knop <b>Ontkoppelen</b> een sessie binnen een minuut, en de knop <b>Overal ontkoppelen</b> beëindigt alle actieve sessies van die gebruiker, ook die van de beheerpagina.",
+        "Op de pagina <b>MCP-tokens</b> beëindigt de knop <b>Ontkoppelen</b> een connectorsessie binnen een minuut, en op de pagina <b>Gebruikers</b> beëindigt de knop <b>Overal ontkoppelen</b> alle actieve sessies van die gebruiker, ook die van de beheerpagina.",
         "<b>Wijzigingen in gebruikers.</b> Als xomtra een beheerderstoken van Home Assistant gebruikt, synchroniseert het de lijst met gebruikers elke vijf minuten. Een verwijderde of gedeactiveerde gebruiker verliest zo binnen enkele minuten de toegang.",
         "Als xomtra draait met een account zonder beheerdersrechten, zoals de Docker-handleiding aanraadt, ziet het de lijst met gebruikers niet. Gebruik in dat geval bij het verwijderen van een gebruiker ook <b>Overal ontkoppelen</b> en verwijder tegelijk zijn rol in xomtra.",
         "<b>Gegevens beperkt per rol.</b> Rollen bepalen welke gegevens beschikbaar zijn voor de AI. Een gebruiker met de rol Reader ziet standaard geen personen, locaties, camera's, sloten, alarmen of vrije tekstattributen. Deze gegevens worden al in de database weggefilterd, voordat er een antwoord wordt samengesteld.",
@@ -136,7 +136,7 @@
             "antwoorden horen geen discriminerende, politieke of religieuze inhoud te bevatten."
           ]
         },
-        "Daar komt de set instructies bij die een beheerder kiest op de pagina <b>MCP-setup</b>. Deze instructies worden alleen op je eigen machine opgeslagen, alleen beheerders kunnen ze wijzigen, en van xomtra.com komt geen inhoud die voor het model bedoeld is.",
+        "Daar komt de set instructies bij die een beheerder kiest op de pagina <b>MCP-guardrails</b>. Deze instructies worden alleen op je eigen machine opgeslagen, alleen beheerders kunnen ze wijzigen, en van xomtra.com komt geen inhoud die voor het model bedoeld is.",
         {
           "note": "De vangrails bepalen het verwachte gedrag van het model. Ze vormen echter geen afzonderlijke beveiligingslaag."
         }

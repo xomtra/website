@@ -68,7 +68,7 @@
       {
         "h": "Optioneel: Kies hoe xomtra antwoordt",
         "b": [
-          "Op de beheerpagina <b>MCP-setup</b> kies je de vangrails voor de antwoorden van je assistent. De set <b>Standaard</b> zoekt eerst de relevante gegevens, geeft eerst het antwoord en daarna het bewijs als grafiek of tabel, op een vriendelijke toon. <b>Beknopt</b> antwoordt zo kort mogelijk, en je kunt elke set dupliceren en een eigen set schrijven. Boven elke set geldt altijd een vaste kern: alleen waarden die uit xomtra zijn opgehaald, geen conclusies over iemands aanwezigheid, slaap of gezondheid tenzij je ernaar vraagt, en geen grappen over ongelukken of gevaar voor leven en gezondheid. Een wijziging geldt binnen 30 seconden, zonder herstart."
+          "Op de beheerpagina <b>MCP-guardrails</b> kies je de vangrails voor de antwoorden van je assistent. De set <b>Standaard</b> zoekt eerst de relevante gegevens, geeft eerst het antwoord en daarna het bewijs als grafiek of tabel, op een vriendelijke toon. <b>Beknopt</b> antwoordt zo kort mogelijk, en je kunt elke set dupliceren en een eigen set schrijven. Boven elke set geldt altijd een vaste kern: alleen waarden die uit xomtra zijn opgehaald, geen conclusies over iemands aanwezigheid, slaap of gezondheid tenzij je ernaar vraagt, en geen grappen over ongelukken of gevaar voor leven en gezondheid. Een wijziging geldt binnen 30 seconden, zonder herstart."
         ]
       },
       {
@@ -141,13 +141,13 @@
           "Zolang Home Assistant niet gekoppeld is, toont dit commando een eenmalige installatielink (die staat ook in het log van de admin-service):",
           {"code": "dk_setup"},
           "Open de link in een browser in je LAN (de browser waarschuwt voor het certificaat, dat is normaal). Vul de Home Assistant URL in zoals deze server hem bereikt, bijvoorbeeld <code>http://192.168.1.10:8123</code>, en het token uit de vorige stap.",
-          "xomtra controleert de verbinding voordat het die opslaat en bewaart het token versleuteld in zijn database, niet in een bestand. De link werkt maar één keer en hoogstens 24 uur (dezelfde opdracht geeft een nieuwe); daarna laadt de geschiedenis uit Home Assistant op de achtergrond. De URL of het token kun je later wijzigen op de beheerpagina onder <b>Overzicht</b>."
+          "xomtra controleert de verbinding voordat het die opslaat en bewaart het token versleuteld in zijn database, niet in een bestand. De link werkt maar één keer en hoogstens 24 uur (dezelfde opdracht geeft een nieuwe); daarna laadt de geschiedenis uit Home Assistant op de achtergrond. De URL of het token kun je later wijzigen op de beheerpagina onder <b>Home Assistant › Verbinding</b>."
         ]
       },
       {
         "h": "Maak een token en koppel Claude",
         "b": [
-          "Open <code>https://&lt;server&gt;/admin/</code>, meld je aan als Home Assistant beheerder en ga naar <b>MCP-tokens</b>. Maak één token per apparaat (<code>xomtra.Reader</code> voor de meeste, een token met je rol <code>xomtra.Admin</code> alleen op je eigen apparaat); het wordt <b>één keer</b> getoond. Andere mensen in huis kunnen zich aanmelden met hun eigen Home Assistant-account zodra je ze een rol geeft op de pagina <b>Toegang</b>, en eigen tokens maken.",
+          "Open <code>https://&lt;server&gt;/admin/</code>, meld je aan als Home Assistant beheerder en ga naar <b>MCP-tokens</b>. Maak één token per apparaat (<code>xomtra.Reader</code> voor de meeste, een token met je rol <code>xomtra.Admin</code> alleen op je eigen apparaat); het wordt <b>één keer</b> getoond. Andere mensen in huis kunnen zich aanmelden met hun eigen Home Assistant-account zodra je ze een rol geeft op de pagina <b>Gebruikers</b>, en eigen tokens maken op de pagina <b>Mijn token</b>.",
           "<b>Claude Desktop:</b> klik na het uitgeven van het token op <b>Downloaden voor Claude Desktop</b> (ook op <b>Clients verbinden</b>), open <code>xomtra.mcpb</code>, plak het token en installeer. Het bestand is gemaakt voor jouw server: adres en certificaat zijn ingevuld en de extensie vertrouwt alleen dit certificaat, dus er hoeft niets in de computer te worden geïmporteerd. Het token zit niet in het bestand, Claude Desktop bewaart het als geheim.",
           "<b>Claude Code</b> moet het certificaat van de server vertrouwen: anders dan de browser kan het de waarschuwing niet overslaan en stopt het met <code>unable to get local issuer certificate</code>. Caddy geeft het certificaat uit vanuit een eigen lokale certificaatautoriteit. Download het certificaat daarvan één keer van <code>https://&lt;server&gt;/xomtra-ca.crt</code> en vergelijk de vingerafdruk met de server:",
           {"code": "dk_ca"},
@@ -168,7 +168,7 @@
       {
         "h": "Optioneel: Kies hoe xomtra antwoordt",
         "b": [
-          "Op de beheerpagina <b>MCP-setup</b> kies je de vangrails voor de antwoorden van je assistent. De set <b>Standaard</b> zoekt eerst de relevante gegevens, geeft eerst het antwoord en daarna het bewijs als grafiek of tabel, op een vriendelijke toon. <b>Beknopt</b> antwoordt zo kort mogelijk, en je kunt elke set dupliceren en een eigen set schrijven. Boven elke set geldt altijd een vaste kern: alleen waarden die uit xomtra zijn opgehaald, geen conclusies over iemands aanwezigheid, slaap of gezondheid tenzij je ernaar vraagt, en geen grappen over ongelukken of gevaar voor leven en gezondheid. Een wijziging geldt binnen 30 seconden, zonder herstart."
+          "Op de beheerpagina <b>MCP-guardrails</b> kies je de vangrails voor de antwoorden van je assistent. De set <b>Standaard</b> zoekt eerst de relevante gegevens, geeft eerst het antwoord en daarna het bewijs als grafiek of tabel, op een vriendelijke toon. <b>Beknopt</b> antwoordt zo kort mogelijk, en je kunt elke set dupliceren en een eigen set schrijven. Boven elke set geldt altijd een vaste kern: alleen waarden die uit xomtra zijn opgehaald, geen conclusies over iemands aanwezigheid, slaap of gezondheid tenzij je ernaar vraagt, en geen grappen over ongelukken of gevaar voor leven en gezondheid. Een wijziging geldt binnen 30 seconden, zonder herstart."
         ]
       },
       {
@@ -253,7 +253,7 @@
         "b": [
           "Open op <a href=\"https://claude.ai\">claude.ai</a> <b>Settings → Connectors → Add custom connector</b>, noem hem <code>xomtra</code> en vul <code>https://xomtra.example.org/mcp</code> in. Laat OAuth client ID en secret leeg; Claude registreert zichzelf.",
           "Klik op <b>Connect</b>: de toestemmingspagina van xomtra, dan de Home Assistant-aanmelding met tweestapsverificatie, dan terug in Claude. Je browser moet Home Assistant op dat moment bereiken, dus koppel thuis of via VPN; daarna werkt de connector overal.",
-          "Home Assistant-beheerders hebben meteen toegang, altijd met de rol <code>xomtra.Admin</code>. Anderen verschijnen na hun eerste poging op de beheerpagina <b>Toegang</b>, waar je ze een rol geeft. Heeft het Home Assistant-token waarmee xomtra leest geen beheerdersrechten, dan merkt xomtra niet dat je iemand in Home Assistant verwijdert: klik dan ook op <b>Overal ontkoppelen</b> en neem de rol af."
+          "Home Assistant-beheerders hebben meteen toegang, altijd met de rol <code>xomtra.Admin</code>. Anderen verschijnen na hun eerste poging op de beheerpagina <b>Gebruikers</b>, waar je ze een rol geeft. Heeft het Home Assistant-token waarmee xomtra leest geen beheerdersrechten, dan merkt xomtra niet dat je iemand in Home Assistant verwijdert: klik dan ook op <b>Overal ontkoppelen</b> en neem de rol af."
         ]
       },
       {

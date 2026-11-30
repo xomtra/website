@@ -68,7 +68,7 @@
       {
         "h": "Opcjonalnie: Wybierz, jak xomtra odpowiada",
         "b": [
-          "Na stronie administracji <b>Konfiguracja MCP</b> wybierasz zasady dla odpowiedzi swojego asystenta. Zestaw <b>Domyślny</b> najpierw szuka istotnych danych, zaczyna od odpowiedzi, a potem pokazuje dowody na wykresie lub w tabeli, przyjaznym tonem. <b>Zwięzły</b> odpowiada możliwie najkrócej, a każdy zestaw możesz skopiować i napisać własny. Ponad każdym zestawem zawsze obowiązuje stały rdzeń: tylko wartości pobrane z xomtry, żadnych wniosków o obecności, śnie czy zdrowiu konkretnej osoby, chyba że zapytasz, i żadnych żartów o awariach i zagrożeniu życia i zdrowia. Zmiana obowiązuje w ciągu 30 sekund, bez restartu."
+          "Na stronie administracji <b>Guardrails MCP</b> wybierasz zasady dla odpowiedzi swojego asystenta. Zestaw <b>Domyślny</b> najpierw szuka istotnych danych, zaczyna od odpowiedzi, a potem pokazuje dowody na wykresie lub w tabeli, przyjaznym tonem. <b>Zwięzły</b> odpowiada możliwie najkrócej, a każdy zestaw możesz skopiować i napisać własny. Ponad każdym zestawem zawsze obowiązuje stały rdzeń: tylko wartości pobrane z xomtry, żadnych wniosków o obecności, śnie czy zdrowiu konkretnej osoby, chyba że zapytasz, i żadnych żartów o awariach i zagrożeniu życia i zdrowia. Zmiana obowiązuje w ciągu 30 sekund, bez restartu."
         ]
       },
       {
@@ -141,13 +141,13 @@
           "Dopóki Home Assistant nie jest podłączony, to polecenie wypisuje jednorazowy link do konfiguracji (jest też w logu usługi admin):",
           {"code": "dk_setup"},
           "Otwórz link w przeglądarce w twojej sieci LAN (przeglądarka ostrzega przed certyfikatem, to normalne). Wpisz URL Home Assistant, pod którym widzi go ten serwer, na przykład <code>http://192.168.1.10:8123</code>, oraz token z poprzedniego kroku.",
-          "xomtra sprawdza połączenie przed zapisaniem i przechowuje token zaszyfrowany w swojej bazie danych, nie w pliku. Link działa tylko raz i najwyżej przez 24 godziny (nowy wypisze to samo polecenie); historia z Home Assistant wczytuje się potem w tle. URL lub token możesz później zmienić na stronie administracyjnej w sekcji <b>Przegląd</b>."
+          "xomtra sprawdza połączenie przed zapisaniem i przechowuje token zaszyfrowany w swojej bazie danych, nie w pliku. Link działa tylko raz i najwyżej przez 24 godziny (nowy wypisze to samo polecenie); historia z Home Assistant wczytuje się potem w tle. URL lub token możesz później zmienić na stronie administracyjnej w sekcji <b>Home Assistant › Połączenie</b>."
         ]
       },
       {
         "h": "Wystaw token i podłącz Claude",
         "b": [
-          "Otwórz <code>https://&lt;server&gt;/admin/</code>, zaloguj się jako administrator Home Assistant i przejdź do <b>Tokeny MCP</b>. Wystaw osobny token dla każdego urządzenia (<code>xomtra.Reader</code> dla większości, token z twoją rolą <code>xomtra.Admin</code> tylko na własnym urządzeniu); jest pokazywany <b>tylko raz</b>. Inni domownicy mogą zalogować się własnym kontem Home Assistant, gdy nadasz im rolę na stronie <b>Dostęp</b>, i wystawić sobie własne tokeny.",
+          "Otwórz <code>https://&lt;server&gt;/admin/</code>, zaloguj się jako administrator Home Assistant i przejdź do <b>Tokeny MCP</b>. Wystaw osobny token dla każdego urządzenia (<code>xomtra.Reader</code> dla większości, token z twoją rolą <code>xomtra.Admin</code> tylko na własnym urządzeniu); jest pokazywany <b>tylko raz</b>. Inni domownicy mogą zalogować się własnym kontem Home Assistant, gdy nadasz im rolę na stronie <b>Użytkownicy</b>, i wystawić sobie własne tokeny na stronie <b>Mój token</b>.",
           "<b>Claude Desktop:</b> po wystawieniu tokenu kliknij <b>Pobierz dla Claude Desktop</b> (także na stronie <b>Podłączanie klientów</b>), otwórz <code>xomtra.mcpb</code>, wklej token i zainstaluj. Plik jest przygotowany dla twojego serwera: adres i certyfikat są wpisane, a rozszerzenie ufa tylko temu certyfikatowi, więc do komputera nie trzeba niczego importować. Tokenu nie ma w pliku, Claude Desktop przechowuje go jako sekret.",
           "<b>Claude Code</b> musi ufać certyfikatowi serwera: w przeciwieństwie do przeglądarki nie może pominąć ostrzeżenia i kończy się błędem <code>unable to get local issuer certificate</code>. Caddy wystawia certyfikat z własnego lokalnego urzędu certyfikacji. Pobierz raz jego certyfikat z <code>https://&lt;server&gt;/xomtra-ca.crt</code> i porównaj odcisk z serwerem:",
           {"code": "dk_ca"},
@@ -168,7 +168,7 @@
       {
         "h": "Opcjonalnie: Wybierz, jak xomtra odpowiada",
         "b": [
-          "Na stronie administracji <b>Konfiguracja MCP</b> wybierasz zasady dla odpowiedzi swojego asystenta. Zestaw <b>Domyślny</b> najpierw szuka istotnych danych, zaczyna od odpowiedzi, a potem pokazuje dowody na wykresie lub w tabeli, przyjaznym tonem. <b>Zwięzły</b> odpowiada możliwie najkrócej, a każdy zestaw możesz skopiować i napisać własny. Ponad każdym zestawem zawsze obowiązuje stały rdzeń: tylko wartości pobrane z xomtry, żadnych wniosków o obecności, śnie czy zdrowiu konkretnej osoby, chyba że zapytasz, i żadnych żartów o awariach i zagrożeniu życia i zdrowia. Zmiana obowiązuje w ciągu 30 sekund, bez restartu."
+          "Na stronie administracji <b>Guardrails MCP</b> wybierasz zasady dla odpowiedzi swojego asystenta. Zestaw <b>Domyślny</b> najpierw szuka istotnych danych, zaczyna od odpowiedzi, a potem pokazuje dowody na wykresie lub w tabeli, przyjaznym tonem. <b>Zwięzły</b> odpowiada możliwie najkrócej, a każdy zestaw możesz skopiować i napisać własny. Ponad każdym zestawem zawsze obowiązuje stały rdzeń: tylko wartości pobrane z xomtry, żadnych wniosków o obecności, śnie czy zdrowiu konkretnej osoby, chyba że zapytasz, i żadnych żartów o awariach i zagrożeniu życia i zdrowia. Zmiana obowiązuje w ciągu 30 sekund, bez restartu."
         ]
       },
       {
@@ -253,7 +253,7 @@
         "b": [
           "Na <a href=\"https://claude.ai\">claude.ai</a> otwórz <b>Settings → Connectors → Add custom connector</b>, nazwij go <code>xomtra</code> i wpisz <code>https://xomtra.example.org/mcp</code>. OAuth client ID i secret zostaw puste; Claude zarejestruje się sam.",
           "Kliknij <b>Connect</b>: strona zgody xomtry, potem logowanie do Home Assistant z uwierzytelnianiem dwuskładnikowym i powrót do Claude. Przeglądarka musi w tym momencie docierać do Home Assistant, więc podłącz konektor w domu albo przez VPN; potem działa z każdego miejsca.",
-          "Administratorzy Home Assistant mają dostęp od razu, zawsze z rolą <code>xomtra.Admin</code>. Pozostałe osoby po pierwszej próbie pojawiają się na stronie administracji <b>Dostęp</b>, gdzie nadajesz im rolę. Jeśli token Home Assistant, którym czyta xomtra, nie ma uprawnień administratora, xomtra nie zauważy, że kogoś usunąłeś w Home Assistant: kliknij wtedy przy nim także <b>Rozłącz wszędzie</b> i odbierz mu rolę."
+          "Administratorzy Home Assistant mają dostęp od razu, zawsze z rolą <code>xomtra.Admin</code>. Pozostałe osoby po pierwszej próbie pojawiają się na stronie administracji <b>Użytkownicy</b>, gdzie nadajesz im rolę. Jeśli token Home Assistant, którym czyta xomtra, nie ma uprawnień administratora, xomtra nie zauważy, że kogoś usunąłeś w Home Assistant: kliknij wtedy przy nim także <b>Rozłącz wszędzie</b> i odbierz mu rolę."
         ]
       },
       {
