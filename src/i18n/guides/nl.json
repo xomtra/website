@@ -103,12 +103,12 @@
       {
         "h": "Download de nieuwste release",
         "b": [
-          "Zoek de nieuwste versie op en download die samen met de checksums en de vastgepinde image-verwijzingen:",
+          "Voer alle commando's uit in de map waar xomtra moet staan, bijvoorbeeld je thuismap (hieronder <code>&lt;installatiemap&gt;</code>); het archief maakt daar de map <code>xomtra</code> aan. Zoek de nieuwste versie op en download die samen met de checksums en de vastgepinde image-verwijzingen:",
           {"code": "dk_version"},
           {"code": "dk_clone"},
           "Controleer de gedownloade bestanden tegen <code>SHA256SUMS</code>; elke regel moet eindigen op <code>OK</code>:",
           {"code": "dk_sums"},
-          "Pak de release uit (de map <code>xomtra/deploy/compose</code> van de tag) en ga erin:",
+          "Pak de release uit, kopieer de image-pins naast het compose-bestand en ga naar <code>&lt;installatiemap&gt;/xomtra/deploy/compose</code>. Daar draaien ook alle volgende commando's:",
           {"code": "dk_unpack"},
           {"note": "Optioneel kun je ook controleren dat elke image ondertekend is door de release-workflow van deze versie, met cosign in een container; zie <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">de documentatie</a>."}
         ]
@@ -174,9 +174,8 @@
       {
         "h": "Upgraden",
         "b": [
-          "Lees de release notes tussen jouw versie en de nieuwe en maak een back-up van xomtra (een koude back-up zoals in de <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">back-uphandleiding</a> is genoeg). Bepaal daarna in <code>xomtra/deploy/compose</code> de nieuwe versie zoals in stap 2:",
-          {"code": "dk_version"},
-          "Download en controleer de nieuwe release, pak hem uit over de oude (je <code>.env</code> zit niet in het archief en blijft), vervang de image-pins en start. Het laatste commando moet bij de xomtra-services de nieuwe versie tonen:",
+          "Lees de release notes tussen jouw versie en de nieuwe en maak een back-up van xomtra (een koude back-up zoals in de <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">back-uphandleiding</a> is genoeg). Ga daarna naar <code>&lt;installatiemap&gt;/xomtra/deploy/compose</code> en voer het hele blok hieronder uit in één terminal. Het bepaalt de nieuwe versie zelf en toont die; toont het niets, ga dan niet verder.",
+          "Download en controleer de nieuwe release, pak hem uit over de oude (je <code>.env</code> zit niet in het archief en blijft), vervang de image-pins en start. <code>cd ../../..</code> brengt je terug naar <code>&lt;installatiemap&gt;</code>, waar het archief wordt uitgepakt. Het laatste commando toont elke draaiende service met zijn image. Bij de xomtra-services (<code>mcp</code>, <code>admin</code>, <code>ingest-stream</code>, <code>dagster-daemon</code>, <code>dagster-webserver</code>, <code>caddy</code>) moet het image <code>ghcr.io/xomtra/…:&lt;nieuwe versie&gt;@sha256:…</code> zijn. Staat er nog de oude versie, dan zijn de pins in <code>.env</code> niet vervangen. <code>postgres</code> en <code>seaweedfs</code> hebben eigen images, die niet veranderen:",
           {"code": "dk_upgrade"},
           "Terug: een nieuwe versie kan de databases naar een nieuw schema brengen, en een oudere versie weigert ze dan. Om terug te gaan zet je de back-up van vóór de upgrade terug (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">herstellen</a>), pak je het archief van de vorige versie uit en zet je <code>.env</code> terug uit <code>.env.bak-…</code>."
         ]
@@ -185,7 +184,7 @@
         "h": "Verwijderen",
         "b": [
           {"note": "<b>Dit kan niet ongedaan worden gemaakt.</b> <code>down -v</code> verwijdert de hele kopie van de geschiedenis in xomtra, de instellingen en uitgegeven tokens, de interne wachtwoorden en sleutels (volume <code>secrets</code>) en de certificaatautoriteit van de server. Home Assistant houdt zijn eigen geschiedenis. Kom je misschien terug, maak dan eerst een back-up van de volumes."},
-          "Optionele back-up: stop xomtra in <code>xomtra/deploy/compose</code> en pak alle volumes in naar <code>~/xomtra-backup</code>. Het archief van <code>secrets</code> en de <code>.env</code> zijn geheimen, bewaar ze als een wachtwoord:",
+          "Optionele back-up: stop xomtra in <code>&lt;installatiemap&gt;/xomtra/deploy/compose</code> en pak alle volumes in naar <code>~/xomtra-backup</code>. Het archief van <code>secrets</code> en de <code>.env</code> zijn geheimen, bewaar ze als een wachtwoord:",
           {"code": "dk_backup"},
           "Verwijder containers, netwerken, volumes en images, controleer dat er geen volume over is en verwijder de gedownloade release en ongebruikte image-lagen:",
           {"code": "dk_down"},
@@ -234,7 +233,7 @@
       {
         "h": "Schakel om naar toegang vanaf internet",
         "b": [
-          "Voeg in <code>xomtra/deploy/compose</code> deze regels met jouw waarden toe aan <code>.env</code>. <code>XOMTRA_HA_URL</code> is dezelfde Home Assistant-URL als op de beheerpagina; de aanmelding van de connector heeft hem hier nodig:",
+          "Voeg in <code>&lt;installatiemap&gt;/xomtra/deploy/compose</code> deze regels met jouw waarden toe aan <code>.env</code>. <code>XOMTRA_HA_URL</code> is dezelfde Home Assistant-URL als op de beheerpagina; de aanmelding van de connector heeft hem hier nodig:",
           {"code": "net_env"},
           "Start alles opnieuw en wacht op het certificaat:",
           {"code": "net_up"},

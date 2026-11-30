@@ -103,12 +103,12 @@
       {
         "h": "Pobierz najnowsze wydanie",
         "b": [
-          "Ustal najnowszą wersję i pobierz ją razem z sumami kontrolnymi i przypiętymi odwołaniami do obrazów:",
+          "Wszystkie polecenia uruchamiaj w katalogu, w którym ma być xomtra, na przykład w katalogu domowym (dalej <code>&lt;katalog instalacji&gt;</code>); archiwum utworzy w nim folder <code>xomtra</code>. Ustal najnowszą wersję i pobierz ją razem z sumami kontrolnymi i przypiętymi odwołaniami do obrazów:",
           {"code": "dk_version"},
           {"code": "dk_clone"},
           "Sprawdź pobrane pliki z <code>SHA256SUMS</code>; każda linia musi kończyć się <code>OK</code>:",
           {"code": "dk_sums"},
-          "Rozpakuj wydanie (katalog <code>xomtra/deploy/compose</code> jego tagu) i przejdź do niego:",
+          "Rozpakuj wydanie, skopiuj przypięte obrazy obok pliku compose i przejdź do <code>&lt;katalog instalacji&gt;/xomtra/deploy/compose</code>. Tam uruchamiasz też wszystkie kolejne polecenia:",
           {"code": "dk_unpack"},
           {"note": "Opcjonalnie możesz też sprawdzić, że każdy obraz podpisał workflow wydania tej wersji, za pomocą cosign w kontenerze; zobacz <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">dokumentację</a>."}
         ]
@@ -174,9 +174,8 @@
       {
         "h": "Aktualizacja",
         "b": [
-          "Przeczytaj informacje o wydaniach między twoją a nową wersją i zrób kopię zapasową xomtry (wystarczy kopia na zimno według <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">dokumentacji kopii</a>). Potem w <code>xomtra/deploy/compose</code> ustal nową wersję jak w kroku 2:",
-          {"code": "dk_version"},
-          "Pobierz i sprawdź nowe wydanie, rozpakuj je na stare (twojego <code>.env</code> nie ma w archiwum i zostaje), zastąp przypięte obrazy i uruchom. Ostatnie polecenie musi przy usługach xomtry pokazać nową wersję:",
+          "Przeczytaj informacje o wydaniach między twoją a nową wersją i zrób kopię zapasową xomtry (wystarczy kopia na zimno według <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">dokumentacji kopii</a>). Potem przejdź do <code>&lt;katalog instalacji&gt;/xomtra/deploy/compose</code> i uruchom cały blok poniżej w jednym terminalu. Sam ustali nową wersję i ją wypisze; jeśli nic nie wypisze, nie kontynuuj.",
+          "Pobierz i sprawdź nowe wydanie, rozpakuj je na stare (twojego <code>.env</code> nie ma w archiwum i zostaje), zastąp przypięte obrazy i uruchom. <code>cd ../../..</code> wraca do <code>&lt;katalog instalacji&gt;</code>, gdzie rozpakowuje się archiwum. Ostatnie polecenie wypisuje każdą działającą usługę z jej obrazem. Przy usługach xomtry (<code>mcp</code>, <code>admin</code>, <code>ingest-stream</code>, <code>dagster-daemon</code>, <code>dagster-webserver</code>, <code>caddy</code>) obraz musi być <code>ghcr.io/xomtra/…:&lt;nowa wersja&gt;@sha256:…</code>. Jeśli jest tam nadal stara wersja, przypięte obrazy w <code>.env</code> nie zostały zastąpione. <code>postgres</code> i <code>seaweedfs</code> mają własne obrazy, które się nie zmieniają:",
           {"code": "dk_upgrade"},
           "Droga powrotna: nowa wersja może przenieść bazy danych na nowy schemat, a starsza wersja je wtedy odrzuci. Aby wrócić, przywróć kopię zapasową sprzed aktualizacji (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">przywracanie</a>), rozpakuj archiwum poprzedniej wersji i przywróć <code>.env</code> z <code>.env.bak-…</code>."
         ]
@@ -185,7 +184,7 @@
         "h": "Odinstalowanie",
         "b": [
           {"note": "<b>Tego nie da się cofnąć.</b> <code>down -v</code> usuwa całą kopię historii w xomtrze, jej ustawienia i wydane tokeny, wewnętrzne hasła i klucze (wolumen <code>secrets</code>) oraz urząd certyfikacji serwera. Home Assistant zachowuje własną historię. Jeśli możesz wrócić, najpierw zrób kopię wolumenów."},
-          "Opcjonalna kopia: w <code>xomtra/deploy/compose</code> zatrzymaj xomtrę i spakuj wszystkie wolumeny do <code>~/xomtra-backup</code>. Archiwum <code>secrets</code> i plik <code>.env</code> to sekrety, przechowuj je jak hasło:",
+          "Opcjonalna kopia: w <code>&lt;katalog instalacji&gt;/xomtra/deploy/compose</code> zatrzymaj xomtrę i spakuj wszystkie wolumeny do <code>~/xomtra-backup</code>. Archiwum <code>secrets</code> i plik <code>.env</code> to sekrety, przechowuj je jak hasło:",
           {"code": "dk_backup"},
           "Usuń kontenery, sieci, wolumeny i obrazy, sprawdź, że nie został żaden wolumen, i usuń pobrane wydanie oraz nieużywane warstwy obrazów:",
           {"code": "dk_down"},
@@ -234,7 +233,7 @@
       {
         "h": "Przełącz na dostęp z internetu",
         "b": [
-          "W <code>xomtra/deploy/compose</code> dopisz do <code>.env</code> te wiersze ze swoimi wartościami. <code>XOMTRA_HA_URL</code> to ten sam adres Home Assistant co na stronie administracji; logowanie konektora potrzebuje go tutaj:",
+          "W <code>&lt;katalog instalacji&gt;/xomtra/deploy/compose</code> dopisz do <code>.env</code> te wiersze ze swoimi wartościami. <code>XOMTRA_HA_URL</code> to ten sam adres Home Assistant co na stronie administracji; logowanie konektora potrzebuje go tutaj:",
           {"code": "net_env"},
           "Uruchom wszystko ponownie i poczekaj na certyfikat:",
           {"code": "net_up"},

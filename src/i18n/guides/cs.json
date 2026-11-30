@@ -103,12 +103,12 @@
       {
         "h": "Stáhněte poslední vydání",
         "b": [
-          "Zjistěte poslední verzi a stáhněte ji spolu s kontrolními součty a připnutými odkazy na obrazy:",
+          "Všechny příkazy spouštějte v adresáři, kde má xomtra být, třeba ve svém domovském adresáři (dál jen <code>&lt;instalační adresář&gt;</code>); archiv v něm vytvoří složku <code>xomtra</code>. Zjistěte poslední verzi a stáhněte ji spolu s kontrolními součty a připnutými odkazy na obrazy:",
           {"code": "dk_version"},
           {"code": "dk_clone"},
           "Zkontrolujte stažené soubory proti <code>SHA256SUMS</code>; každý řádek musí končit <code>OK</code>:",
           {"code": "dk_sums"},
-          "Rozbalte vydání (adresář <code>xomtra/deploy/compose</code> jeho tagu) a přejděte do něj:",
+          "Rozbalte vydání, zkopírujte piny obrazů vedle souboru compose a přejděte do <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code>. Tam běží i všechny další příkazy:",
           {"code": "dk_unpack"},
           {"note": "Volitelně můžete ověřit i to, že každý obraz podepsal release workflow této verze, pomocí cosign v kontejneru; viz <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">dokumentace</a>."}
         ]
@@ -174,9 +174,8 @@
       {
         "h": "Aktualizace",
         "b": [
-          "Přečtěte si poznámky k vydáním mezi vaší a novou verzí a zazálohujte xomtru (studená záloha podle <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">dokumentace záloh</a> stačí). Pak v <code>xomtra/deploy/compose</code> zjistěte novou verzi stejně jako v kroku 2:",
-          {"code": "dk_version"},
-          "Stáhněte a ověřte nové vydání, rozbalte ho přes staré (váš <code>.env</code> v archivu není a zůstane), nahraďte piny obrazů a spusťte. Poslední příkaz musí u služeb xomtry ukázat novou verzi:",
+          "Přečtěte si poznámky k vydáním mezi vaší a novou verzí a zazálohujte xomtru (studená záloha podle <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">dokumentace záloh</a> stačí). Pak přejděte do <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code> a celý blok níže spusťte v jednom terminálu. Novou verzi si zjistí sám a vypíše ji, a pokud se nevypíše nic, nepokračujte.",
+          "Stáhněte a ověřte nové vydání, rozbalte ho přes staré (váš <code>.env</code> v archivu není a zůstane), nahraďte piny obrazů a spusťte. Příkaz <code>cd ../../..</code> vás vrátí do <code>&lt;instalační adresář&gt;</code> a archiv se rozbalí tam. Poslední příkaz vypíše každou běžící službu a její obraz. U služeb xomtry (<code>mcp</code>, <code>admin</code>, <code>ingest-stream</code>, <code>dagster-daemon</code>, <code>dagster-webserver</code>, <code>caddy</code>) musí obraz být <code>ghcr.io/xomtra/…:&lt;nová verze&gt;@sha256:…</code>. Pokud tam je stará verze, piny v <code>.env</code> se nenahradily. <code>postgres</code> a <code>seaweedfs</code> mají vlastní obrazy, ty se nemění:",
           {"code": "dk_upgrade"},
           "Cesta zpět: nová verze může převést databáze na nové schéma a starší verze je pak odmítne. Pro návrat obnovte zálohu pořízenou před aktualizací (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">postup obnovy</a>), rozbalte archiv předchozí verze a vraťte <code>.env</code> ze zálohy <code>.env.bak-…</code>."
         ]
@@ -185,7 +184,7 @@
         "h": "Odinstalace",
         "b": [
           {"note": "<b>Nejde vrátit zpět.</b> <code>down -v</code> smaže celou kopii historie v xomtře, její nastavení a vydané tokeny, interní hesla a klíče (volume <code>secrets</code>) i certifikační autoritu serveru. Home Assistant si svou historii ponechá. Pokud se můžete vrátit, nejdřív volumes zazálohujte."},
-          "Volitelná záloha: v <code>xomtra/deploy/compose</code> zastavte xomtru a zabalte všechny volumes do <code>~/xomtra-backup</code>. Archiv <code>secrets</code> a soubor <code>.env</code> jsou tajemství, opatrujte je jako heslo:",
+          "Volitelná záloha: v <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code> zastavte xomtru a zabalte všechny volumes do <code>~/xomtra-backup</code>. Archiv <code>secrets</code> a soubor <code>.env</code> jsou tajemství, opatrujte je jako heslo:",
           {"code": "dk_backup"},
           "Odstraňte kontejnery, sítě, volumes a obrazy, ověřte, že nezůstal žádný volume, a smažte stažené vydání i nepoužité vrstvy obrazů:",
           {"code": "dk_down"},
@@ -234,7 +233,7 @@
       {
         "h": "Přepněte na přístup z internetu",
         "b": [
-          "V <code>xomtra/deploy/compose</code> přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru ji potřebuje tady:",
+          "V <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code> přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru ji potřebuje tady:",
           {"code": "net_env"},
           "Restartujte vše a počkejte na certifikát:",
           {"code": "net_up"},
