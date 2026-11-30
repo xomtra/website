@@ -80,33 +80,45 @@
    "c_cols": [
     "",
     "Built-in HA MCP server",
-    "xomtra"
+    "xomtra add-on",
+    "xomtra on its own server"
    ],
    "c_rows": [
     [
      "History",
      "Recorder window (typically 10 days)",
-     "Months to years"
+     "90 days of states by default, about a year at most",
+     "Years, limited only by the disk"
     ],
     [
      "Analysis",
      "Raw data only",
+     "Correlations, anomalies, weekly summary",
      "Correlations, anomalies, weekly summary"
     ],
     [
      "Can control devices",
      "Yes, unless set to read-only",
+     "No, xomtra only reads",
      "No, xomtra only reads"
     ],
     [
      "Roles and audit",
      "Admin / non-admin",
+     "Reader / Admin, full audit log",
      "Reader / Admin, full audit log"
     ],
     [
      "Load on Home Assistant",
      "Queries hit the HA database",
-     "Own storage; the add-on shares memory, CPU and disk with the HA machine"
+     "Own storage; shares memory, CPU and disk with the HA machine",
+     "Own storage, on a machine of your choice"
+    ],
+    [
+     "AI connects from",
+     "Wherever Home Assistant is reachable",
+     "Home network only (or VPN)",
+     "Home network, or claude.ai with your own domain"
     ]
    ],
    "faq_h": "Questions",
@@ -219,33 +231,45 @@
    "c_cols": [
     "",
     "Eingebauter MCP-Server von HA",
-    "xomtra"
+    "xomtra als Add-on",
+    "xomtra auf eigenem Server"
    ],
    "c_rows": [
     [
      "Historie",
      "Recorder-Zeitraum (meist 10 Tage)",
-     "Monate bis Jahre"
+     "Zustände standardmäßig 90 Tage, höchstens etwa ein Jahr",
+     "Jahre, nur durch die Platte begrenzt"
     ],
     [
      "Analyse",
      "Nur Rohdaten",
+     "Zusammenhänge, Anomalien, Wochenbericht",
      "Zusammenhänge, Anomalien, Wochenbericht"
     ],
     [
      "Kann Geräte schalten",
      "Ja, außer mit Read-only-Option",
+     "Nein, xomtra liest nur",
      "Nein, xomtra liest nur"
     ],
     [
      "Rollen und Audit",
      "Admin / Nicht-Admin",
+     "Reader / Admin, vollständiges Protokoll",
      "Reader / Admin, vollständiges Protokoll"
     ],
     [
      "Last auf Home Assistant",
      "Abfragen gehen an die HA-Datenbank",
-     "Eigener Speicher; das Add-on teilt sich Arbeitsspeicher, CPU und Festplatte mit dem HA-Rechner"
+     "Eigener Speicher; teilt Arbeitsspeicher, CPU und Platte mit dem HA-Rechner",
+     "Eigener Speicher, auf einem Rechner deiner Wahl"
+    ],
+    [
+     "KI verbindet sich von",
+     "Überall, wo Home Assistant erreichbar ist",
+     "Nur aus deinem Heimnetz (oder per VPN)",
+     "Heimnetz, oder claude.ai mit eigener Domain"
     ]
    ],
    "faq_h": "Fragen",
@@ -358,33 +382,45 @@
    "c_cols": [
     "",
     "Vestavěný MCP server HA",
-    "xomtra"
+    "xomtra jako doplněk",
+    "xomtra na vlastním serveru"
    ],
    "c_rows": [
     [
      "Historie",
      "Okno recorderu (typicky 10 dní)",
-     "Měsíce až roky"
+     "Stavy standardně 90 dní, nejvýš zhruba rok",
+     "Roky, omezené jen diskem"
     ],
     [
      "Analýzy",
      "Jen surová data",
+     "Souvislosti, anomálie, týdenní shrnutí",
      "Souvislosti, anomálie, týdenní shrnutí"
     ],
     [
      "Může ovládat zařízení",
      "Ano, pokud nezapnete read only",
+     "Ne, xomtra jen čte",
      "Ne, xomtra jen čte"
     ],
     [
      "Role a audit",
      "Admin / ne-admin",
+     "Reader / Admin, úplný záznam",
      "Reader / Admin, úplný záznam"
     ],
     [
      "Zátěž Home Assistantu",
      "Dotazy jdou do databáze HA",
-     "Vlastní úložiště; doplněk sdílí paměť, procesor a disk se strojem HA"
+     "Vlastní úložiště; sdílí paměť, procesor a disk se strojem HA",
+     "Vlastní úložiště na stroji podle vaší volby"
+    ],
+    [
+     "Odkud se AI připojí",
+     "Odkudkoli, kde je Home Assistant dostupný",
+     "Jen z domácí sítě (nebo přes VPN)",
+     "Z domácí sítě, nebo claude.ai s vlastní doménou"
     ]
    ],
    "faq_h": "Otázky",
@@ -497,33 +533,45 @@
    "c_cols": [
     "",
     "Wbudowany serwer MCP w HA",
-    "xomtra"
+    "xomtra jako dodatek",
+    "xomtra na własnym serwerze"
    ],
    "c_rows": [
     [
      "Historia",
      "Okno recordera (zwykle 10 dni)",
-     "Od miesięcy do lat"
+     "Stany domyślnie 90 dni, najwyżej około roku",
+     "Lata, ograniczone tylko dyskiem"
     ],
     [
      "Analiza",
      "Tylko surowe dane",
+     "Zależności, anomalie, podsumowanie tygodnia",
      "Zależności, anomalie, podsumowanie tygodnia"
     ],
     [
      "Może sterować urządzeniami",
      "Tak, chyba że włączysz tryb read only",
+     "Nie, xomtra tylko czyta",
      "Nie, xomtra tylko czyta"
     ],
     [
      "Role i audyt",
      "Admin / nie-admin",
+     "Reader / Admin, pełny dziennik",
      "Reader / Admin, pełny dziennik"
     ],
     [
      "Obciążenie Home Assistanta",
      "Zapytania trafiają do bazy HA",
-     "Osobny magazyn danych; dodatek dzieli pamięć, procesor i dysk z maszyną HA"
+     "Osobny magazyn danych; dzieli pamięć, procesor i dysk z maszyną HA",
+     "Osobny magazyn danych, na wybranej przez Ciebie maszynie"
+    ],
+    [
+     "Skąd łączy się AI",
+     "Skądkolwiek, gdzie dostępny jest Home Assistant",
+     "Tylko z sieci domowej (lub przez VPN)",
+     "Z sieci domowej lub claude.ai z własną domeną"
     ]
    ],
    "faq_h": "Pytania",
@@ -636,33 +684,45 @@
    "c_cols": [
     "",
     "Ingebouwde MCP-server van HA",
-    "xomtra"
+    "xomtra als add-on",
+    "xomtra op een eigen server"
    ],
    "c_rows": [
     [
      "Geschiedenis",
      "Recorder-venster (meestal 10 dagen)",
-     "Maanden tot jaren"
+     "Statussen standaard 90 dagen, hooguit ongeveer een jaar",
+     "Jaren, alleen beperkt door de schijf"
     ],
     [
      "Analyse",
      "Alleen ruwe data",
+     "Verbanden, afwijkingen, weekoverzicht",
      "Verbanden, afwijkingen, weekoverzicht"
     ],
     [
      "Kan apparaten bedienen",
      "Ja, tenzij read only aan staat",
+     "Nee, xomtra leest alleen",
      "Nee, xomtra leest alleen"
     ],
     [
      "Rollen en audit",
      "Admin / geen admin",
+     "Reader / Admin, volledig auditlog",
      "Reader / Admin, volledig auditlog"
     ],
     [
      "Belasting van Home Assistant",
      "Vragen gaan naar de HA-database",
-     "Eigen opslag; de add-on deelt geheugen, CPU en schijf met de HA-machine"
+     "Eigen opslag; deelt geheugen, CPU en schijf met de HA-machine",
+     "Eigen opslag, op een machine naar keuze"
+    ],
+    [
+     "AI verbindt vanaf",
+     "Overal waar Home Assistant bereikbaar is",
+     "Alleen je thuisnetwerk (of via VPN)",
+     "Thuisnetwerk, of claude.ai met je eigen domein"
     ]
    ],
    "faq_h": "Vragen",
