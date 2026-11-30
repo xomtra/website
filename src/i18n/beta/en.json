@@ -3,7 +3,7 @@
   "crumb": "Beta",
   "title": "Join the xomtra beta",
   "desc": "We are looking for 5 to 10 Home Assistant users who will try xomtra at home for a few weeks and tell us honestly what works and what does not.",
-  "lead": "xomtra already runs as a Home Assistant add-on and with Docker Compose. Before the public beta we want to learn from a small group of real homes whether its findings are useful and whether the installation is quick on different hardware. Your data stays on your machine during the beta too: we never see it.",
+  "lead": "xomtra already runs as a Home Assistant add-on and with Docker Compose. The public beta starts once xomtra passes its release checks, and we are looking for its first 5 to 10 testers now: we want to learn from real homes whether its findings are useful and whether the installation is quick on different hardware. The history stays on your machine and we never see it; your AI assistant gets only the answers it asks for.",
   "facts": [["Testers", "5 to 10"], ["Length", "4 to 6 weeks"], ["Price", "free, open source"]],
   "cta": "Sign up by e-mail",
   "sections": [
@@ -15,7 +15,7 @@
         {"ul": [
           "<b>Home Assistant add-on:</b> Home Assistant OS or Supervised on an SSD with at least 4 GB of RAM.",
           "<b>Docker Compose:</b> a Linux machine with Docker, an SSD and at least 4 GB of RAM, 8 GB recommended.",
-          "An AI assistant we have tested: Claude Desktop, Claude Code or Claude.ai."
+          "An AI assistant we have tested: Claude Desktop or Claude Code on a computer in your network. Claude.ai only with Docker on a server with a public https:// address."
         ]},
         "The installation guides list the exact requirements. You do not need to be a developer, but you should be able to read a log and follow a guide step by step."
       ]

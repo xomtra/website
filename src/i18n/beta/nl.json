@@ -3,7 +3,7 @@
   "crumb": "Bèta",
   "title": "Doe mee aan de bèta van xomtra",
   "desc": "We zoeken 5 tot 10 Home Assistant-gebruikers die xomtra een paar weken thuis uitproberen en ons eerlijk vertellen wat werkt en wat niet.",
-  "lead": "xomtra draait al als Home Assistant add-on en met Docker Compose. Voor de publieke bèta willen we bij een kleine groep echte huishoudens leren of de bevindingen nuttig zijn en of de installatie snel gaat op verschillende hardware. Ook tijdens de bèta blijven je gegevens op je eigen machine: wij zien ze nooit.",
+  "lead": "xomtra draait al als Home Assistant add-on en met Docker Compose. De publieke bèta begint zodra xomtra de controles voor de release doorstaat, en we zoeken nu al de eerste 5 tot 10 testers: we willen in echte huishoudens leren of de bevindingen nuttig zijn en of de installatie snel gaat op verschillende hardware. De geschiedenis blijft op je eigen machine en wij zien die nooit; je AI-assistent krijgt alleen de antwoorden waar hij om vraagt.",
   "facts": [["Testers", "5 tot 10"], ["Duur", "4 tot 6 weken"], ["Prijs", "gratis, open source"]],
   "cta": "Aanmelden per e-mail",
   "sections": [
@@ -15,7 +15,7 @@
         {"ul": [
           "<b>Home Assistant add-on:</b> Home Assistant OS of Supervised op een SSD met minstens 4 GB RAM.",
           "<b>Docker Compose:</b> een Linux-machine met Docker, een SSD en minstens 4 GB RAM, 8 GB aanbevolen.",
-          "Een AI-assistent die we getest hebben: Claude Desktop, Claude Code of Claude.ai."
+          "Een AI-assistent die we getest hebben: Claude Desktop of Claude Code op een computer in je netwerk. Claude.ai alleen met Docker op een server met een openbaar https://-adres."
         ]},
         "De precieze eisen staan in de installatiehandleidingen. Je hoeft geen ontwikkelaar te zijn, maar je moet een log kunnen lezen en een handleiding stap voor stap kunnen volgen."
       ]

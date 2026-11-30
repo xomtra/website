@@ -3,7 +3,7 @@
   "crumb": "Beta",
   "title": "Zapojte se do bety xomtry",
   "desc": "Hledáme 5 až 10 uživatelů Home Assistantu, kteří si xomtru na pár týdnů vyzkoušejí doma a upřímně nám řeknou, co funguje a co ne.",
-  "lead": "xomtra už běží jako doplněk Home Assistantu i v Docker Compose. Před veřejnou betou chceme na malé skupině skutečných domácností zjistit, jestli jsou její zjištění užitečná a jestli je instalace rychlá na různém hardwaru. Vaše data zůstávají i během bety na vašem počítači: nikdy je neuvidíme.",
+  "lead": "xomtra už běží jako doplněk Home Assistantu i v Docker Compose. Veřejná beta začne, jakmile xomtra projde kontrolami před vydáním, a už teď hledáme jejích prvních 5 až 10 testerů: chceme ve skutečných domácnostech zjistit, jestli jsou její nálezy užitečné a jestli je instalace rychlá na různém hardwaru. Historie zůstává na vašem počítači a nikdy ji neuvidíme; váš AI asistent dostane jen odpovědi, na které se zeptá.",
   "facts": [["Testeři", "5 až 10"], ["Délka", "4 až 6 týdnů"], ["Cena", "zdarma, open source"]],
   "cta": "Přihlásit se e-mailem",
   "sections": [
@@ -15,7 +15,7 @@
         {"ul": [
           "<b>Doplněk Home Assistantu:</b> Home Assistant OS nebo Supervised na SSD s alespoň 4 GB RAM.",
           "<b>Docker Compose:</b> linuxový počítač s Dockerem, SSD a alespoň 4 GB RAM, doporučeno 8 GB.",
-          "AI asistent, kterého jsme vyzkoušeli: Claude Desktop, Claude Code nebo Claude.ai."
+          "AI asistent, kterého jsme vyzkoušeli: Claude Desktop nebo Claude Code na počítači ve vaší síti. Claude.ai jen s Dockerem na serveru s veřejnou adresou https://."
         ]},
         "Přesné požadavky najdete v návodech k instalaci. Nemusíte být vývojář, ale měli byste umět přečíst log a projít návod krok za krokem."
       ]
@@ -27,7 +27,7 @@
         {"ul": [
           "<b>Nainstalujte xomtru</b> a poznamenejte si, jak dlouho trvalo, než vám AI asistent dal první odpověď. Naším cílem je 15 minut.",
           "<b>Používejte ji 4 až 6 týdnů</b> a instalujte nové verze, jakmile vyjdou, nejvýš jednou týdně.",
-          "<b>Hodnoťte zjištění:</b> u zjištění, které vám xomtra ukáže, řekněte, jestli je pravdivé a jak je pro vaši domácnost užitečné, na krátké čtyřstupňové škále. Stačí pár minut týdně.",
+          "<b>Hodnoťte nálezy:</b> u nálezu, který vám xomtra ukáže, řekněte, jestli je pravdivý a jak je pro vaši domácnost užitečné, na krátké čtyřstupňové škále. Stačí pár minut týdně.",
           "<b>Hlaste, co nefunguje,</b> přes formuláře na GitHubu."
         ]},
         {"note": "Repozitář na GitHubu je veřejný. Do issue nikdy nepište IP adresy, hostname, tokeny ani nic, z čeho je poznat, kdy je někdo doma. Formuláře vám to připomenou."}
@@ -38,7 +38,7 @@
       "h": "Kam se zpětná vazba posílá",
       "b": [
         {"ul": [
-          "<b>Chyby, problémy s instalací a zpětná vazba ke zjištěním:</b> <a href=\"https://github.com/xomtra/xomtra/issues/new/choose\">formuláře issue na GitHubu</a>.",
+          "<b>Chyby, problémy s instalací a zpětná vazba k nálezům:</b> <a href=\"https://github.com/xomtra/xomtra/issues/new/choose\">formuláře issue na GitHubu</a>.",
           "<b>Dotazy a nápady:</b> <a href=\"https://github.com/xomtra/xomtra/discussions\">GitHub Discussions</a>, nebo support@xomtra.com, pokud to nemá být veřejné.",
           "<b>Bezpečnostní zranitelnosti:</b> jen neveřejně, jak popisuje <a href=\"https://github.com/xomtra/xomtra/blob/main/SECURITY.md\">SECURITY.md</a>."
         ]}
