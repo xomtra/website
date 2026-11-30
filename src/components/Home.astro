@@ -1,5 +1,5 @@
 ---
-import { LAUNCHED, NOTIFY, guidePath, methodPath, type Lang } from "../config";
+import { LAUNCHED, betaPath, guidePath, methodPath, type Lang } from "../config";
 import { T, LEG, FLOW, G, M } from "../i18n";
 import Flow from "./Flow.astro";
 import MyHaBadge from "./MyHaBadge.astro";
@@ -21,7 +21,7 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
       <h1>{t.h1}</h1>
       <p class="lead">{t.lead}</p>
       <div class="ctas">
-        <a class="btn primary" href={LAUNCHED ? `#install-${lang}` : NOTIFY}>{LAUNCHED ? t.cta1 : t.pre_cta} →</a>
+        <a class="btn primary" href={LAUNCHED ? `#install-${lang}` : betaPath(lang)}>{LAUNCHED ? t.cta1 : t.pre_cta} →</a>
         <a class="btn" href={`#how-${lang}`}>{t.cta2}</a>
       </div>
       <p class="note">{t.note}</p>

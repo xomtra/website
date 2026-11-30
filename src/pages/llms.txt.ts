@@ -1,7 +1,7 @@
 // llms.txt (https://llmstxt.org): plain Markdown summary for AI assistants.
 import type { APIRoute } from "astro";
-import { LAUNCHED, SITE, REPO, CONTACT, guidePath, methodPath, securityPath, blogPath, postPath } from "../config";
-import { T, G, M, S, GUIDES, stripTags } from "../i18n";
+import { LAUNCHED, SITE, REPO, CONTACT, guidePath, methodPath, securityPath, betaPath, blogPath, postPath } from "../config";
+import { T, G, M, S, BT, GUIDES, stripTags } from "../i18n";
 import { postsIn, isoDate } from "../lib/blog";
 
 export const GET: APIRoute = async () => {
@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
   const L: string[] = [
     "# xomtra", "", "> " + en.lead, "",
     "xomtra is an independent open source project (Apache 2.0) for Home Assistant. It is not affiliated with the Open Home Foundation or Nabu Casa.", "",
-    "Status: " + (LAUNCHED ? "public beta." : `public beta coming soon. Contact ${CONTACT} to be notified.`), "",
+    "Status: " + (LAUNCHED ? "public beta." : `public beta coming soon. [${BT.en.title}](${SITE}${betaPath("en")})`), "",
     "## What it does", "",
     ...en.feats.map((f) => `- **${f[1]}:** ${f[2]}`),
     "", `How the analysis works: [${M.en.title}](${SITE}${methodPath("en")})`,

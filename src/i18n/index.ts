@@ -46,6 +46,15 @@ import snl from "./security/nl.json";
 export type SecurityText = Omit<typeof sen, "sections"> & { sections: { id: string; h: string; b: MethodBlock[] }[] };
 export const S = { en: sen, de: sde, cs: scs, pl: spl, nl: snl } as unknown as Record<Lang, SecurityText>;
 
+// Beta page (/beta/ and /<lang>/beta/): sections of blocks like the security page.
+import ben from "./beta/en.json";
+import bde from "./beta/de.json";
+import bcs from "./beta/cs.json";
+import bpl from "./beta/pl.json";
+import bnl from "./beta/nl.json";
+export type BetaText = Omit<typeof ben, "sections"> & { sections: { id: string; h: string; b: MethodBlock[] }[] };
+export const BT = { en: ben, de: bde, cs: bcs, pl: bpl, nl: bnl } as unknown as Record<Lang, BetaText>;
+
 // Blog (/blog/ and /<lang>/blog/): interface texts; the posts are a content collection
 // (src/content.config.ts, src/lib/blog.ts).
 import blog from "./blog.json";

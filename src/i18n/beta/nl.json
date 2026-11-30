@@ -1,0 +1,63 @@
+{
+  "nav": "Bèta",
+  "crumb": "Bèta",
+  "title": "Doe mee aan de bèta van xomtra",
+  "desc": "We zoeken 5 tot 10 Home Assistant-gebruikers die xomtra een paar weken thuis uitproberen en ons eerlijk vertellen wat werkt en wat niet.",
+  "lead": "xomtra draait al als Home Assistant add-on en met Docker Compose. De publieke bèta begint zodra xomtra de controles voor de release doorstaat, en we zoeken nu al de eerste 5 tot 10 testers: we willen in echte huishoudens leren of de bevindingen nuttig zijn en of de installatie snel gaat op verschillende hardware. De geschiedenis blijft op je eigen machine en wij zien die nooit; je AI-assistent krijgt alleen de antwoorden waar hij om vraagt.",
+  "facts": [["Testers", "5 tot 10"], ["Duur", "4 tot 6 weken"], ["Prijs", "gratis, open source"]],
+  "cta": "Aanmelden per e-mail",
+  "sections": [
+    {
+      "id": "who",
+      "h": "Voor wie",
+      "b": [
+        "Je draait thuis Home Assistant en hebt daarin al enkele weken of maanden geschiedenis.",
+        {"ul": [
+          "<b>Home Assistant add-on:</b> Home Assistant OS of Supervised op een SSD met minstens 4 GB RAM.",
+          "<b>Docker Compose:</b> een Linux-machine met Docker, een SSD en minstens 4 GB RAM, 8 GB aanbevolen.",
+          "Een AI-assistent die we getest hebben: Claude Desktop of Claude Code op een computer in je netwerk. Claude.ai alleen met Docker op een server met een openbaar https://-adres."
+        ]},
+        "De precieze eisen staan in de installatiehandleidingen. Je hoeft geen ontwikkelaar te zijn, maar je moet een log kunnen lezen en een handleiding stap voor stap kunnen volgen."
+      ]
+    },
+    {
+      "id": "expect",
+      "h": "Wat we van je vragen",
+      "b": [
+        {"ul": [
+          "<b>Installeer xomtra</b> en noteer hoe lang het duurde tot je AI-assistent het eerste antwoord gaf. Ons doel is 15 minuten.",
+          "<b>Gebruik het 4 tot 6 weken</b> en installeer nieuwe versies zodra ze verschijnen, hooguit één keer per week.",
+          "<b>Beoordeel bevindingen:</b> geef bij een bevinding die xomtra je toont aan of ze klopt en hoe nuttig ze is voor je huishouden, op een korte schaal met vier niveaus. Een paar minuten per week is genoeg.",
+          "<b>Meld wat niet werkt</b> via de formulieren op GitHub."
+        ]},
+        {"note": "De GitHub-repository is openbaar. Zet nooit IP-adressen, hostnamen, tokens of iets waaruit blijkt wanneer er iemand thuis is in een issue. De formulieren herinneren je daaraan."}
+      ]
+    },
+    {
+      "id": "feedback",
+      "h": "Waar feedback heen gaat",
+      "b": [
+        {"ul": [
+          "<b>Fouten, installatieproblemen en feedback op bevindingen:</b> <a href=\"https://github.com/xomtra/xomtra/issues/new/choose\">issueformulieren op GitHub</a>.",
+          "<b>Vragen en ideeën:</b> <a href=\"https://github.com/xomtra/xomtra/discussions\">GitHub Discussions</a>, of support@xomtra.com als het niet openbaar kan.",
+          "<b>Beveiligingslekken:</b> alleen vertrouwelijk, zoals beschreven in <a href=\"https://github.com/xomtra/xomtra/blob/main/SECURITY.md\">SECURITY.md</a>."
+        ]}
+      ]
+    },
+    {
+      "id": "join",
+      "h": "Zo meld je je aan",
+      "b": [
+        "Mail naar <a href=\"mailto:info@xomtra.com?subject=xomtra%20beta\">info@xomtra.com</a> met als onderwerp \"xomtra beta\" en vertel ons in een paar zinnen:",
+        {"ul": [
+          "hoe je Home Assistant draait (add-on of Docker, ongeveer op welke hardware),",
+          "ongeveer hoeveel entiteiten en hoeveel maanden geschiedenis je hebt,",
+          "welke AI-assistent je gebruikt en in welke taal je wilt schrijven."
+        ]},
+        "We antwoorden binnen een paar dagen. We gebruiken je e-mailadres alleen om de bèta te regelen en geven het aan niemand door.",
+        {"note": "Stuur geen IP-adressen, hostnamen, tokens of exports van je Home Assistant, ook niet per e-mail."}
+      ]
+    }
+  ],
+  "help": "Gebruik je xomtra al? Dan kun je meteen feedback sturen via de formulieren op GitHub."
+}

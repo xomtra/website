@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
-import { LANGS, SITE, pathFor, guidePath, methodPath, securityPath, blogPath, postPath, type Lang } from "../config";
+import { LANGS, SITE, pathFor, guidePath, methodPath, securityPath, betaPath, blogPath, postPath, type Lang } from "../config";
 import { GUIDES } from "../i18n";
 import { allPosts } from "../lib/blog";
 
-// Home page, the method and security pages and every installation guide, each with its language versions;
+// Home page, the method, security and beta pages and every installation guide, each with its language versions;
 // once the blog has a published post, also the blog index and every post in the languages it was written in.
-const pages: ((l: Lang) => string)[] = [pathFor, methodPath, securityPath, ...GUIDES.map((g) => (l: Lang) => guidePath(l, g))];
+const pages: ((l: Lang) => string)[] = [pathFor, methodPath, securityPath, betaPath, ...GUIDES.map((g) => (l: Lang) => guidePath(l, g))];
 
 const entry = (path: (l: Lang) => string, langs: readonly Lang[]) => {
   const alt = langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${path(l)}"/>\n`).join("")
