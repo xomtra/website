@@ -165,7 +165,7 @@
           {"code": "dk_backup"},
           "Następnie skopiuj do terminala ten blok, z dowolnego katalogu. Sam znajdzie instalację i najnowszą wersję, pobierze i sprawdzi ją, zachowa kopię <code>.env</code> (<code>.env.bak-&lt;data&gt;</code>), rozpakuje nowe wydanie na stare (twój <code>.env</code> i dane zostają), zastąpi przypięcia obrazów i uruchomi nową wersję:",
           {"code": "dk_upgrade"},
-          "Na końcu wypisze usługi z ich obrazami i sam sprawdzi, że każda usługa xomtry (<code>ghcr.io/xomtra/…</code>) działa w nowej wersji; <code>postgres</code> i <code>seaweedfs</code> mają własne obrazy. Kończy się wierszem <code>OK: xomtra &lt;wersja&gt; runs in …</code> albo <code>ERROR</code> z usługami, które zostały na starej wersji. Droga powrotna: nowa wersja może przenieść bazy danych na nowy schemat, a starsza wersja je wtedy odrzuci. Aby wrócić, przywróć kopię zapasową sprzed aktualizacji (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">przywracanie</a>)."
+          "Na końcu wypisze usługi z ich obrazami i sam sprawdzi, że każda usługa xomtry (<code>ghcr.io/xomtra/…</code>) ma obraz nowej wersji i żadna usługa się nie restartuje ani nie zakończyła się błędem; <code>postgres</code> i <code>seaweedfs</code> mają własne obrazy. Kończy się wierszem <code>OK: xomtra &lt;wersja&gt; runs in …</code> albo <code>ERROR</code> z usługami, które zostały na starej wersji. Droga powrotna: nowa wersja może przenieść bazy danych na nowy schemat, a starsza wersja je wtedy odrzuci. Aby wrócić, przywróć kopię zapasową sprzed aktualizacji (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">przywracanie</a>)."
         ]
       },
       {

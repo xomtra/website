@@ -165,7 +165,7 @@
           {"code": "dk_backup"},
           "Then copy this block into a terminal, from any directory. It finds the installation and the latest version, downloads and checks it, keeps a copy of <code>.env</code> (<code>.env.bak-&lt;date&gt;</code>), unpacks the new release over the old one (your <code>.env</code> and the data stay), replaces the image pins and starts the new version:",
           {"code": "dk_upgrade"},
-          "At the end it lists the services with their images and checks itself that every xomtra service (<code>ghcr.io/xomtra/…</code>) runs the new version; <code>postgres</code> and <code>seaweedfs</code> have their own images. It ends with <code>OK: xomtra &lt;version&gt; runs in …</code>, or with <code>ERROR</code> and the services still on an old version. The way back: a new version may move the databases to a new schema, and an older version then refuses them. To go back, restore the backup taken before the upgrade (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">restore steps</a>)."
+          "At the end it lists the services with their images and checks itself that every xomtra service (<code>ghcr.io/xomtra/…</code>) has the image of the new version and that no service is restarting or has failed; <code>postgres</code> and <code>seaweedfs</code> have their own images. It ends with <code>OK: xomtra &lt;version&gt; runs in …</code>, or with <code>ERROR</code> and the services still on an old version. The way back: a new version may move the databases to a new schema, and an older version then refuses them. To go back, restore the backup taken before the upgrade (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">restore steps</a>)."
         ]
       },
       {

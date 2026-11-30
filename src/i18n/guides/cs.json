@@ -165,7 +165,7 @@
           {"code": "dk_backup"},
           "Pak do terminálu zkopírujte tento blok, z libovolného adresáře. Sám najde instalaci i poslední verzi, stáhne a ověří ji, uloží kopii <code>.env</code> (<code>.env.bak-&lt;datum&gt;</code>), rozbalí nové vydání přes staré (váš <code>.env</code> a data zůstanou), nahradí piny obrazů a spustí novou verzi:",
           {"code": "dk_upgrade"},
-          "Na konci vypíše služby s jejich obrazy a sám zkontroluje, že všechny služby xomtry (<code>ghcr.io/xomtra/…</code>) běží v nové verzi; <code>postgres</code> a <code>seaweedfs</code> mají vlastní obrazy. Skončí řádkem <code>OK: xomtra &lt;verze&gt; runs in …</code>, nebo <code>ERROR</code> se službami, které zůstaly na staré verzi. Cesta zpět: nová verze může převést databáze na nové schéma a starší verze je pak odmítne. Pro návrat obnovte zálohu pořízenou před aktualizací (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">postup obnovy</a>)."
+          "Na konci vypíše služby s jejich obrazy a sám zkontroluje, že všechny služby xomtry (<code>ghcr.io/xomtra/…</code>) mají obraz nové verze a žádná služba se nerestartuje ani neskončila chybou; <code>postgres</code> a <code>seaweedfs</code> mají vlastní obrazy. Skončí řádkem <code>OK: xomtra &lt;verze&gt; runs in …</code>, nebo <code>ERROR</code> se službami, které zůstaly na staré verzi. Cesta zpět: nová verze může převést databáze na nové schéma a starší verze je pak odmítne. Pro návrat obnovte zálohu pořízenou před aktualizací (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">postup obnovy</a>)."
         ]
       },
       {
