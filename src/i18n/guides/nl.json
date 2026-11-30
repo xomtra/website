@@ -119,7 +119,8 @@
       {
         "h": "Maak een Home Assistant gebruiker voor xomtra",
         "b": [
-          "Maak in Home Assistant een aparte gebruiker <b>zonder</b> beheerdersrechten, log in als die gebruiker en maak bij <b>Profiel → Beveiliging</b> een langdurig toegangstoken. Home Assistant kent geen read only tokens, dus deze gebruiker zou apparaten kunnen bedienen; xomtra leest echter alleen registers, geschiedenis en statistieken en roept nooit diensten aan. Met een aparte gebruiker kun je de toegang van xomtra altijd intrekken zonder aan je eigen account te komen."
+          "Maak in Home Assistant een aparte gebruiker <b>zonder</b> beheerdersrechten, log in als die gebruiker en maak bij <b>Profiel → Beveiliging</b> een langdurig toegangstoken. Home Assistant kent geen read only tokens, dus deze gebruiker zou apparaten kunnen bedienen; xomtra leest echter alleen registers, geschiedenis en statistieken en roept nooit diensten aan. Met een aparte gebruiker kun je de toegang van xomtra altijd intrekken zonder aan je eigen account te komen.",
+          "Zet bij voorkeur ook voor deze gebruiker <b>tweestapsverificatie</b> aan (<b>Profiel → Beveiliging → Multi-factor authenticatiemodules</b>): het token blijft werken, en het wachtwoord alleen is dan niet genoeg om bij Home Assistant aan te melden en apparaten te bedienen. Het werkt ook zonder 2FA: xomtra gebruikt alleen het token van deze gebruiker en meldt zich nooit als die gebruiker aan, dus <code>XOMTRA_HA_REQUIRE_MFA</code> geldt er niet voor; die instelling gaat over mensen die zich aanmelden bij de beheerpagina (stap <b>Maak een token en koppel Claude</b>)."
         ]
       },
       {

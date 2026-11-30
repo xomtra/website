@@ -119,7 +119,8 @@
       {
         "h": "Create a Home Assistant user for xomtra",
         "b": [
-          "In Home Assistant create a dedicated user <b>without</b> administrator rights, sign in as that user and create a long-lived access token on <b>Profile → Security</b>. Home Assistant has no read-only tokens, so this user could still control devices; xomtra only reads registries, history and statistics and never calls services. A separate user lets you revoke xomtra's access any time without touching your own account."
+          "In Home Assistant create a dedicated user <b>without</b> administrator rights, sign in as that user and create a long-lived access token on <b>Profile → Security</b>. Home Assistant has no read-only tokens, so this user could still control devices; xomtra only reads registries, history and statistics and never calls services. A separate user lets you revoke xomtra's access any time without touching your own account.",
+          "Preferably turn on <b>two-factor authentication</b> for this user too (<b>Profile → Security → Multi-factor authentication modules</b>): the token keeps working, and the user's password alone is then not enough to sign in to Home Assistant and control devices. It also works without 2FA: xomtra only uses the token of this user and never signs in as it, so <code>XOMTRA_HA_REQUIRE_MFA</code> does not apply to it; that setting is about the people who sign in to the admin page (step <b>Issue a token and connect Claude</b>)."
         ]
       },
       {

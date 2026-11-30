@@ -119,7 +119,8 @@
       {
         "h": "Utwórz użytkownika Home Assistant dla xomtra",
         "b": [
-          "W Home Assistant utwórz osobnego użytkownika <b>bez</b> uprawnień administratora, zaloguj się jako on i w <b>Profil → Bezpieczeństwo</b> utwórz token dostępu długoterminowego. Home Assistant nie ma tokenów read only, więc ten użytkownik mógłby sterować urządzeniami; xomtra jednak tylko czyta rejestry, historię i statystyki i nigdy nie wywołuje usług. Osobny użytkownik pozwala w każdej chwili odebrać xomtrze dostęp bez ruszania własnego konta."
+          "W Home Assistant utwórz osobnego użytkownika <b>bez</b> uprawnień administratora, zaloguj się jako on i w <b>Profil → Bezpieczeństwo</b> utwórz token dostępu długoterminowego. Home Assistant nie ma tokenów read only, więc ten użytkownik mógłby sterować urządzeniami; xomtra jednak tylko czyta rejestry, historię i statystyki i nigdy nie wywołuje usług. Osobny użytkownik pozwala w każdej chwili odebrać xomtrze dostęp bez ruszania własnego konta.",
+          "Zalecamy włączyć <b>uwierzytelnianie dwuskładnikowe</b> także temu użytkownikowi (<b>Profil → Bezpieczeństwo → Moduły uwierzytelniania wieloskładnikowego</b>): token działa dalej, a samo hasło nie wystarczy wtedy do zalogowania się do Home Assistant i sterowania urządzeniami. Działa to też bez 2FA: xomtra używa tylko tokenu tego użytkownika i nigdy się na niego nie loguje, więc <code>XOMTRA_HA_REQUIRE_MFA</code> go nie dotyczy; to ustawienie dotyczy osób logujących się do panelu administracyjnego (krok <b>Wystaw token i podłącz Claude</b>)."
         ]
       },
       {

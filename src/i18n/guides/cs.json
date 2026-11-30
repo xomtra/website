@@ -119,7 +119,8 @@
       {
         "h": "Vytvořte uživatele Home Assistantu pro xomtru",
         "b": [
-          "V Home Assistantu vytvořte samostatného uživatele <b>bez</b> administrátorských práv, přihlaste se pod ním a na stránce <b>Profil → Zabezpečení</b> vytvořte dlouhodobý přístupový token. Home Assistant tokeny read only nemá, takže by tento uživatel zařízení ovládat mohl; xomtra ale jen čte registry, historii a statistiky a nikdy nevolá služby. Samostatný uživatel vám umožní přístup xomtry kdykoli odebrat, aniž byste sahali na svůj účet."
+          "V Home Assistantu vytvořte samostatného uživatele <b>bez</b> administrátorských práv, přihlaste se pod ním a na stránce <b>Profil → Zabezpečení</b> vytvořte dlouhodobý přístupový token. Home Assistant tokeny read only nemá, takže by tento uživatel zařízení ovládat mohl; xomtra ale jen čte registry, historii a statistiky a nikdy nevolá služby. Samostatný uživatel vám umožní přístup xomtry kdykoli odebrat, aniž byste sahali na svůj účet.",
+          "Doporučujeme i tomuto uživateli zapnout <b>dvoufázové ověření</b> (<b>Profil → Zabezpečení → Moduly vícefaktorového ověřování</b>): token funguje dál a samotné heslo uživatele pak nestačí k přihlášení do Home Assistantu a ovládání zařízení. Funguje to i bez 2FA: xomtra používá jen token tohoto uživatele a nikdy se pod ním nepřihlašuje, takže se ho <code>XOMTRA_HA_REQUIRE_MFA</code> netýká; to nastavení platí pro lidi, kteří se přihlašují do administrace (krok <b>Vystavte token a připojte Claude</b>)."
         ]
       },
       {
