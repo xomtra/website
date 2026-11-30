@@ -106,7 +106,7 @@
     [
      "Load on Home Assistant",
      "Queries hit the HA database",
-     "Separate storage"
+     "Own storage; the add-on shares memory, CPU and disk with the HA machine"
     ]
    ],
    "faq_h": "Questions",
@@ -245,7 +245,7 @@
     [
      "Last auf Home Assistant",
      "Abfragen gehen an die HA-Datenbank",
-     "Eigener Speicher"
+     "Eigener Speicher; das Add-on teilt sich Arbeitsspeicher, CPU und Festplatte mit dem HA-Rechner"
     ]
    ],
    "faq_h": "Fragen",
@@ -384,7 +384,7 @@
     [
      "Zátěž Home Assistantu",
      "Dotazy jdou do databáze HA",
-     "Vlastní úložiště"
+     "Vlastní úložiště; doplněk sdílí paměť, procesor a disk se strojem HA"
     ]
    ],
    "faq_h": "Otázky",
@@ -523,7 +523,7 @@
     [
      "Obciążenie Home Assistanta",
      "Zapytania trafiają do bazy HA",
-     "Osobny magazyn danych"
+     "Osobny magazyn danych; dodatek dzieli pamięć, procesor i dysk z maszyną HA"
     ]
    ],
    "faq_h": "Pytania",
@@ -662,7 +662,7 @@
     [
      "Belasting van Home Assistant",
      "Vragen gaan naar de HA-database",
-     "Eigen opslag"
+     "Eigen opslag; de add-on deelt geheugen, CPU en schijf met de HA-machine"
     ]
    ],
    "faq_h": "Vragen",
