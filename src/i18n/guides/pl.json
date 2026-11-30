@@ -101,32 +101,19 @@
         ]
       },
       {
-        "h": "Pobierz najnowsze wydanie",
+        "h": "Zainstaluj xomtrę",
         "b": [
-          "Wszystkie polecenia uruchamiaj w katalogu, w którym ma być xomtra, na przykład w katalogu domowym (dalej <code>&lt;katalog instalacji&gt;</code>); archiwum utworzy w nim folder <code>xomtra</code>. Ustal najnowszą wersję i pobierz ją razem z sumami kontrolnymi i przypiętymi odwołaniami do obrazów:",
-          {"code": "dk_version"},
-          {"code": "dk_clone"},
-          "Sprawdź pobrane pliki z <code>SHA256SUMS</code>; każda linia musi kończyć się <code>OK</code>:",
-          {"code": "dk_sums"},
-          "Rozpakuj wydanie, skopiuj przypięte obrazy obok pliku compose i przejdź do <code>&lt;katalog instalacji&gt;/xomtra/deploy/compose</code>. Tam uruchamiasz też wszystkie kolejne polecenia:",
-          {"code": "dk_unpack"},
+          "Skopiuj cały blok do terminala na serwerze (jako użytkownik, który może uruchamiać <code>docker</code>) i naciśnij Enter. Niczego nie wypełniasz: blok sam znajdzie najnowszą wersję, pobierze ją, sprawdzi z <code>SHA256SUMS</code>, rozpakuje do <code>~/xomtra</code>, przypnie obrazy wydania, uruchomi xomtrę i wypisze jednorazowy link konfiguracyjny:",
+          {"code": "dk_install"},
+          "Jeśli pobieranie lub sprawdzenie sum kontrolnych się nie uda, blok zakończy się, zanim cokolwiek zmieni. Przy pierwszym uruchomieniu jednorazowa usługa <code>secrets-init</code> generuje wszystkie wewnętrzne hasła i klucze w wolumenie Dockera <code>secrets</code> i ustala adres tego serwera w twojej sieci LAN; trwa to minutę lub dwie. Panel administracyjny działa potem pod <code>https://&lt;server&gt;/admin/</code> (samo <code>https://&lt;server&gt;/</code> nie jest stroną); za pierwszym razem otworzysz go wypisanym linkiem w kroku <b>Podłącz Home Assistant</b>. Pozostałe bloki tej instrukcji same znajdą instalację; nie musisz przechodzić do żadnego katalogu.",
           {"note": "Opcjonalnie możesz też sprawdzić, że każdy obraz podpisał workflow wydania tej wersji, za pomocą cosign w kontenerze; zobacz <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">dokumentację</a>."}
         ]
       },
       {
-        "h": "Przygotuj plik .env",
+        "h": "Opcjonalnie: Nazwa zamiast adresu",
         "b": [
-          "Nie wpisujesz żadnych haseł: wewnętrzne hasła i klucze xomtra generuje sama przy pierwszym uruchomieniu. Jedyny plik, który tworzysz, to <code>.env</code> z przypiętymi obrazami:",
-          {"code": "dk_pin_new"},
-          "Opcjonalnie: jeśli chcesz otwierać xomtra pod nazwą zamiast adresu w LAN, dodaj ją teraz, przed pierwszym uruchomieniem. Nazwa musi wskazywać na ten serwer tylko na twoich komputerach (na przykład rekord DNS w routerze); publiczny DNS nie jest potrzebny. Bez nazwy xomtra używa adresu serwera w LAN; zarezerwuj go wtedy w routerze, żeby DHCP go nie zmienił. Nazwę możesz później zmienić i uruchomić <code>docker compose up -d --force-recreate</code>.",
+          "Bez ustawień xomtra używa adresu serwera w sieci LAN; zarezerwuj go w routerze, aby DHCP go nie zmienił. Jeśli chcesz otwierać xomtrę pod nazwą, zrób to teraz, zanim otworzysz link konfiguracyjny i podłączysz klientów. W bloku zastąp <code>xomtra.home.arpa</code> swoją nazwą (jedyne miejsce w tej instrukcji, w którym coś zmieniasz) i uruchom go; zrestartuje xomtrę i wypisze nowy link konfiguracyjny. Nazwa musi wskazywać ten serwer tylko na twoich komputerach (na przykład wpis DNS w routerze); publiczny DNS nie jest potrzebny.",
           {"code": "dk_host"}
-        ]
-      },
-      {
-        "h": "Uruchom xomtra",
-        "b": [
-          {"code": "dk_up"},
-          "Przy pierwszym uruchomieniu jednorazowa usługa <code>secrets-init</code> generuje wszystkie wewnętrzne hasła i klucze w wolumenie Dockera <code>secrets</code> i ustala adres tego serwera w twojej sieci LAN. W ciągu kilku minut wszystkie usługi powinny być <code>running</code> lub <code>healthy</code>. Panel administracyjny działa wtedy pod <code>https://&lt;server&gt;/admin/</code> (samo <code>https://&lt;server&gt;/</code> nie jest stroną); za pierwszym razem otwierasz go linkiem konfiguracyjnym z kroku <b>Podłącz Home Assistant</b>."
         ]
       },
       {
@@ -174,19 +161,22 @@
       {
         "h": "Aktualizacja",
         "b": [
-          "Przeczytaj informacje o wydaniach między twoją a nową wersją i zrób kopię zapasową xomtry (wystarczy kopia na zimno według <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">dokumentacji kopii</a>). Potem przejdź do <code>&lt;katalog instalacji&gt;/xomtra/deploy/compose</code> i uruchom cały blok poniżej w jednym terminalu. Sam ustali nową wersję i ją wypisze; jeśli nic nie wypisze, nie kontynuuj.",
-          "Pobierz i sprawdź nowe wydanie, rozpakuj je na stare (twojego <code>.env</code> nie ma w archiwum i zostaje), zastąp przypięte obrazy i uruchom. <code>cd ../../..</code> wraca do <code>&lt;katalog instalacji&gt;</code>, gdzie rozpakowuje się archiwum. Ostatnie polecenie wypisuje każdą działającą usługę z jej obrazem. Przy usługach xomtry (<code>mcp</code>, <code>admin</code>, <code>ingest-stream</code>, <code>dagster-daemon</code>, <code>dagster-webserver</code>, <code>caddy</code>) obraz musi być <code>ghcr.io/xomtra/…:&lt;nowa wersja&gt;@sha256:…</code>. Jeśli jest tam nadal stara wersja, przypięte obrazy w <code>.env</code> nie zostały zastąpione. <code>postgres</code> i <code>seaweedfs</code> mają własne obrazy, które się nie zmieniają:",
+          "Przeczytaj informacje o wydaniach między twoją a nową wersją. Potem zrób kopię zapasową xomtry: ten blok sam ją znajdzie, zatrzyma na kilka minut, spakuje dane, klucze i <code>.env</code> do <code>~/xomtra-backup/&lt;data&gt;</code> i uruchomi ją ponownie. Kopia zawiera wszystkie klucze, chroń ją jak hasło:",
+          {"code": "dk_backup"},
+          "Następnie skopiuj do terminala ten blok, z dowolnego katalogu. Sam znajdzie instalację i najnowszą wersję, pobierze i sprawdzi ją, zachowa kopię <code>.env</code> (<code>.env.bak-&lt;data&gt;</code>), rozpakuje nowe wydanie na stare (twój <code>.env</code> i dane zostają), zastąpi przypięcia obrazów i uruchomi nową wersję:",
           {"code": "dk_upgrade"},
-          "Droga powrotna: nowa wersja może przenieść bazy danych na nowy schemat, a starsza wersja je wtedy odrzuci. Aby wrócić, przywróć kopię zapasową sprzed aktualizacji (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">przywracanie</a>), rozpakuj archiwum poprzedniej wersji i przywróć <code>.env</code> z <code>.env.bak-…</code>."
+          "Na końcu wypisze usługi z ich obrazami i sam sprawdzi, że każda usługa xomtry (<code>ghcr.io/xomtra/…</code>) działa w nowej wersji; <code>postgres</code> i <code>seaweedfs</code> mają własne obrazy. Kończy się wierszem <code>OK: xomtra &lt;wersja&gt; runs in …</code> albo <code>ERROR</code> z usługami, które zostały na starej wersji. Droga powrotna: nowa wersja może przenieść bazy danych na nowy schemat, a starsza wersja je wtedy odrzuci. Aby wrócić, przywróć kopię zapasową sprzed aktualizacji (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">przywracanie</a>)."
         ]
       },
       {
         "h": "Odinstalowanie",
         "b": [
-          {"note": "<b>Tego nie da się cofnąć.</b> <code>down -v</code> usuwa całą kopię historii w xomtrze, jej ustawienia i wydane tokeny, wewnętrzne hasła i klucze (wolumen <code>secrets</code>) oraz urząd certyfikacji serwera. Home Assistant zachowuje własną historię. Jeśli możesz wrócić, najpierw zrób kopię wolumenów."},
-          "Opcjonalna kopia: w <code>&lt;katalog instalacji&gt;/xomtra/deploy/compose</code> zatrzymaj xomtrę i spakuj wszystkie wolumeny do <code>~/xomtra-backup</code>. Archiwum <code>secrets</code> i plik <code>.env</code> to sekrety, przechowuj je jak hasło:",
+          {"note": "<b>Usunięcia nie da się cofnąć.</b> Usuwa całą kopię historii w xomtrze, jej ustawienia i wydane tokeny, wewnętrzne hasła i klucze (wolumen <code>secrets</code>) oraz urząd certyfikacji serwera. Home Assistant zachowuje własną historię."},
+          "Jeśli możesz wrócić, najpierw zrób kopię zapasową tym samym blokiem co przed aktualizacją:",
           {"code": "dk_backup"},
-          "Usuń kontenery, sieci, wolumeny i obrazy, sprawdź, że nie został żaden wolumen, i usuń pobrane wydanie oraz nieużywane warstwy obrazów:",
+          "<b>Tylko zatrzymać, dane zachować:</b> xomtra przestaje działać (nie uruchomi się też po restarcie serwera), a dane zostają w wolumenach Dockera. Ponownie uruchomi ją blok aktualizacji albo <code>docker compose up -d</code> w wypisanym katalogu:",
+          {"code": "dk_stop"},
+          "<b>Usunąć wszystko:</b> blok wypisze wolumeny, które usunie, i zapyta. Kontynuuje tylko po wpisaniu <code>DELETE</code>; cokolwiek innego kończy go bez zmian. Potem usuwa kontenery, sieci, wolumeny, obrazy, katalog instalacji razem z <code>.env</code> i nieużywane warstwy obrazów, a kończy się wierszem <code>Volumes left: 0</code>. Kopia w <code>~/xomtra-backup</code> zostaje; usuń ją sam, gdy nie będzie już potrzebna:",
           {"code": "dk_down"},
           "<b>Na twoich komputerach:</b> w Claude Desktop odinstaluj rozszerzenie w <b>Settings → Extensions → xomtra → Uninstall</b> i usuń <code>xomtra.mcpb</code>. Usuń <code>NODE_EXTRA_CA_CERTS</code> z profilu powłoki, jeśli go ustawiłeś. W Claude Code znajdź serwer po adresie (mogłeś nazwać go inaczej) i usuń go pod jego nazwą:",
           {"code": "dk_mcp_remove"},
@@ -233,7 +223,7 @@
       {
         "h": "Przełącz na dostęp z internetu",
         "b": [
-          "W <code>&lt;katalog instalacji&gt;/xomtra/deploy/compose</code> dopisz do <code>.env</code> te wiersze ze swoimi wartościami. <code>XOMTRA_HA_URL</code> to ten sam adres Home Assistant co na stronie administracji; logowanie konektora potrzebuje go tutaj:",
+          "W <code>~/xomtra/deploy/compose</code> dopisz do <code>.env</code> te wiersze ze swoimi wartościami. <code>XOMTRA_HA_URL</code> to ten sam adres Home Assistant co na stronie administracji; logowanie konektora potrzebuje go tutaj:",
           {"code": "net_env"},
           "Uruchom wszystko ponownie i poczekaj na certyfikat:",
           {"code": "net_up"},

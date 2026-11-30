@@ -101,32 +101,19 @@
         ]
       },
       {
-        "h": "Stáhněte poslední vydání",
+        "h": "Nainstalujte xomtru",
         "b": [
-          "Všechny příkazy spouštějte v adresáři, kde má xomtra být, třeba ve svém domovském adresáři (dál jen <code>&lt;instalační adresář&gt;</code>); archiv v něm vytvoří složku <code>xomtra</code>. Zjistěte poslední verzi a stáhněte ji spolu s kontrolními součty a připnutými odkazy na obrazy:",
-          {"code": "dk_version"},
-          {"code": "dk_clone"},
-          "Zkontrolujte stažené soubory proti <code>SHA256SUMS</code>; každý řádek musí končit <code>OK</code>:",
-          {"code": "dk_sums"},
-          "Rozbalte vydání, zkopírujte piny obrazů vedle souboru compose a přejděte do <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code>. Tam běží i všechny další příkazy:",
-          {"code": "dk_unpack"},
+          "Celý blok zkopírujte do terminálu na serveru (pod uživatelem, který smí spouštět <code>docker</code>) a stiskněte Enter. Nic nevyplňujete: blok sám zjistí poslední verzi, stáhne ji, ověří proti <code>SHA256SUMS</code>, rozbalí do <code>~/xomtra</code>, připne obrazy vydání, spustí xomtru a vypíše jednorázový odkaz na nastavení:",
+          {"code": "dk_install"},
+          "Když stažení nebo kontrola součtů selže, blok skončí dřív, než cokoli změní. Při prvním spuštění jednorázová služba <code>secrets-init</code> vygeneruje všechna interní hesla a klíče do Docker volume <code>secrets</code> a zjistí adresu tohoto serveru ve vaší LAN; trvá to minutu nebo dvě. Administrace pak běží na <code>https://&lt;server&gt;/admin/</code> (samotné <code>https://&lt;server&gt;/</code> žádná stránka není); poprvé ji otevřete vypsaným odkazem v kroku <b>Připojte Home Assistant</b>. Další bloky v tomto návodu si instalaci najdou samy, do žádného adresáře přecházet nemusíte.",
           {"note": "Volitelně můžete ověřit i to, že každý obraz podepsal release workflow této verze, pomocí cosign v kontejneru; viz <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">dokumentace</a>."}
         ]
       },
       {
-        "h": "Připravte soubor .env",
+        "h": "Volitelně: Jméno místo adresy",
         "b": [
-          "Žádná hesla nevyplňujete: interní hesla a klíče si xomtra při prvním spuštění vygeneruje sama. Jediný soubor, který vytvoříte, je <code>.env</code> s připnutými obrazy:",
-          {"code": "dk_pin_new"},
-          "Volitelně: pokud chcete xomtru otevírat pod jménem místo adresy v LAN, přidejte ho teď, ještě před prvním spuštěním. Jméno musí na tento server ukazovat jen na vašich počítačích (například DNS záznam v routeru), veřejné DNS není potřeba. Bez jména xomtra použije adresu serveru v LAN; v tom případě ji v routeru zarezervujte, aby ji DHCP nezměnil. Jméno můžete později změnit a spustit <code>docker compose up -d --force-recreate</code>.",
+          "Bez nastavení xomtra používá adresu serveru v LAN; zarezervujte ji v routeru, aby ji DHCP nezměnil. Pokud chcete xomtru otevírat pod jménem, udělejte to teď, ještě před otevřením odkazu a připojením klientů. V bloku nahraďte <code>xomtra.home.arpa</code> svým jménem (jediné místo v návodu, kde něco měníte) a spusťte ho; xomtru restartuje a vypíše nový odkaz na nastavení. Jméno musí na tento server ukazovat jen na vašich počítačích (například DNS záznam v routeru), veřejné DNS není potřeba.",
           {"code": "dk_host"}
-        ]
-      },
-      {
-        "h": "Spusťte xomtru",
-        "b": [
-          {"code": "dk_up"},
-          "Při prvním spuštění jednorázová služba <code>secrets-init</code> vygeneruje všechna interní hesla a klíče do Docker volume <code>secrets</code> a zjistí adresu tohoto serveru ve vaší LAN. Během pár minut by všechny služby měly být <code>running</code> nebo <code>healthy</code>. Administrace pak běží na <code>https://&lt;server&gt;/admin/</code> (samotné <code>https://&lt;server&gt;/</code> žádná stránka není); poprvé ji otevřete odkazem pro nastavení v kroku <b>Připojte Home Assistant</b>."
         ]
       },
       {
@@ -174,19 +161,22 @@
       {
         "h": "Aktualizace",
         "b": [
-          "Přečtěte si poznámky k vydáním mezi vaší a novou verzí a zazálohujte xomtru (studená záloha podle <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">dokumentace záloh</a> stačí). Pak přejděte do <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code> a celý blok níže spusťte v jednom terminálu. Novou verzi si zjistí sám a vypíše ji, a pokud se nevypíše nic, nepokračujte.",
-          "Stáhněte a ověřte nové vydání, rozbalte ho přes staré (váš <code>.env</code> v archivu není a zůstane), nahraďte piny obrazů a spusťte. Příkaz <code>cd ../../..</code> vás vrátí do <code>&lt;instalační adresář&gt;</code> a archiv se rozbalí tam. Poslední příkaz vypíše každou běžící službu a její obraz. U služeb xomtry (<code>mcp</code>, <code>admin</code>, <code>ingest-stream</code>, <code>dagster-daemon</code>, <code>dagster-webserver</code>, <code>caddy</code>) musí obraz být <code>ghcr.io/xomtra/…:&lt;nová verze&gt;@sha256:…</code>. Pokud tam je stará verze, piny v <code>.env</code> se nenahradily. <code>postgres</code> a <code>seaweedfs</code> mají vlastní obrazy, ty se nemění:",
+          "Přečtěte si poznámky k vydáním mezi vaší a novou verzí. Pak xomtru zazálohujte: tento blok si ji najde, na pár minut ji zastaví, zabalí data, klíče a <code>.env</code> do <code>~/xomtra-backup/&lt;datum&gt;</code> a znovu ji spustí. Záloha obsahuje všechny klíče, opatrujte ji jako heslo:",
+          {"code": "dk_backup"},
+          "Pak do terminálu zkopírujte tento blok, z libovolného adresáře. Sám najde instalaci i poslední verzi, stáhne a ověří ji, uloží kopii <code>.env</code> (<code>.env.bak-&lt;datum&gt;</code>), rozbalí nové vydání přes staré (váš <code>.env</code> a data zůstanou), nahradí piny obrazů a spustí novou verzi:",
           {"code": "dk_upgrade"},
-          "Cesta zpět: nová verze může převést databáze na nové schéma a starší verze je pak odmítne. Pro návrat obnovte zálohu pořízenou před aktualizací (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">postup obnovy</a>), rozbalte archiv předchozí verze a vraťte <code>.env</code> ze zálohy <code>.env.bak-…</code>."
+          "Na konci vypíše služby s jejich obrazy a sám zkontroluje, že všechny služby xomtry (<code>ghcr.io/xomtra/…</code>) běží v nové verzi; <code>postgres</code> a <code>seaweedfs</code> mají vlastní obrazy. Skončí řádkem <code>OK: xomtra &lt;verze&gt; runs in …</code>, nebo <code>ERROR</code> se službami, které zůstaly na staré verzi. Cesta zpět: nová verze může převést databáze na nové schéma a starší verze je pak odmítne. Pro návrat obnovte zálohu pořízenou před aktualizací (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">postup obnovy</a>)."
         ]
       },
       {
         "h": "Odinstalace",
         "b": [
-          {"note": "<b>Nejde vrátit zpět.</b> <code>down -v</code> smaže celou kopii historie v xomtře, její nastavení a vydané tokeny, interní hesla a klíče (volume <code>secrets</code>) i certifikační autoritu serveru. Home Assistant si svou historii ponechá. Pokud se můžete vrátit, nejdřív volumes zazálohujte."},
-          "Volitelná záloha: v <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code> zastavte xomtru a zabalte všechny volumes do <code>~/xomtra-backup</code>. Archiv <code>secrets</code> a soubor <code>.env</code> jsou tajemství, opatrujte je jako heslo:",
+          {"note": "<b>Smazání nejde vrátit zpět.</b> Smaže celou kopii historie v xomtře, její nastavení a vydané tokeny, interní hesla a klíče (volume <code>secrets</code>) i certifikační autoritu serveru. Home Assistant si svou historii ponechá."},
+          "Pokud se můžete vrátit, nejdřív xomtru zazálohujte stejným blokem jako před aktualizací:",
           {"code": "dk_backup"},
-          "Odstraňte kontejnery, sítě, volumes a obrazy, ověřte, že nezůstal žádný volume, a smažte stažené vydání i nepoužité vrstvy obrazů:",
+          "<b>Jen vypnout, data ponechat:</b> xomtra přestane běžet (ani po restartu serveru se nespustí) a data zůstanou v Docker volumes. Znovu ji spustí blok aktualizace nebo <code>docker compose up -d</code> ve vypsaném adresáři:",
+          {"code": "dk_stop"},
+          "<b>Smazat všechno:</b> blok vypíše volumes, které smaže, a zeptá se. Pokračuje jen po napsání <code>DELETE</code>, cokoli jiného ho ukončí beze změny. Pak smaže kontejnery, sítě, volumes, obrazy, adresář instalace i s <code>.env</code> a nepoužité vrstvy obrazů a skončí řádkem <code>Volumes left: 0</code>. Záloha v <code>~/xomtra-backup</code> zůstane; smažte ji sami, až ji nebudete potřebovat:",
           {"code": "dk_down"},
           "<b>Na vašich počítačích:</b> v Claude Desktop odinstalujte rozšíření v <b>Settings → Extensions → xomtra → Uninstall</b> a smažte <code>xomtra.mcpb</code>. Z profilu shellu odeberte <code>NODE_EXTRA_CA_CERTS</code>, pokud jste ho nastavili. V Claude Code najděte server podle adresy (mohli jste ho pojmenovat jinak) a odeberte ho pod jeho názvem:",
           {"code": "dk_mcp_remove"},
@@ -233,7 +223,7 @@
       {
         "h": "Přepněte na přístup z internetu",
         "b": [
-          "V <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code> přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru ji potřebuje tady:",
+          "V <code>~/xomtra/deploy/compose</code> přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru ji potřebuje tady:",
           {"code": "net_env"},
           "Restartujte vše a počkejte na certifikát:",
           {"code": "net_up"},
