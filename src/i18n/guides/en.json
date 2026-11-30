@@ -68,7 +68,7 @@
       {
         "h": "Optional: Choose how xomtra answers",
         "b": [
-          "On the admin page <b>MCP setup</b> you choose the guardrails for your assistant's answers. The set <b>Default</b> looks for the relevant data first, gives the answer first and then the evidence as a chart or a table, in a friendly tone. <b>Concise</b> answers as briefly as possible, and you can duplicate any set and write your own. A fixed core always applies on top of every set: only values fetched from xomtra, no conclusions about a person's presence, sleep or health unless you ask, and no jokes about accidents or threats to life and health. A change applies within 30 seconds, without a restart."
+          "On the admin page <b>MCP Guardrails</b> you choose the guardrails for your assistant's answers. The set <b>Default</b> looks for the relevant data first, gives the answer first and then the evidence as a chart or a table, in a friendly tone. <b>Concise</b> answers as briefly as possible, and you can duplicate any set and write your own. A fixed core always applies on top of every set: only values fetched from xomtra, no conclusions about a person's presence, sleep or health unless you ask, and no jokes about accidents or threats to life and health. A change applies within 30 seconds, without a restart."
         ]
       },
       {
@@ -103,12 +103,12 @@
       {
         "h": "Download the latest release",
         "b": [
-          "Find the latest version, download it and the release's checksums and pinned image references:",
+          "Run every command in the directory where xomtra should live, for example your home directory (called <code>&lt;install directory&gt;</code> below); the archive creates the folder <code>xomtra</code> there. Find the latest version, download it and the release's checksums and pinned image references:",
           {"code": "dk_version"},
           {"code": "dk_clone"},
           "Check the downloaded files against <code>SHA256SUMS</code>; every line must end with <code>OK</code>:",
           {"code": "dk_sums"},
-          "Unpack the release (the directory <code>xomtra/deploy/compose</code> of its tag) and go into it:",
+          "Unpack the release, copy the image pins next to the compose file and go into <code>&lt;install directory&gt;/xomtra/deploy/compose</code>. Every later command runs there too:",
           {"code": "dk_unpack"},
           {"note": "Optional: you can also check that every image was signed by the release workflow of this version, with cosign in its container; see <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">the documentation</a>."}
         ]
@@ -141,13 +141,13 @@
           "Until Home Assistant is connected, this command prints a one-time setup link (it is also in the log of the admin service):",
           {"code": "dk_setup"},
           "Open the link in a browser in your LAN (the browser warns about the certificate, which is expected). Enter the Home Assistant URL as this server reaches it, for example <code>http://192.168.1.10:8123</code>, and the token from the previous step.",
-          "xomtra checks the connection before saving it and stores the token encrypted in its database, not in a file. The link works only once and for at most 24 hours (the same command prints a new one); the history from Home Assistant then loads in the background. You can change the URL or the token later on the admin page under <b>Overview</b>."
+          "xomtra checks the connection before saving it and stores the token encrypted in its database, not in a file. The link works only once and for at most 24 hours (the same command prints a new one); the history from Home Assistant then loads in the background. You can change the URL or the token later on the admin page under <b>Home Assistant › Connection</b>."
         ]
       },
       {
         "h": "Issue a token and connect Claude",
         "b": [
-          "Open <code>https://&lt;server&gt;/admin/</code>, sign in as a Home Assistant administrator and go to <b>MCP tokens</b>. Issue one token per device (<code>xomtra.Reader</code> for most, a token with your role <code>xomtra.Admin</code> only on your own device); it is shown <b>once</b>. Other people in your home can sign in with their own Home Assistant account once you give them a role on the page <b>Access</b>, and issue their own tokens.",
+          "Open <code>https://&lt;server&gt;/admin/</code>, sign in as a Home Assistant administrator and go to <b>MCP tokens</b>. Issue one token per device (<code>xomtra.Reader</code> for most, a token with your role <code>xomtra.Admin</code> only on your own device); it is shown <b>once</b>. Other people in your home can sign in with their own Home Assistant account once you give them a role on the page <b>Users</b>, and issue their own tokens on the page <b>My token</b>.",
           "<b>Claude Desktop:</b> after issuing the token, click <b>Download for Claude Desktop</b> (also on <b>Connect clients</b>), open <code>xomtra.mcpb</code>, paste the token and install. The file is made for your server: the address and the certificate are filled in and the extension trusts only this certificate, so nothing has to be imported into the computer. The token is not in the file, Claude Desktop keeps it as a secret.",
           "<b>Claude Code</b> has to trust the server's certificate: unlike the browser it cannot click through the warning and stops with <code>unable to get local issuer certificate</code>. Caddy issues the certificate from its own local certificate authority. Download its certificate once from <code>https://&lt;server&gt;/xomtra-ca.crt</code> and compare its fingerprint with the server:",
           {"code": "dk_ca"},
@@ -168,15 +168,14 @@
       {
         "h": "Optional: Choose how xomtra answers",
         "b": [
-          "On the admin page <b>MCP setup</b> you choose the guardrails for your assistant's answers. The set <b>Default</b> looks for the relevant data first, gives the answer first and then the evidence as a chart or a table, in a friendly tone. <b>Concise</b> answers as briefly as possible, and you can duplicate any set and write your own. A fixed core always applies on top of every set: only values fetched from xomtra, no conclusions about a person's presence, sleep or health unless you ask, and no jokes about accidents or threats to life and health. A change applies within 30 seconds, without a restart."
+          "On the admin page <b>MCP Guardrails</b> you choose the guardrails for your assistant's answers. The set <b>Default</b> looks for the relevant data first, gives the answer first and then the evidence as a chart or a table, in a friendly tone. <b>Concise</b> answers as briefly as possible, and you can duplicate any set and write your own. A fixed core always applies on top of every set: only values fetched from xomtra, no conclusions about a person's presence, sleep or health unless you ask, and no jokes about accidents or threats to life and health. A change applies within 30 seconds, without a restart."
         ]
       },
       {
         "h": "Upgrade",
         "b": [
-          "Read the release notes between your version and the new one and back up xomtra (a cold backup as in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">backup guide</a> is enough). Then, in <code>xomtra/deploy/compose</code>, find the new version as in step 2:",
-          {"code": "dk_version"},
-          "Download and verify the new release, unpack it over the old one (your <code>.env</code> is not in the archive and stays), replace the image pins and start. The last command must show the new version for the xomtra services:",
+          "Read the release notes between your version and the new one and back up xomtra (a cold backup as in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">backup guide</a> is enough). Then go into <code>&lt;install directory&gt;/xomtra/deploy/compose</code> and run the whole block below in one terminal. It finds the new version itself and prints it; if it prints nothing, do not go on.",
+          "Download and verify the new release, unpack it over the old one (your <code>.env</code> is not in the archive and stays), replace the image pins and start. <code>cd ../../..</code> takes you back to <code>&lt;install directory&gt;</code>, where the archive is unpacked. The last command lists every running service with its image. For the xomtra services (<code>mcp</code>, <code>admin</code>, <code>ingest-stream</code>, <code>dagster-daemon</code>, <code>dagster-webserver</code>, <code>caddy</code>) the image must be <code>ghcr.io/xomtra/…:&lt;new version&gt;@sha256:…</code>. If the old version is still there, the pins in <code>.env</code> were not replaced. <code>postgres</code> and <code>seaweedfs</code> have their own images, which do not change:",
           {"code": "dk_upgrade"},
           "The way back: a new version may move the databases to a new schema, and an older version then refuses them. To go back, restore the backup taken before the upgrade (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">restore steps</a>), unpack the archive of the previous version and put back <code>.env</code> from <code>.env.bak-…</code>."
         ]
@@ -185,7 +184,7 @@
         "h": "Uninstall",
         "b": [
           {"note": "<b>This cannot be undone.</b> <code>down -v</code> deletes xomtra's whole copy of the history, its settings and issued tokens, the internal passwords and keys (volume <code>secrets</code>) and the server's certificate authority. Home Assistant keeps its own history. If you might come back, back up the volumes first."},
-          "Optional backup: in <code>xomtra/deploy/compose</code> stop xomtra and pack every volume into <code>~/xomtra-backup</code>. The archive of <code>secrets</code> and the <code>.env</code> are secrets, keep them like a password:",
+          "Optional backup: in <code>&lt;install directory&gt;/xomtra/deploy/compose</code> stop xomtra and pack every volume into <code>~/xomtra-backup</code>. The archive of <code>secrets</code> and the <code>.env</code> are secrets, keep them like a password:",
           {"code": "dk_backup"},
           "Remove the containers, networks, volumes and images, check that no volume is left, delete the downloaded release and the unused image layers:",
           {"code": "dk_down"},
@@ -234,7 +233,7 @@
       {
         "h": "Switch to access from the internet",
         "b": [
-          "In <code>xomtra/deploy/compose</code> add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the sign-in of the connector needs it here:",
+          "In <code>&lt;install directory&gt;/xomtra/deploy/compose</code> add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the sign-in of the connector needs it here:",
           {"code": "net_env"},
           "Restart everything and wait for the certificate:",
           {"code": "net_up"},
@@ -253,7 +252,7 @@
         "b": [
           "In <a href=\"https://claude.ai\">claude.ai</a> open <b>Settings → Connectors → Add custom connector</b>, name it <code>xomtra</code> and enter <code>https://xomtra.example.org/mcp</code>. Leave the OAuth client ID and secret empty; Claude registers itself.",
           "Click <b>Connect</b>: xomtra's consent page, then the Home Assistant sign-in with two-factor authentication, then back in Claude. Your browser must reach Home Assistant at that moment, so connect at home or over VPN; afterwards the connector works from anywhere.",
-          "Home Assistant administrators get access right away, always with the role <code>xomtra.Admin</code>. Other people appear on the admin page <b>Access</b> after their first attempt, where you give them a role. If xomtra's own Home Assistant token has no administrator rights, xomtra does not notice when you remove someone in Home Assistant: then also click <b>Disconnect everywhere</b> for them and take their role away."
+          "Home Assistant administrators get access right away, always with the role <code>xomtra.Admin</code>. Other people appear on the admin page <b>Users</b> after their first attempt, where you give them a role. If xomtra's own Home Assistant token has no administrator rights, xomtra does not notice when you remove someone in Home Assistant: then also click <b>Disconnect everywhere</b> for them and take their role away."
         ]
       },
       {

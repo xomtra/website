@@ -68,7 +68,7 @@
       {
         "h": "Optioneel: Kies hoe xomtra antwoordt",
         "b": [
-          "Op de beheerpagina <b>MCP-setup</b> kies je de vangrails voor de antwoorden van je assistent. De set <b>Standaard</b> zoekt eerst de relevante gegevens, geeft eerst het antwoord en daarna het bewijs als grafiek of tabel, op een vriendelijke toon. <b>Beknopt</b> antwoordt zo kort mogelijk, en je kunt elke set dupliceren en een eigen set schrijven. Boven elke set geldt altijd een vaste kern: alleen waarden die uit xomtra zijn opgehaald, geen conclusies over iemands aanwezigheid, slaap of gezondheid tenzij je ernaar vraagt, en geen grappen over ongelukken of gevaar voor leven en gezondheid. Een wijziging geldt binnen 30 seconden, zonder herstart."
+          "Op de beheerpagina <b>MCP-guardrails</b> kies je de vangrails voor de antwoorden van je assistent. De set <b>Standaard</b> zoekt eerst de relevante gegevens, geeft eerst het antwoord en daarna het bewijs als grafiek of tabel, op een vriendelijke toon. <b>Beknopt</b> antwoordt zo kort mogelijk, en je kunt elke set dupliceren en een eigen set schrijven. Boven elke set geldt altijd een vaste kern: alleen waarden die uit xomtra zijn opgehaald, geen conclusies over iemands aanwezigheid, slaap of gezondheid tenzij je ernaar vraagt, en geen grappen over ongelukken of gevaar voor leven en gezondheid. Een wijziging geldt binnen 30 seconden, zonder herstart."
         ]
       },
       {
@@ -103,12 +103,12 @@
       {
         "h": "Download de nieuwste release",
         "b": [
-          "Zoek de nieuwste versie op en download die samen met de checksums en de vastgepinde image-verwijzingen:",
+          "Voer alle commando's uit in de map waar xomtra moet staan, bijvoorbeeld je thuismap (hieronder <code>&lt;installatiemap&gt;</code>); het archief maakt daar de map <code>xomtra</code> aan. Zoek de nieuwste versie op en download die samen met de checksums en de vastgepinde image-verwijzingen:",
           {"code": "dk_version"},
           {"code": "dk_clone"},
           "Controleer de gedownloade bestanden tegen <code>SHA256SUMS</code>; elke regel moet eindigen op <code>OK</code>:",
           {"code": "dk_sums"},
-          "Pak de release uit (de map <code>xomtra/deploy/compose</code> van de tag) en ga erin:",
+          "Pak de release uit, kopieer de image-pins naast het compose-bestand en ga naar <code>&lt;installatiemap&gt;/xomtra/deploy/compose</code>. Daar draaien ook alle volgende commando's:",
           {"code": "dk_unpack"},
           {"note": "Optioneel kun je ook controleren dat elke image ondertekend is door de release-workflow van deze versie, met cosign in een container; zie <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">de documentatie</a>."}
         ]
@@ -141,13 +141,13 @@
           "Zolang Home Assistant niet gekoppeld is, toont dit commando een eenmalige installatielink (die staat ook in het log van de admin-service):",
           {"code": "dk_setup"},
           "Open de link in een browser in je LAN (de browser waarschuwt voor het certificaat, dat is normaal). Vul de Home Assistant URL in zoals deze server hem bereikt, bijvoorbeeld <code>http://192.168.1.10:8123</code>, en het token uit de vorige stap.",
-          "xomtra controleert de verbinding voordat het die opslaat en bewaart het token versleuteld in zijn database, niet in een bestand. De link werkt maar één keer en hoogstens 24 uur (dezelfde opdracht geeft een nieuwe); daarna laadt de geschiedenis uit Home Assistant op de achtergrond. De URL of het token kun je later wijzigen op de beheerpagina onder <b>Overzicht</b>."
+          "xomtra controleert de verbinding voordat het die opslaat en bewaart het token versleuteld in zijn database, niet in een bestand. De link werkt maar één keer en hoogstens 24 uur (dezelfde opdracht geeft een nieuwe); daarna laadt de geschiedenis uit Home Assistant op de achtergrond. De URL of het token kun je later wijzigen op de beheerpagina onder <b>Home Assistant › Verbinding</b>."
         ]
       },
       {
         "h": "Maak een token en koppel Claude",
         "b": [
-          "Open <code>https://&lt;server&gt;/admin/</code>, meld je aan als Home Assistant beheerder en ga naar <b>MCP-tokens</b>. Maak één token per apparaat (<code>xomtra.Reader</code> voor de meeste, een token met je rol <code>xomtra.Admin</code> alleen op je eigen apparaat); het wordt <b>één keer</b> getoond. Andere mensen in huis kunnen zich aanmelden met hun eigen Home Assistant-account zodra je ze een rol geeft op de pagina <b>Toegang</b>, en eigen tokens maken.",
+          "Open <code>https://&lt;server&gt;/admin/</code>, meld je aan als Home Assistant beheerder en ga naar <b>MCP-tokens</b>. Maak één token per apparaat (<code>xomtra.Reader</code> voor de meeste, een token met je rol <code>xomtra.Admin</code> alleen op je eigen apparaat); het wordt <b>één keer</b> getoond. Andere mensen in huis kunnen zich aanmelden met hun eigen Home Assistant-account zodra je ze een rol geeft op de pagina <b>Gebruikers</b>, en eigen tokens maken op de pagina <b>Mijn token</b>.",
           "<b>Claude Desktop:</b> klik na het uitgeven van het token op <b>Downloaden voor Claude Desktop</b> (ook op <b>Clients verbinden</b>), open <code>xomtra.mcpb</code>, plak het token en installeer. Het bestand is gemaakt voor jouw server: adres en certificaat zijn ingevuld en de extensie vertrouwt alleen dit certificaat, dus er hoeft niets in de computer te worden geïmporteerd. Het token zit niet in het bestand, Claude Desktop bewaart het als geheim.",
           "<b>Claude Code</b> moet het certificaat van de server vertrouwen: anders dan de browser kan het de waarschuwing niet overslaan en stopt het met <code>unable to get local issuer certificate</code>. Caddy geeft het certificaat uit vanuit een eigen lokale certificaatautoriteit. Download het certificaat daarvan één keer van <code>https://&lt;server&gt;/xomtra-ca.crt</code> en vergelijk de vingerafdruk met de server:",
           {"code": "dk_ca"},
@@ -168,15 +168,14 @@
       {
         "h": "Optioneel: Kies hoe xomtra antwoordt",
         "b": [
-          "Op de beheerpagina <b>MCP-setup</b> kies je de vangrails voor de antwoorden van je assistent. De set <b>Standaard</b> zoekt eerst de relevante gegevens, geeft eerst het antwoord en daarna het bewijs als grafiek of tabel, op een vriendelijke toon. <b>Beknopt</b> antwoordt zo kort mogelijk, en je kunt elke set dupliceren en een eigen set schrijven. Boven elke set geldt altijd een vaste kern: alleen waarden die uit xomtra zijn opgehaald, geen conclusies over iemands aanwezigheid, slaap of gezondheid tenzij je ernaar vraagt, en geen grappen over ongelukken of gevaar voor leven en gezondheid. Een wijziging geldt binnen 30 seconden, zonder herstart."
+          "Op de beheerpagina <b>MCP-guardrails</b> kies je de vangrails voor de antwoorden van je assistent. De set <b>Standaard</b> zoekt eerst de relevante gegevens, geeft eerst het antwoord en daarna het bewijs als grafiek of tabel, op een vriendelijke toon. <b>Beknopt</b> antwoordt zo kort mogelijk, en je kunt elke set dupliceren en een eigen set schrijven. Boven elke set geldt altijd een vaste kern: alleen waarden die uit xomtra zijn opgehaald, geen conclusies over iemands aanwezigheid, slaap of gezondheid tenzij je ernaar vraagt, en geen grappen over ongelukken of gevaar voor leven en gezondheid. Een wijziging geldt binnen 30 seconden, zonder herstart."
         ]
       },
       {
         "h": "Upgraden",
         "b": [
-          "Lees de release notes tussen jouw versie en de nieuwe en maak een back-up van xomtra (een koude back-up zoals in de <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">back-uphandleiding</a> is genoeg). Bepaal daarna in <code>xomtra/deploy/compose</code> de nieuwe versie zoals in stap 2:",
-          {"code": "dk_version"},
-          "Download en controleer de nieuwe release, pak hem uit over de oude (je <code>.env</code> zit niet in het archief en blijft), vervang de image-pins en start. Het laatste commando moet bij de xomtra-services de nieuwe versie tonen:",
+          "Lees de release notes tussen jouw versie en de nieuwe en maak een back-up van xomtra (een koude back-up zoals in de <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">back-uphandleiding</a> is genoeg). Ga daarna naar <code>&lt;installatiemap&gt;/xomtra/deploy/compose</code> en voer het hele blok hieronder uit in één terminal. Het bepaalt de nieuwe versie zelf en toont die; toont het niets, ga dan niet verder.",
+          "Download en controleer de nieuwe release, pak hem uit over de oude (je <code>.env</code> zit niet in het archief en blijft), vervang de image-pins en start. <code>cd ../../..</code> brengt je terug naar <code>&lt;installatiemap&gt;</code>, waar het archief wordt uitgepakt. Het laatste commando toont elke draaiende service met zijn image. Bij de xomtra-services (<code>mcp</code>, <code>admin</code>, <code>ingest-stream</code>, <code>dagster-daemon</code>, <code>dagster-webserver</code>, <code>caddy</code>) moet het image <code>ghcr.io/xomtra/…:&lt;nieuwe versie&gt;@sha256:…</code> zijn. Staat er nog de oude versie, dan zijn de pins in <code>.env</code> niet vervangen. <code>postgres</code> en <code>seaweedfs</code> hebben eigen images, die niet veranderen:",
           {"code": "dk_upgrade"},
           "Terug: een nieuwe versie kan de databases naar een nieuw schema brengen, en een oudere versie weigert ze dan. Om terug te gaan zet je de back-up van vóór de upgrade terug (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">herstellen</a>), pak je het archief van de vorige versie uit en zet je <code>.env</code> terug uit <code>.env.bak-…</code>."
         ]
@@ -185,7 +184,7 @@
         "h": "Verwijderen",
         "b": [
           {"note": "<b>Dit kan niet ongedaan worden gemaakt.</b> <code>down -v</code> verwijdert de hele kopie van de geschiedenis in xomtra, de instellingen en uitgegeven tokens, de interne wachtwoorden en sleutels (volume <code>secrets</code>) en de certificaatautoriteit van de server. Home Assistant houdt zijn eigen geschiedenis. Kom je misschien terug, maak dan eerst een back-up van de volumes."},
-          "Optionele back-up: stop xomtra in <code>xomtra/deploy/compose</code> en pak alle volumes in naar <code>~/xomtra-backup</code>. Het archief van <code>secrets</code> en de <code>.env</code> zijn geheimen, bewaar ze als een wachtwoord:",
+          "Optionele back-up: stop xomtra in <code>&lt;installatiemap&gt;/xomtra/deploy/compose</code> en pak alle volumes in naar <code>~/xomtra-backup</code>. Het archief van <code>secrets</code> en de <code>.env</code> zijn geheimen, bewaar ze als een wachtwoord:",
           {"code": "dk_backup"},
           "Verwijder containers, netwerken, volumes en images, controleer dat er geen volume over is en verwijder de gedownloade release en ongebruikte image-lagen:",
           {"code": "dk_down"},
@@ -234,7 +233,7 @@
       {
         "h": "Schakel om naar toegang vanaf internet",
         "b": [
-          "Voeg in <code>xomtra/deploy/compose</code> deze regels met jouw waarden toe aan <code>.env</code>. <code>XOMTRA_HA_URL</code> is dezelfde Home Assistant-URL als op de beheerpagina; de aanmelding van de connector heeft hem hier nodig:",
+          "Voeg in <code>&lt;installatiemap&gt;/xomtra/deploy/compose</code> deze regels met jouw waarden toe aan <code>.env</code>. <code>XOMTRA_HA_URL</code> is dezelfde Home Assistant-URL als op de beheerpagina; de aanmelding van de connector heeft hem hier nodig:",
           {"code": "net_env"},
           "Start alles opnieuw en wacht op het certificaat:",
           {"code": "net_up"},
@@ -253,7 +252,7 @@
         "b": [
           "Open op <a href=\"https://claude.ai\">claude.ai</a> <b>Settings → Connectors → Add custom connector</b>, noem hem <code>xomtra</code> en vul <code>https://xomtra.example.org/mcp</code> in. Laat OAuth client ID en secret leeg; Claude registreert zichzelf.",
           "Klik op <b>Connect</b>: de toestemmingspagina van xomtra, dan de Home Assistant-aanmelding met tweestapsverificatie, dan terug in Claude. Je browser moet Home Assistant op dat moment bereiken, dus koppel thuis of via VPN; daarna werkt de connector overal.",
-          "Home Assistant-beheerders hebben meteen toegang, altijd met de rol <code>xomtra.Admin</code>. Anderen verschijnen na hun eerste poging op de beheerpagina <b>Toegang</b>, waar je ze een rol geeft. Heeft het Home Assistant-token waarmee xomtra leest geen beheerdersrechten, dan merkt xomtra niet dat je iemand in Home Assistant verwijdert: klik dan ook op <b>Overal ontkoppelen</b> en neem de rol af."
+          "Home Assistant-beheerders hebben meteen toegang, altijd met de rol <code>xomtra.Admin</code>. Anderen verschijnen na hun eerste poging op de beheerpagina <b>Gebruikers</b>, waar je ze een rol geeft. Heeft het Home Assistant-token waarmee xomtra leest geen beheerdersrechten, dan merkt xomtra niet dat je iemand in Home Assistant verwijdert: klik dan ook op <b>Overal ontkoppelen</b> en neem de rol af."
         ]
       },
       {

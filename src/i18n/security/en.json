@@ -35,13 +35,13 @@
       "h": "Only the people you let in",
       "b": [
         "Home Assistant, or Microsoft Entra ID if you use it, only verifies the identity of the person signing in. Permissions are granted by xomtra and stored in its own database.",
-        "Home Assistant administrators always have the <code>xomtra.Admin</code> role. A newly created account has no role and gets further permissions only once an administrator assigns them on the <b>Access</b> page.",
+        "Home Assistant administrators always have the <code>xomtra.Admin</code> role. A newly created account has no role and gets further permissions only once an administrator assigns them on the <b>Users</b> page.",
         "xomtra identifies users by the internal ID of their account, not by a name or an e-mail address, since those can change.",
         "<b>MCP tokens.</b> On your home network, each device gets its own token, created on the <b>MCP tokens</b> page. The token is shown only once. xomtra stores only its cryptographic fingerprint, never the token value itself.",
         "A token takes over the permissions of the user who created it. An administrator can limit it, for example to the <code>xomtra.Reader</code> role only. A change of role or a loss of access is applied to all issued tokens within 30 seconds. Every user can revoke their own tokens, and an administrator can revoke any token.",
         "<b>Access from the internet.</b> When you connect, for example from Claude.ai, you sign in with your Home Assistant account. Two-factor authentication is required by default. Before granting access, xomtra always shows a consent page that clearly states the identity of the client application. A third-party application therefore cannot gain access without your deliberate confirmation.",
         "Once sign-in is complete, xomtra revokes the Home Assistant token it received and from then on works only with its own session, valid for 180 days by default. Claude gets access tokens valid for at most 60 minutes. xomtra checks every token renewal against its own session and the user's current role.",
-        "On the <b>Access</b> page, the <b>Disconnect</b> button ends a session within one minute, and the <b>Disconnect everywhere</b> button ends all active sessions of that user, including the admin page.",
+        "On the <b>MCP tokens</b> page, the <b>Disconnect</b> button ends a connector session within one minute, and on the <b>Users</b> page the <b>Disconnect everywhere</b> button ends all active sessions of that user, including the admin page.",
         "<b>Changes to users.</b> If xomtra uses a Home Assistant administrator token, it synchronises the list of users every five minutes. A removed or deactivated user therefore loses access within a few minutes.",
         "If xomtra runs with an account without administrator rights, as the Docker guide recommends, it cannot see the list of users. In that case, when you remove a user, also use <b>Disconnect everywhere</b> and remove their role in xomtra.",
         "<b>Data limited by role.</b> Roles decide which data are available to the AI. By default, a user with the Reader role does not see people, locations, cameras, locks, alarms or free-text attributes. These data are filtered out in the database, before any answer is put together.",
@@ -136,7 +136,7 @@
             "answers are not to produce discriminatory, political or religious content."
           ]
         },
-        "On top of that comes the set of instructions an administrator chooses on the <b>MCP setup</b> page. These instructions are stored only on your machine, only administrators can change them, and no content intended for the model comes from xomtra.com.",
+        "On top of that comes the set of instructions an administrator chooses on the <b>MCP Guardrails</b> page. These instructions are stored only on your machine, only administrators can change them, and no content intended for the model comes from xomtra.com.",
         {
           "note": "The guardrails define the expected behaviour of the model. They are not, however, a separate security layer."
         }

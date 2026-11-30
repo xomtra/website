@@ -68,7 +68,7 @@
       {
         "h": "Volitelně: Zvolte, jak xomtra odpovídá",
         "b": [
-          "Na stránce administrace <b>MCP Setup</b> zvolíte mantinely pro odpovědi vašeho asistenta. Sada <b>Výchozí</b> nejdřív hledá relevantní data, začíná odpovědí, kterou pak doloží grafem nebo tabulkou, a mluví přátelským tónem. <b>Věcná</b> odpovídá co nejstručněji a kteroukoli sadu můžete zkopírovat a napsat si vlastní. Nad každou sadou vždy platí pevné jádro: jen hodnoty načtené z xomtry, žádné závěry o přítomnosti, spánku nebo zdraví konkrétního člověka, pokud se nezeptáte, a žádné vtipy o haváriích a ohrožení života a zdraví. Změna platí do 30 sekund, bez restartu."
+          "Na stránce administrace <b>MCP Guardrails</b> zvolíte mantinely pro odpovědi vašeho asistenta. Sada <b>Výchozí</b> nejdřív hledá relevantní data, začíná odpovědí, kterou pak doloží grafem nebo tabulkou, a mluví přátelským tónem. <b>Věcná</b> odpovídá co nejstručněji a kteroukoli sadu můžete zkopírovat a napsat si vlastní. Nad každou sadou vždy platí pevné jádro: jen hodnoty načtené z xomtry, žádné závěry o přítomnosti, spánku nebo zdraví konkrétního člověka, pokud se nezeptáte, a žádné vtipy o haváriích a ohrožení života a zdraví. Změna platí do 30 sekund, bez restartu."
         ]
       },
       {
@@ -103,12 +103,12 @@
       {
         "h": "Stáhněte poslední vydání",
         "b": [
-          "Zjistěte poslední verzi a stáhněte ji spolu s kontrolními součty a připnutými odkazy na obrazy:",
+          "Všechny příkazy spouštějte v adresáři, kde má xomtra být, třeba ve svém domovském adresáři (dál jen <code>&lt;instalační adresář&gt;</code>); archiv v něm vytvoří složku <code>xomtra</code>. Zjistěte poslední verzi a stáhněte ji spolu s kontrolními součty a připnutými odkazy na obrazy:",
           {"code": "dk_version"},
           {"code": "dk_clone"},
           "Zkontrolujte stažené soubory proti <code>SHA256SUMS</code>; každý řádek musí končit <code>OK</code>:",
           {"code": "dk_sums"},
-          "Rozbalte vydání (adresář <code>xomtra/deploy/compose</code> jeho tagu) a přejděte do něj:",
+          "Rozbalte vydání, zkopírujte piny obrazů vedle souboru compose a přejděte do <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code>. Tam běží i všechny další příkazy:",
           {"code": "dk_unpack"},
           {"note": "Volitelně můžete ověřit i to, že každý obraz podepsal release workflow této verze, pomocí cosign v kontejneru; viz <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">dokumentace</a>."}
         ]
@@ -141,13 +141,13 @@
           "Dokud Home Assistant není připojený, vypíše tento příkaz jednorázový odkaz na nastavení (najdete ho i v logu služby admin):",
           {"code": "dk_setup"},
           "Otevřete odkaz v prohlížeči ve vaší LAN (prohlížeč varuje kvůli certifikátu, to je v pořádku). Zadejte adresu Home Assistantu, jak ji vidí tento server, například <code>http://192.168.1.10:8123</code>, a token z předchozího kroku.",
-          "xomtra spojení před uložením ověří a token uloží zašifrovaný ve své databázi, ne do souboru. Odkaz platí jen jednou a nejvýš 24 hodin (nový vypíše tentýž příkaz); historie z Home Assistantu se pak načítá na pozadí. Adresu nebo token můžete později změnit v administraci na stránce <b>Přehled</b>."
+          "xomtra spojení před uložením ověří a token uloží zašifrovaný ve své databázi, ne do souboru. Odkaz platí jen jednou a nejvýš 24 hodin (nový vypíše tentýž příkaz); historie z Home Assistantu se pak načítá na pozadí. Adresu nebo token můžete později změnit v administraci na stránce <b>Home Assistant › Spojení</b>."
         ]
       },
       {
         "h": "Vystavte token a připojte Claude",
         "b": [
-          "Otevřete <code>https://&lt;server&gt;/admin/</code>, přihlaste se jako administrátor Home Assistantu a přejděte na <b>MCP Tokeny</b>. Vystavte jeden token pro každé zařízení (pro většinu <code>xomtra.Reader</code>, token s vaší rolí <code>xomtra.Admin</code> jen na vlastním zařízení); zobrazí se <b>jen jednou</b>. Další lidé z domácnosti se mohou přihlásit vlastním účtem Home Assistantu, jakmile jim na stránce <b>Přístup</b> přidělíte roli, a vystavit si vlastní tokeny.",
+          "Otevřete <code>https://&lt;server&gt;/admin/</code>, přihlaste se jako administrátor Home Assistantu a přejděte na <b>MCP Tokeny</b>. Vystavte jeden token pro každé zařízení (pro většinu <code>xomtra.Reader</code>, token s vaší rolí <code>xomtra.Admin</code> jen na vlastním zařízení); zobrazí se <b>jen jednou</b>. Další lidé z domácnosti se mohou přihlásit vlastním účtem Home Assistantu, jakmile jim na stránce <b>Uživatelé</b> přidělíte roli, a vystavit si vlastní tokeny na stránce <b>Můj token</b>.",
           "<b>Claude Desktop:</b> po vystavení tokenu klikněte na <b>Stáhnout pro Claude Desktop</b> (je i na stránce <b>Připojení klientů</b>), otevřete <code>xomtra.mcpb</code>, vložte token a nainstalujte. Soubor je udělaný pro váš server: adresa i certifikát jsou vyplněné a rozšíření důvěřuje jen tomuto certifikátu, takže do počítače není potřeba nic importovat. Token v souboru není, Claude Desktop si ho uloží jako tajný údaj.",
           "<b>Claude Code</b> musí certifikátu serveru důvěřovat: na rozdíl od prohlížeče varování přeskočit neumí a skončí chybou <code>unable to get local issuer certificate</code>. Caddy vystaví certifikát z vlastní místní certifikační autority. Jednou si stáhněte její certifikát z <code>https://&lt;server&gt;/xomtra-ca.crt</code> a porovnejte jeho otisk s otiskem na serveru:",
           {"code": "dk_ca"},
@@ -168,15 +168,14 @@
       {
         "h": "Volitelně: Zvolte, jak xomtra odpovídá",
         "b": [
-          "Na stránce administrace <b>MCP Setup</b> zvolíte mantinely pro odpovědi vašeho asistenta. Sada <b>Výchozí</b> nejdřív hledá relevantní data, začíná odpovědí, kterou pak doloží grafem nebo tabulkou, a mluví přátelským tónem. <b>Věcná</b> odpovídá co nejstručněji a kteroukoli sadu můžete zkopírovat a napsat si vlastní. Nad každou sadou vždy platí pevné jádro: jen hodnoty načtené z xomtry, žádné závěry o přítomnosti, spánku nebo zdraví konkrétního člověka, pokud se nezeptáte, a žádné vtipy o haváriích a ohrožení života a zdraví. Změna platí do 30 sekund, bez restartu."
+          "Na stránce administrace <b>MCP Guardrails</b> zvolíte mantinely pro odpovědi vašeho asistenta. Sada <b>Výchozí</b> nejdřív hledá relevantní data, začíná odpovědí, kterou pak doloží grafem nebo tabulkou, a mluví přátelským tónem. <b>Věcná</b> odpovídá co nejstručněji a kteroukoli sadu můžete zkopírovat a napsat si vlastní. Nad každou sadou vždy platí pevné jádro: jen hodnoty načtené z xomtry, žádné závěry o přítomnosti, spánku nebo zdraví konkrétního člověka, pokud se nezeptáte, a žádné vtipy o haváriích a ohrožení života a zdraví. Změna platí do 30 sekund, bez restartu."
         ]
       },
       {
         "h": "Aktualizace",
         "b": [
-          "Přečtěte si poznámky k vydáním mezi vaší a novou verzí a zazálohujte xomtru (studená záloha podle <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">dokumentace záloh</a> stačí). Pak v <code>xomtra/deploy/compose</code> zjistěte novou verzi stejně jako v kroku 2:",
-          {"code": "dk_version"},
-          "Stáhněte a ověřte nové vydání, rozbalte ho přes staré (váš <code>.env</code> v archivu není a zůstane), nahraďte piny obrazů a spusťte. Poslední příkaz musí u služeb xomtry ukázat novou verzi:",
+          "Přečtěte si poznámky k vydáním mezi vaší a novou verzí a zazálohujte xomtru (studená záloha podle <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">dokumentace záloh</a> stačí). Pak přejděte do <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code> a celý blok níže spusťte v jednom terminálu. Novou verzi si zjistí sám a vypíše ji, a pokud se nevypíše nic, nepokračujte.",
+          "Stáhněte a ověřte nové vydání, rozbalte ho přes staré (váš <code>.env</code> v archivu není a zůstane), nahraďte piny obrazů a spusťte. Příkaz <code>cd ../../..</code> vás vrátí do <code>&lt;instalační adresář&gt;</code> a archiv se rozbalí tam. Poslední příkaz vypíše každou běžící službu a její obraz. U služeb xomtry (<code>mcp</code>, <code>admin</code>, <code>ingest-stream</code>, <code>dagster-daemon</code>, <code>dagster-webserver</code>, <code>caddy</code>) musí obraz být <code>ghcr.io/xomtra/…:&lt;nová verze&gt;@sha256:…</code>. Pokud tam je stará verze, piny v <code>.env</code> se nenahradily. <code>postgres</code> a <code>seaweedfs</code> mají vlastní obrazy, ty se nemění:",
           {"code": "dk_upgrade"},
           "Cesta zpět: nová verze může převést databáze na nové schéma a starší verze je pak odmítne. Pro návrat obnovte zálohu pořízenou před aktualizací (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">postup obnovy</a>), rozbalte archiv předchozí verze a vraťte <code>.env</code> ze zálohy <code>.env.bak-…</code>."
         ]
@@ -185,7 +184,7 @@
         "h": "Odinstalace",
         "b": [
           {"note": "<b>Nejde vrátit zpět.</b> <code>down -v</code> smaže celou kopii historie v xomtře, její nastavení a vydané tokeny, interní hesla a klíče (volume <code>secrets</code>) i certifikační autoritu serveru. Home Assistant si svou historii ponechá. Pokud se můžete vrátit, nejdřív volumes zazálohujte."},
-          "Volitelná záloha: v <code>xomtra/deploy/compose</code> zastavte xomtru a zabalte všechny volumes do <code>~/xomtra-backup</code>. Archiv <code>secrets</code> a soubor <code>.env</code> jsou tajemství, opatrujte je jako heslo:",
+          "Volitelná záloha: v <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code> zastavte xomtru a zabalte všechny volumes do <code>~/xomtra-backup</code>. Archiv <code>secrets</code> a soubor <code>.env</code> jsou tajemství, opatrujte je jako heslo:",
           {"code": "dk_backup"},
           "Odstraňte kontejnery, sítě, volumes a obrazy, ověřte, že nezůstal žádný volume, a smažte stažené vydání i nepoužité vrstvy obrazů:",
           {"code": "dk_down"},
@@ -234,7 +233,7 @@
       {
         "h": "Přepněte na přístup z internetu",
         "b": [
-          "V <code>xomtra/deploy/compose</code> přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru ji potřebuje tady:",
+          "V <code>&lt;instalační adresář&gt;/xomtra/deploy/compose</code> přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru ji potřebuje tady:",
           {"code": "net_env"},
           "Restartujte vše a počkejte na certifikát:",
           {"code": "net_up"},
@@ -253,7 +252,7 @@
         "b": [
           "Na <a href=\"https://claude.ai\">claude.ai</a> otevřete <b>Settings → Connectors → Add custom connector</b>, pojmenujte ho <code>xomtra</code> a zadejte <code>https://xomtra.example.org/mcp</code>. OAuth client ID a secret nechte prázdné; Claude se zaregistruje sám.",
           "Klikněte na <b>Connect</b>: souhlasová stránka xomtry, pak přihlášení do Home Assistantu s dvoufázovým ověřením a návrat do Claude. Prohlížeč musí v tu chvíli dosáhnout na Home Assistant, takže konektor připojte doma nebo přes VPN; potom funguje odkudkoli.",
-          "Administrátoři Home Assistantu mají přístup hned, vždy s rolí <code>xomtra.Admin</code>. Ostatní se po prvním pokusu objeví v administraci na stránce <b>Přístup</b>, kde jim přidělíte roli. Pokud token Home Assistantu, kterým xomtra čte, nemá administrátorská práva, xomtra nepozná, že jste někoho v Home Assistantu odebrali: klikněte pak u něj i na <b>Odpojit všude</b> a odeberte mu roli."
+          "Administrátoři Home Assistantu mají přístup hned, vždy s rolí <code>xomtra.Admin</code>. Ostatní se po prvním pokusu objeví v administraci na stránce <b>Uživatelé</b>, kde jim přidělíte roli. Pokud token Home Assistantu, kterým xomtra čte, nemá administrátorská práva, xomtra nepozná, že jste někoho v Home Assistantu odebrali: klikněte pak u něj i na <b>Odpojit všude</b> a odeberte mu roli."
         ]
       },
       {

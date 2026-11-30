@@ -35,13 +35,13 @@
       "h": "Tylko ci, których wpuścisz",
       "b": [
         "Home Assistant, ewentualnie Microsoft Entra ID, jeśli z niego korzystasz, jedynie weryfikuje tożsamość logującej się osoby. Uprawnienia przydziela xomtra i przechowuje je we własnej bazie danych.",
-        "Administratorzy Home Assistant zawsze mają rolę <code>xomtra.Admin</code>. Nowo utworzone konto nie ma żadnej roli i dalsze uprawnienia otrzymuje dopiero wtedy, gdy przydzieli mu je administrator na stronie <b>Dostęp</b>.",
+        "Administratorzy Home Assistant zawsze mają rolę <code>xomtra.Admin</code>. Nowo utworzone konto nie ma żadnej roli i dalsze uprawnienia otrzymuje dopiero wtedy, gdy przydzieli mu je administrator na stronie <b>Użytkownicy</b>.",
         "xomtra rozpoznaje użytkowników po wewnętrznym identyfikatorze konta, a nie po nazwie czy adresie e-mail, które mogą się zmienić.",
         "<b>Tokeny MCP.</b> W sieci domowej każde urządzenie dostaje własny token, utworzony na stronie <b>Tokeny MCP</b>. Token jest wyświetlany tylko raz. xomtra przechowuje wyłącznie jego kryptograficzny odcisk, nigdy samą wartość tokenu.",
         "Token przejmuje uprawnienia użytkownika, który go utworzył. Administrator może go ograniczyć, na przykład wyłącznie do roli <code>xomtra.Reader</code>. Zmiana roli lub utrata uprawnień zostaje uwzględniona we wszystkich wydanych tokenach w ciągu 30 sekund. Każdy użytkownik może unieważnić swoje tokeny, a administrator dowolny token.",
         "<b>Dostęp z internetu.</b> Przy połączeniu, na przykład z Claude.ai, logujesz się kontem Home Assistant. Domyślnie wymagane jest przy tym uwierzytelnianie dwuskładnikowe. Przed przyznaniem dostępu xomtra zawsze wyświetla stronę zgody, która wyraźnie podaje tożsamość aplikacji klienckiej. Obca aplikacja nie może więc uzyskać dostępu bez Twojego świadomego potwierdzenia.",
         "Po zakończeniu logowania xomtra unieważnia otrzymany token Home Assistant i dalej pracuje wyłącznie z własną sesją, domyślnie ważną 180 dni. Claude dostaje tokeny dostępu ważne najwyżej 60 minut. Każde odnowienie tokenu xomtra sprawdza względem własnej sesji i aktualnej roli użytkownika.",
-        "Na stronie <b>Dostęp</b> przycisk <b>Rozłącz</b> kończy sesję w ciągu minuty, a przycisk <b>Rozłącz wszędzie</b> kończy wszystkie aktywne sesje danego użytkownika, łącznie z administracją.",
+        "Na stronie <b>Tokeny MCP</b> przycisk <b>Rozłącz</b> kończy sesję konektora w ciągu minuty, a na stronie <b>Użytkownicy</b> przycisk <b>Rozłącz wszędzie</b> kończy wszystkie aktywne sesje danego użytkownika, łącznie z administracją.",
         "<b>Zmiany użytkowników.</b> Jeśli xomtra używa tokenu administratora Home Assistant, co pięć minut synchronizuje listę użytkowników. Usunięty lub dezaktywowany użytkownik traci więc dostęp w ciągu kilku minut.",
         "Jeśli xomtra działa na koncie bez uprawnień administratora, jak zaleca instrukcja dla Dockera, nie widzi listy użytkowników. W takim przypadku przy usuwaniu użytkownika trzeba też użyć <b>Rozłącz wszędzie</b> i jednocześnie odebrać mu rolę w xomtrze.",
         "<b>Dane ograniczone według ról.</b> Role decydują, które dane są dostępne dla AI. Użytkownik z rolą Reader domyślnie nie widzi osób, lokalizacji, kamer, zamków, alarmów ani dowolnych atrybutów tekstowych. Te dane są odfiltrowywane już na poziomie bazy danych, zanim powstanie jakakolwiek odpowiedź.",
@@ -136,7 +136,7 @@
             "odpowiedzi nie powinny tworzyć treści dyskryminujących, politycznych ani religijnych."
           ]
         },
-        "Do tego dochodzi zestaw wskazówek wybrany przez administratora na stronie <b>Konfiguracja MCP</b>. Te wskazówki są przechowywane wyłącznie na Twoim komputerze, zmieniać je mogą tylko administratorzy, a z xomtra.com nie przychodzi żadna treść przeznaczona dla modelu.",
+        "Do tego dochodzi zestaw wskazówek wybrany przez administratora na stronie <b>Guardrails MCP</b>. Te wskazówki są przechowywane wyłącznie na Twoim komputerze, zmieniać je mogą tylko administratorzy, a z xomtra.com nie przychodzi żadna treść przeznaczona dla modelu.",
         {
           "note": "Zasady określają oczekiwane zachowanie modelu. Nie stanowią jednak osobnej warstwy bezpieczeństwa."
         }

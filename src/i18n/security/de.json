@@ -35,13 +35,13 @@
       "h": "Nur wer Zugriff erhalten soll",
       "b": [
         "Home Assistant oder Microsoft Entra ID, sofern verwendet, übernehmen ausschließlich die Authentifizierung des Benutzers. Berechtigungen werden von xomtra vergeben und in der eigenen Datenbank gespeichert.",
-        "Administratoren von Home Assistant erhalten immer die Rolle <code>xomtra.Admin</code>. Neu angelegte Benutzer besitzen zunächst keine Rolle. Weitere Berechtigungen werden erst durch einen Administrator auf der Seite <b>Zugriff</b> vergeben.",
+        "Administratoren von Home Assistant erhalten immer die Rolle <code>xomtra.Admin</code>. Neu angelegte Benutzer besitzen zunächst keine Rolle. Weitere Berechtigungen werden erst durch einen Administrator auf der Seite <b>Benutzer</b> vergeben.",
         "xomtra identifiziert Benutzer anhand ihrer internen Konto-ID und nicht anhand von Namen oder E-Mail-Adressen, da sich diese ändern können.",
         "<b>MCP-Tokens.</b> Innerhalb des Heimnetzwerks erhält jedes Gerät ein eigenes Token, das auf der Seite <b>MCP-Tokens</b> erstellt wird. Das Token wird nur einmal angezeigt. xomtra speichert lediglich dessen kryptografischen Fingerabdruck, nicht den eigentlichen Tokenwert.",
         "Ein Token übernimmt die Berechtigungen des Benutzers, der es erstellt hat. Administratoren können es beispielsweise auf die Rolle <code>xomtra.Reader</code> beschränken. Änderungen an Rollen oder Entzug von Berechtigungen werden innerhalb von 30 Sekunden auf alle ausgegebenen Tokens übertragen. Jeder Benutzer kann seine eigenen Tokens widerrufen. Administratoren können beliebige Tokens widerrufen.",
         "<b>Zugriff über das Internet.</b> Bei einer Verbindung über Claude.ai erfolgt die Anmeldung über dein Home-Assistant-Konto. Standardmäßig wird dabei eine Zwei-Faktor-Authentifizierung verlangt. Vor der Freigabe des Zugriffs zeigt xomtra immer eine Zustimmungsseite an, auf der die Identität der anfragenden Anwendung eindeutig angegeben wird. Dadurch kann keine fremde Anwendung ohne deine ausdrückliche Zustimmung Zugriff erhalten.",
         "Nach Abschluss der Anmeldung macht xomtra das erhaltene Home-Assistant-Token ungültig und arbeitet ausschließlich mit einer eigenen Sitzung weiter, die standardmäßig 180 Tage gültig ist. Claude erhält Zugriffstokens mit einer maximalen Gültigkeit von 60 Minuten. Jede Verlängerung wird anhand der aktiven Sitzung und der aktuellen Benutzerrolle geprüft.",
-        "Auf der Seite <b>Zugriff</b> beendet die Schaltfläche <b>Trennen</b> eine Sitzung innerhalb einer Minute. Die Schaltfläche <b>Überall trennen</b> beendet sämtliche aktiven Sitzungen eines Benutzers einschließlich des Zugriffs auf die Administrationsoberfläche.",
+        "Auf der Seite <b>MCP-Tokens</b> beendet die Schaltfläche <b>Trennen</b> eine Connector-Sitzung innerhalb einer Minute. Auf der Seite <b>Benutzer</b> beendet die Schaltfläche <b>Überall trennen</b> sämtliche aktiven Sitzungen eines Benutzers einschließlich des Zugriffs auf die Administrationsoberfläche.",
         "<b>Änderungen an Benutzern.</b> Wenn xomtra ein administratives Home-Assistant-Token verwendet, wird die Benutzerliste alle fünf Minuten synchronisiert. Entfernte oder deaktivierte Benutzer verlieren dadurch innerhalb weniger Minuten ihren Zugriff.",
         "Wenn xomtra mit einem nicht-administrativen Konto betrieben wird, wie in der Docker-Anleitung empfohlen, kann die Benutzerliste nicht eingesehen werden. In diesem Fall sollte zusätzlich zu <b>Überall trennen</b> auch die entsprechende Rolle in xomtra entfernt werden.",
         "<b>Datenzugriff nach Rollen.</b> Rollen bestimmen, welche Daten einer KI zur Verfügung stehen. Benutzer mit der Rolle Reader sehen standardmäßig keine Personen, Standortdaten, Kameras, Türschlösser, Alarme oder Freitextattribute. Diese Daten werden bereits auf Datenbankebene gefiltert, bevor eine Antwort erzeugt wird.",
@@ -136,7 +136,7 @@
             "Antworten dürfen keine diskriminierenden, politischen oder religiösen Inhalte erzeugen."
           ]
         },
-        "Ergänzt werden diese Regeln durch einen Anweisungssatz, den Administratoren auf der Seite <b>MCP-Setup</b> auswählen können. Diese Anweisungen werden ausschließlich auf deinem eigenen System gespeichert, können nur von Administratoren geändert werden, und von xomtra.com wird kein Text zur Steuerung des Modells bereitgestellt.",
+        "Ergänzt werden diese Regeln durch einen Anweisungssatz, den Administratoren auf der Seite <b>MCP-Guardrails</b> auswählen können. Diese Anweisungen werden ausschließlich auf deinem eigenen System gespeichert, können nur von Administratoren geändert werden, und von xomtra.com wird kein Text zur Steuerung des Modells bereitgestellt.",
         {
           "note": "Die Leitplanken definieren das gewünschte Verhalten des Modells. Sie stellen jedoch keine eigenständige Sicherheitsschicht dar."
         }
