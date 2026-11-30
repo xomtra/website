@@ -26,7 +26,7 @@
         "xomtra liest Zustände, Historien und Statistiken aus Home Assistant und ruft niemals dessen Dienste auf. Dein KI-Assistent kommuniziert ausschließlich mit xomtra und erhält nur Werkzeuge mit Lesezugriff auf die eigene Datenkopie von xomtra.",
         "Kein Werkzeug kann Gerätezustände oder die Konfiguration von Home Assistant verändern.",
         "Home Assistant bietet keine Read-only-Tokens an. Jedes Token verfügt über dieselben Berechtigungen wie der Benutzer, zu dem es gehört. Das Verhalten von xomtra wird daher durch die Implementierung erzwungen, deren Quellcode öffentlich verfügbar ist.",
-        "Bei einer Docker-Installation empfehlen wir, xomtra als eigenen Home-Assistant-Benutzer ohne Administratorrechte einzubinden. Automatisierte Tests überprüfen, dass ein solches Konto keine Änderungen durchführen kann.",
+        "Bei einer Docker-Installation empfehlen wir, xomtra als eigenen Home-Assistant-Benutzer ohne Administratorrechte einzubinden. Automatisierte Tests gegen ein echtes Home Assistant überprüfen, dass ein solches Konto die Konfiguration von Home Assistant nicht ändern kann. Geräte könnte es trotzdem steuern, read only garantiert also der Code von xomtra.",
         "Entitäten, die weder gespeichert noch analysiert werden sollen, können in Home Assistant mit entsprechenden Labels gekennzeichnet werden."
       ]
     },
@@ -46,7 +46,7 @@
         "Wenn xomtra mit einem nicht-administrativen Konto betrieben wird, wie in der Docker-Anleitung empfohlen, kann die Benutzerliste nicht eingesehen werden. In diesem Fall sollte zusätzlich zu <b>Überall trennen</b> auch die entsprechende Rolle in xomtra entfernt werden.",
         "<b>Datenzugriff nach Rollen.</b> Rollen bestimmen, welche Daten einer KI zur Verfügung stehen. Benutzer mit der Rolle Reader sehen standardmäßig keine Personen, Standortdaten, Kameras, Türschlösser, Alarme oder Freitextattribute. Diese Daten werden bereits auf Datenbankebene gefiltert, bevor eine Antwort erzeugt wird.",
         "Administratoren können die Liste auf der Seite <b>Für Reader verborgen</b> anpassen. Jede Änderung wird inklusive Benutzer und Begründung im Audit-Protokoll gespeichert.",
-        "<b>Trennung des MCP-Servers.</b> Der MCP-Server, also die Komponente, mit der die KI kommuniziert, besitzt keinen Zugriff auf das Home-Assistant-Token und auch nicht auf die Schlüssel, die für dessen Entschlüsselung erforderlich wären. Eine Kompromittierung des MCP-Servers allein ermöglicht daher keine Steuerung von Geräten über Home Assistant.",
+        "<b>Trennung des MCP-Servers.</b> Der MCP-Server, also die Komponente, mit der die KI kommuniziert, erhält kein Home-Assistant-Token und arbeitet nur mit der eigenen Datenkopie von xomtra.",
         "Mit Home Assistant kommunizieren ausschließlich die Komponenten für Datenerfassung und Administration, und dies nur read only.",
         "Eine Ausnahme bildet das Home-Assistant-Add-on, bei dem alle Komponenten denselben Container und dasselbe Supervisor-Token verwenden. Aus diesem Grund ist der MCP-Port in dieser Variante ausschließlich für vertrauenswürdige lokale Netzwerke vorgesehen."
       ]
@@ -111,14 +111,14 @@
           ]
         },
         "Dadurch können Herkunft und Integrität der Images überprüft werden. In eine Veröffentlichung gelangen ausschließlich Images, die sämtliche Prüfungen erfolgreich bestanden haben. Sowohl Commits als auch Release-Tags sind signiert.",
-        "Schlüssel und Passwörter werden erst während der Installation auf deinem System erzeugt. Der Quellcode enthält keine fest eingebetteten Geheimnisse. Die Dienste laufen standardmäßig nicht mit Root-Rechten und verwenden ein schreibgeschütztes Dateisystem."
+        "Schlüssel und Passwörter werden erst während der Installation auf deinem System erzeugt. Der Quellcode enthält keine fest eingebetteten Geheimnisse. Die Dienste laufen standardmäßig nicht mit Root-Rechten; in der Docker-Installation verwenden sie zudem ein schreibgeschütztes Dateisystem."
       ]
     },
     {
       "id": "data",
       "h": "Deine Daten und deine KI",
       "b": [
-        "Die Historie verbleibt auf dem System, auf dem xomtra ausgeführt wird. xomtra selbst übermittelt keine Daten an externe Systeme.",
+        "Die Historie verbleibt auf dem System, auf dem xomtra ausgeführt wird. xomtra selbst übermittelt keine Daten an externe Systeme. Einzige Ausnahme, optional und standardmäßig aus: das Wetterarchiv Open-Meteo, das dann nur deinen ungefähren Standort (etwa 1 km) erhält.",
         "Fordert ein KI-Client Daten zur Beantwortung einer Anfrage an, werden diese unter deinem eigenen Benutzerkonto und gemäß den Bedingungen des jeweiligen KI-Anbieters übertragen. Welche Daten verfügbar sind, bestimmen die in xomtra konfigurierten Rollen und Labels.",
         "<b>Bindung an eine bestimmte Home-Assistant-Instanz.</b> xomtra verknüpft seine Daten mit einer konkreten Home-Assistant-Instanz. Wenn sich die angebundene Home-Assistant-Instanz ändert, beispielsweise nach einer Neuinstallation, beginnt xomtra nicht automatisch mit dem Schreiben neuer Daten. Der Administrator muss auf der Seite <b>HA-Instanz</b> entscheiden, ob:",
         {

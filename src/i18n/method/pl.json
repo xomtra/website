@@ -208,8 +208,7 @@
         {
           "ul": [
             "<b>Syntetyczne domy ze znaną prawdą</b>, przy każdej zmianie kodu: symulowana pogoda, domownicy, pokoje, urządzenia, powiązania o znanej sile i opóźnieniu, niepowiązane czujniki i typowe usterki prawdziwych urządzeń.",
-            "<b>Publiczne dane prawdziwych domów</b>, każdej nocy: szeregi z różnych domów nie mogą być ze sobą powiązane, więc każde znalezione między nimi powiązanie jest fałszywym wnioskiem. Sztucznie wstawione epizody pokazują, jaką część anomalii xomtra wykrywa.",
-            "<b>Dobrowolne metryki z instalacji beta</b>: w przygotowaniu."
+            "<b>Publiczne dane prawdziwych domów</b>, każdej nocy: szeregi z różnych domów nie mogą być ze sobą powiązane, więc każde znalezione między nimi powiązanie jest fałszywym wnioskiem. Sztucznie wstawione epizody pokazują, jaką część anomalii xomtra wykrywa."
           ]
         }
       ]

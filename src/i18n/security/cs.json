@@ -26,7 +26,7 @@
         "xomtra čte z Home Assistantu stavy, historii a statistiky a nikdy nevolá jeho služby. Váš AI asistent komunikuje pouze s xomtrou a dostává jen nástroje určené ke čtení nad vlastní kopií dat xomtry.",
         "Žádný nástroj nemůže měnit stav zařízení ani konfiguraci Home Assistantu.",
         "Home Assistant nenabízí read only tokeny. Každý token má stejná oprávnění jako uživatel, kterému patří. Chování xomtry je proto vynuceno její implementací, jejíž zdrojový kód je veřejně dostupný.",
-        "V nasazení přes Docker doporučujeme připojit xomtru jako samostatného uživatele Home Assistantu bez administrátorských práv. Automatické testy ověřují, že takový účet nemá oprávnění provádět změny.",
+        "V nasazení přes Docker doporučujeme připojit xomtru jako samostatného uživatele Home Assistantu bez administrátorských práv. Automatické testy proti skutečnému Home Assistantu ověřují, že takový účet nemůže měnit konfiguraci Home Assistantu. Ovládat zařízení by ale mohl, read only proto zaručuje kód xomtry.",
         "Entity, které nechcete ukládat ani analyzovat, lze v Home Assistantu označit příslušným štítkem."
       ]
     },
@@ -46,7 +46,7 @@
         "Pokud xomtra běží s neadministrátorským účtem, jak doporučuje návod pro Docker, seznam uživatelů nevidí. V takovém případě je při odebrání uživatele potřeba také použít <b>Odpojit všude</b> a současně odebrat jeho roli v xomtře.",
         "<b>Omezení dat podle rolí.</b> Role určují, která data jsou dostupná AI. Uživatel s rolí Reader ve výchozím stavu nevidí osoby, polohu, kamery, zámky, alarmy ani volné textové atributy. Tato data jsou odfiltrována již na úrovni databáze před vytvořením jakékoli odpovědi.",
         "Administrátor může seznam upravit na stránce <b>Co Reader nevidí</b>. Každá změna se zapisuje do auditu včetně informace o tom, kdo ji provedl a proč.",
-        "<b>Oddělení MCP serveru.</b> MCP server, tedy část, se kterou komunikuje AI, nemá přístup k tokenu Home Assistantu ani ke klíčům potřebným pro jeho dešifrování. Jeho kompromitace proto sama o sobě neumožňuje ovládání zařízení přes Home Assistant.",
+        "<b>Oddělení MCP serveru.</b> MCP server, tedy část, se kterou komunikuje AI, nedostává token Home Assistantu a pracuje jen s vlastní kopií dat xomtry.",
         "S Home Assistantem komunikují pouze části zajišťující načítání dat a administraci, a to výhradně v režimu read only.",
         "Výjimkou je doplněk Home Assistantu, kde všechny komponenty sdílejí jeden kontejner a token Supervisoru. Proto je MCP port v této variantě určen výhradně pro důvěryhodnou místní síť."
       ]
@@ -111,14 +111,14 @@
           ]
         },
         "Je tak možné ověřit jejich původ i integritu. Do vydání se dostávají pouze obrazy, které úspěšně prošly všemi kontrolami. Commity i vydané tagy jsou podepsané.",
-        "Klíče a hesla se generují až při instalaci na vašem vlastním stroji. Zdrojový kód neobsahuje žádná výchozí tajemství. Služby standardně neběží s oprávněními uživatele root a používají souborový systém v režimu read only."
+        "Klíče a hesla se generují až při instalaci na vašem vlastním stroji. Zdrojový kód neobsahuje žádná výchozí tajemství. Služby standardně neběží s oprávněními uživatele root; v instalaci přes Docker navíc používají souborový systém v režimu read only."
       ]
     },
     {
       "id": "data",
       "h": "Vaše data a vaše AI",
       "b": [
-        "Historie zůstává na stroji, na kterém xomtra běží. xomtra sama data žádnému externímu systému nepředává.",
+        "Historie zůstává na stroji, na kterém xomtra běží. xomtra sama data žádnému externímu systému nepředává. Jedinou výjimkou je volitelný a ve výchozím stavu vypnutý archiv počasí Open-Meteo, který pak dostane jen vaši přibližnou polohu (asi 1 km).",
         "Pokud si AI klient vyžádá data potřebná k odpovědi, jsou odeslána poskytovateli AI pod vaším vlastním účtem a podle jeho podmínek použití. Rozsah dat, která lze získat, určují role a štítky nastavené v xomtře.",
         "<b>Vazba na konkrétní Home Assistant.</b> xomtra váže svá data ke konkrétní instanci Home Assistantu. Pokud se připojená instance Home Assistantu změní, například po přeinstalaci, xomtra nová data nezačne zapisovat automaticky. Administrátor musí na stránce <b>Instance HA</b> rozhodnout, zda:",
         {

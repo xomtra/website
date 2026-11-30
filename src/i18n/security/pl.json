@@ -26,7 +26,7 @@
         "xomtra czyta z Home Assistant stany, historię i statystyki i nigdy nie wywołuje jego usług. Twój asystent AI komunikuje się wyłącznie z xomtrą i dostaje tylko narzędzia read only, które działają na własnej kopii danych xomtry.",
         "Żadne narzędzie nie może zmienić stanu urządzenia ani konfiguracji Home Assistant.",
         "Home Assistant nie oferuje tokenów read only. Każdy token ma te same uprawnienia co użytkownik, do którego należy. Zachowanie xomtry wymusza więc jej implementacja, której kod źródłowy jest publicznie dostępny.",
-        "Przy instalacji przez Docker zalecamy podłączenie xomtry jako osobnego użytkownika Home Assistant bez uprawnień administratora. Automatyczne testy sprawdzają, że takie konto nie ma uprawnień do wprowadzania zmian.",
+        "Przy instalacji przez Docker zalecamy podłączenie xomtry jako osobnego użytkownika Home Assistant bez uprawnień administratora. Automatyczne testy z prawdziwym Home Assistant sprawdzają, że takie konto nie może zmieniać konfiguracji Home Assistant. Urządzeniami mogłoby jednak sterować, więc tryb read only zapewnia kod xomtry.",
         "Encje, których nie chcesz przechowywać ani analizować, możesz oznaczyć w Home Assistant odpowiednią etykietą."
       ]
     },
@@ -46,7 +46,7 @@
         "Jeśli xomtra działa na koncie bez uprawnień administratora, jak zaleca instrukcja dla Dockera, nie widzi listy użytkowników. W takim przypadku przy usuwaniu użytkownika trzeba też użyć <b>Rozłącz wszędzie</b> i jednocześnie odebrać mu rolę w xomtrze.",
         "<b>Dane ograniczone według ról.</b> Role decydują, które dane są dostępne dla AI. Użytkownik z rolą Reader domyślnie nie widzi osób, lokalizacji, kamer, zamków, alarmów ani dowolnych atrybutów tekstowych. Te dane są odfiltrowywane już na poziomie bazy danych, zanim powstanie jakakolwiek odpowiedź.",
         "Administrator może dostosować tę listę na stronie <b>Ukryte przed rolą Reader</b>. Każda zmiana trafia do dziennika audytu wraz z informacją, kto ją wprowadził i dlaczego.",
-        "<b>Oddzielony serwer MCP.</b> Serwer MCP, czyli część, z którą komunikuje się AI, nie ma dostępu do tokenu Home Assistant ani do kluczy potrzebnych do jego odszyfrowania. Samo przejęcie serwera MCP nie pozwala więc sterować urządzeniami przez Home Assistant.",
+        "<b>Oddzielony serwer MCP.</b> Serwer MCP, czyli część, z którą komunikuje się AI, nie otrzymuje tokenu Home Assistant i pracuje tylko na własnej kopii danych xomtry.",
         "Z Home Assistant komunikują się wyłącznie części odpowiedzialne za pobieranie danych i administrację, i to tylko w trybie read only.",
         "Wyjątkiem jest dodatek do Home Assistant, w którym wszystkie komponenty dzielą jeden kontener i token Supervisora. Dlatego port MCP w tym wariancie jest przeznaczony wyłącznie dla zaufanej sieci lokalnej."
       ]
@@ -111,14 +111,14 @@
           ]
         },
         "Dzięki temu można sprawdzić zarówno ich pochodzenie, jak i integralność. Do wydania trafiają wyłącznie obrazy, które pomyślnie przeszły wszystkie kontrole. Commity i tagi wydań są podpisane.",
-        "Klucze i hasła są generowane dopiero podczas instalacji na Twoim własnym komputerze. Kod źródłowy nie zawiera żadnych domyślnych sekretów. Usługi domyślnie nie działają z uprawnieniami użytkownika root i korzystają z systemu plików w trybie read only."
+        "Klucze i hasła są generowane dopiero podczas instalacji na Twoim własnym komputerze. Kod źródłowy nie zawiera żadnych domyślnych sekretów. Usługi domyślnie nie działają z uprawnieniami użytkownika root; w instalacji przez Docker korzystają też z systemu plików w trybie read only."
       ]
     },
     {
       "id": "data",
       "h": "Twoje dane i Twoja AI",
       "b": [
-        "Historia zostaje na komputerze, na którym działa xomtra. Sama xomtra nie przekazuje danych żadnemu zewnętrznemu systemowi.",
+        "Historia zostaje na komputerze, na którym działa xomtra. Sama xomtra nie przekazuje danych żadnemu zewnętrznemu systemowi. Jedynym wyjątkiem, opcjonalnym i domyślnie wyłączonym, jest archiwum pogody Open-Meteo, które otrzymuje wtedy tylko Twoją przybliżoną lokalizację (ok. 1 km).",
         "Gdy klient AI zażąda danych potrzebnych do odpowiedzi, są one wysyłane do dostawcy AI w ramach Twojego własnego konta i zgodnie z jego warunkami korzystania. Zakres danych, które można pobrać, określają role i etykiety ustawione w xomtrze.",
         "<b>Powiązanie z jednym Home Assistant.</b> xomtra wiąże swoje dane z konkretną instancją Home Assistant. Jeśli podłączona instancja Home Assistant się zmieni, na przykład po ponownej instalacji, xomtra nie zacznie automatycznie zapisywać nowych danych. Administrator musi na stronie <b>Instancja HA</b> zdecydować, czy:",
         {
