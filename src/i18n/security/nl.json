@@ -26,7 +26,7 @@
         "xomtra leest toestanden, geschiedenis en statistieken uit Home Assistant en roept nooit zijn services aan. Je AI-assistent communiceert alleen met xomtra en krijgt uitsluitend read only-tools die werken op xomtra's eigen kopie van de gegevens.",
         "Geen enkele tool kan de toestand van een apparaat of de configuratie van Home Assistant wijzigen.",
         "Home Assistant biedt geen read only-tokens. Elk token heeft dezelfde rechten als de gebruiker aan wie het toebehoort. Het gedrag van xomtra wordt daarom afgedwongen door de implementatie, waarvan de broncode openbaar beschikbaar is.",
-        "Bij een installatie met Docker raden we aan xomtra te koppelen als aparte Home Assistant-gebruiker zonder beheerdersrechten. Geautomatiseerde tests controleren dat zo'n account geen rechten heeft om iets te wijzigen.",
+        "Bij een installatie met Docker raden we aan xomtra te koppelen als aparte Home Assistant-gebruiker zonder beheerdersrechten. Geautomatiseerde tests met een echte Home Assistant controleren dat zo'n account de configuratie van Home Assistant niet kan wijzigen. Apparaten bedienen zou het wel kunnen, dus read only rust op de code van xomtra.",
         "Entiteiten die je niet wilt opslaan of analyseren, kun je in Home Assistant markeren met het bijbehorende label."
       ]
     },
@@ -46,7 +46,7 @@
         "Als xomtra draait met een account zonder beheerdersrechten, zoals de Docker-handleiding aanraadt, ziet het de lijst met gebruikers niet. Gebruik in dat geval bij het verwijderen van een gebruiker ook <b>Overal ontkoppelen</b> en verwijder tegelijk zijn rol in xomtra.",
         "<b>Gegevens beperkt per rol.</b> Rollen bepalen welke gegevens beschikbaar zijn voor de AI. Een gebruiker met de rol Reader ziet standaard geen personen, locaties, camera's, sloten, alarmen of vrije tekstattributen. Deze gegevens worden al in de database weggefilterd, voordat er een antwoord wordt samengesteld.",
         "Een beheerder kan deze lijst aanpassen op de pagina <b>Verborgen voor Reader</b>. Elke wijziging wordt vastgelegd in het auditlogboek, inclusief wie haar heeft gedaan en waarom.",
-        "<b>Een afgescheiden MCP-server.</b> De MCP-server, het deel waarmee de AI communiceert, heeft geen toegang tot het Home Assistant-token en ook niet tot de sleutels die nodig zijn om het te ontsleutelen. Wie alleen de MCP-server in handen krijgt, kan dus geen apparaten via Home Assistant bedienen.",
+        "<b>Een afgescheiden MCP-server.</b> De MCP-server, het deel waarmee de AI communiceert, krijgt geen Home Assistant-token en werkt alleen met de eigen kopie van de gegevens in xomtra.",
         "Alleen de onderdelen voor het inlezen van gegevens en voor het beheer communiceren met Home Assistant, en uitsluitend in read only-modus.",
         "De uitzondering is de Home Assistant-add-on, waarin alle onderdelen één container en het token van de Supervisor delen. Daarom is de MCP-poort in deze variant uitsluitend bedoeld voor een vertrouwd lokaal netwerk."
       ]
@@ -111,14 +111,14 @@
           ]
         },
         "Zo zijn zowel hun herkomst als hun integriteit te controleren. Alleen images die alle controles hebben doorstaan, komen in een release terecht. Commits en releasetags zijn ondertekend.",
-        "Sleutels en wachtwoorden worden pas tijdens de installatie op je eigen machine aangemaakt. De broncode bevat geen standaardgeheimen. Standaard draaien de services niet met rootrechten en gebruiken ze een read only-bestandssysteem."
+        "Sleutels en wachtwoorden worden pas tijdens de installatie op je eigen machine aangemaakt. De broncode bevat geen standaardgeheimen. Standaard draaien de services niet met rootrechten; in de Docker-installatie gebruiken ze bovendien een read only-bestandssysteem."
       ]
     },
     {
       "id": "data",
       "h": "Jouw gegevens en jouw AI",
       "b": [
-        "De geschiedenis blijft op de machine waarop xomtra draait. xomtra zelf geeft geen gegevens door aan externe systemen.",
+        "De geschiedenis blijft op de machine waarop xomtra draait. xomtra zelf geeft geen gegevens door aan externe systemen. De enige uitzondering is optioneel en staat standaard uit: het weerarchief van Open-Meteo, dat dan alleen je globale locatie (ongeveer 1 km) krijgt.",
         "Als een AI-client gegevens opvraagt die nodig zijn voor een antwoord, gaan die naar de AI-aanbieder, onder je eigen account en volgens diens gebruiksvoorwaarden. Welke gegevens kunnen worden opgevraagd, bepalen de rollen en labels die in xomtra zijn ingesteld.",
         "<b>Gebonden aan één Home Assistant.</b> xomtra bindt zijn gegevens aan één specifieke Home Assistant-instantie. Als de gekoppelde Home Assistant-instantie verandert, bijvoorbeeld na een herinstallatie, begint xomtra niet automatisch nieuwe gegevens te schrijven. Een beheerder moet op de pagina <b>HA-instantie</b> beslissen of hij:",
         {

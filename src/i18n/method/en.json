@@ -208,8 +208,7 @@
         {
           "ul": [
             "<b>Synthetic homes with a known truth</b>, on every code change: simulated weather, residents, rooms, appliances, relations of known strength and delay, unrelated sensors and the typical defects of real devices.",
-            "<b>Public data of real homes</b>, every night: series from different homes cannot be related, so every relation found between them is a false finding. Artificially planted episodes show what share of anomalies xomtra detects.",
-            "<b>Opt-in metrics from beta installations</b>: in preparation."
+            "<b>Public data of real homes</b>, every night: series from different homes cannot be related, so every relation found between them is a false finding. Artificially planted episodes show what share of anomalies xomtra detects."
           ]
         }
       ]

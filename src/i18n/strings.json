@@ -27,7 +27,7 @@
    ],
    "eyebrow": "Open source · for Home Assistant",
    "h1": "Ask your house what really happened.",
-   "lead": "xomtra keeps years of your Home Assistant history, finds patterns and anomalies, and lets Claude or any MCP client answer questions about your home. It never changes anything in Home Assistant and runs on your own hardware.",
+   "lead": "xomtra keeps years of your Home Assistant history, finds patterns and anomalies, and lets Claude or another MCP client answer questions about your home. It never changes anything in Home Assistant and runs on your own hardware.",
    "cta1": "Install free",
    "cta2": "See how it works",
    "note": "Apache 2.0 · no account needed · data stays at home",
@@ -95,12 +95,12 @@
     ],
     [
      "Can control devices",
-     "Yes (admin)",
+     "Yes, unless set to read-only",
      "No, xomtra only reads"
     ],
     [
      "Roles and audit",
-     "Admins only",
+     "Admin / non-admin",
      "Reader / Admin, full audit log"
     ],
     [
@@ -113,7 +113,7 @@
    "faq": [
     [
      "How much does it cost?",
-     "Nothing. All of xomtra's features are free and open source (Apache 2.0). If it makes you smile how the assistant comments on your fridge's consumption, though, you can reward the humour with a voluntary contribution. You get no extra features for it, but you do get jokes. The option to contribute is coming soon."
+     "Nothing. All of xomtra's features are free and open source (Apache 2.0)."
     ],
     [
      "Do I need Claude?",
@@ -121,7 +121,7 @@
     ],
     [
      "Does my data leave the house?",
-     "Only the answers your AI client asks for, under your account. xomtra itself sends none of your data anywhere."
+     "Only the answers your AI client asks for, under your account. xomtra itself sends none of your data anywhere. The only exception is optional and off by default: the Open-Meteo weather archive, which then receives just your approximate location (about 1 km)."
     ],
     [
      "Can xomtra or the AI control my home?",
@@ -166,7 +166,7 @@
    ],
    "eyebrow": "Open Source · für Home Assistant",
    "h1": "Frag dein Haus, was wirklich passiert ist.",
-   "lead": "xomtra speichert jahrelang die Historie deines Home Assistant, findet Muster und Anomalien und lässt Claude oder jeden MCP-Client Fragen zu deinem Zuhause beantworten. Es ändert nichts in Home Assistant und läuft auf deiner eigenen Hardware.",
+   "lead": "xomtra speichert jahrelang die Historie deines Home Assistant, findet Muster und Anomalien und lässt Claude oder einen anderen MCP-Client Fragen zu deinem Zuhause beantworten. Es ändert nichts in Home Assistant und läuft auf deiner eigenen Hardware.",
    "cta1": "Kostenlos installieren",
    "cta2": "So funktioniert es",
    "note": "Apache 2.0 · kein Konto nötig · Daten bleiben zu Hause",
@@ -234,12 +234,12 @@
     ],
     [
      "Kann Geräte schalten",
-     "Ja (Admin)",
+     "Ja, außer mit Read-only-Option",
      "Nein, xomtra liest nur"
     ],
     [
      "Rollen und Audit",
-     "Nur Admins",
+     "Admin / Nicht-Admin",
      "Reader / Admin, vollständiges Protokoll"
     ],
     [
@@ -252,7 +252,7 @@
    "faq": [
     [
      "Was kostet es?",
-     "Nichts. Alle Funktionen von xomtra sind kostenlos und Open Source (Apache 2.0). Wenn dich aber amüsiert, wie der Assistent den Verbrauch deines Kühlschranks kommentiert, kannst du den Humor mit einem freiwilligen Beitrag würdigen. Zusätzliche Funktionen gibt es dafür keine, Witze schon. Die Möglichkeit dazu kommt bald."
+     "Nichts. Alle Funktionen von xomtra sind kostenlos und Open Source (Apache 2.0)."
     ],
     [
      "Brauche ich Claude?",
@@ -260,7 +260,7 @@
     ],
     [
      "Verlassen meine Daten das Haus?",
-     "Nur die Antworten, die dein KI-Client unter deinem Konto anfragt. xomtra selbst sendet keine deiner Daten irgendwohin."
+     "Nur die Antworten, die dein KI-Client unter deinem Konto anfragt. xomtra selbst sendet keine deiner Daten irgendwohin. Einzige Ausnahme, optional und standardmäßig aus: das Wetterarchiv Open-Meteo, das dann nur deinen ungefähren Standort (etwa 1 km) erhält."
     ],
     [
      "Kann xomtra oder die KI mein Zuhause steuern?",
@@ -373,12 +373,12 @@
     ],
     [
      "Může ovládat zařízení",
-     "Ano (admin)",
+     "Ano, pokud nezapnete read only",
      "Ne, xomtra jen čte"
     ],
     [
      "Role a audit",
-     "Jen admini",
+     "Admin / ne-admin",
      "Reader / Admin, úplný záznam"
     ],
     [
@@ -391,7 +391,7 @@
    "faq": [
     [
      "Kolik to stojí?",
-     "Nic. Všechny funkce xomtry jsou zdarma a open source (Apache 2.0). Pokud vás ale pobaví, jak vám asistent komentuje spotřebu ledničky, můžete humor ocenit dobrovolným příspěvkem. Funkce za to nedostanete žádné navíc, vtipy ano. Možnost přispět brzy přidáme."
+     "Nic. Všechny funkce xomtry jsou zdarma a open source (Apache 2.0)."
     ],
     [
      "Potřebuji Claude?",
@@ -399,7 +399,7 @@
     ],
     [
      "Odcházejí moje data z domu?",
-     "Jen odpovědi, o které si váš AI klient řekne pod vaším účtem. xomtra sama žádná vaše data nikam neodesílá."
+     "Jen odpovědi, o které si váš AI klient řekne pod vaším účtem. xomtra sama žádná vaše data nikam neodesílá. Jedinou výjimkou je volitelný a ve výchozím stavu vypnutý archiv počasí Open-Meteo, který pak dostane jen vaši přibližnou polohu (asi 1 km)."
     ],
     [
      "Může xomtra nebo AI ovládat domácnost?",
@@ -444,7 +444,7 @@
    ],
    "eyebrow": "Open source · dla Home Assistant",
    "h1": "Zapytaj swój dom, co naprawdę się wydarzyło.",
-   "lead": "xomtra przechowuje lata historii Twojego Home Assistanta, znajduje w niej zależności i anomalie, a Claude lub dowolny klient MCP odpowiada na pytania o Twój dom. Niczego nie zmienia w Home Assistancie i działa na Twoim własnym sprzęcie.",
+   "lead": "xomtra przechowuje lata historii Twojego Home Assistanta, znajduje w niej zależności i anomalie, a Claude lub inny klient MCP odpowiada na pytania o Twój dom. Niczego nie zmienia w Home Assistancie i działa na Twoim własnym sprzęcie.",
    "cta1": "Zainstaluj za darmo",
    "cta2": "Jak to działa",
    "note": "Apache 2.0 · bez zakładania konta · dane zostają w domu",
@@ -512,12 +512,12 @@
     ],
     [
      "Może sterować urządzeniami",
-     "Tak (admin)",
+     "Tak, chyba że włączysz tryb read only",
      "Nie, xomtra tylko czyta"
     ],
     [
      "Role i audyt",
-     "Tylko administratorzy",
+     "Admin / nie-admin",
      "Reader / Admin, pełny dziennik"
     ],
     [
@@ -530,7 +530,7 @@
    "faq": [
     [
      "Ile to kosztuje?",
-     "Nic. Wszystkie funkcje xomtry są darmowe i open source (Apache 2.0). Jeśli jednak bawi Cię, jak asystent komentuje zużycie prądu przez lodówkę, możesz docenić humor dobrowolnym wsparciem. Dodatkowych funkcji za to nie dostaniesz, żarty tak. Możliwość wsparcia dodamy wkrótce."
+     "Nic. Wszystkie funkcje xomtry są darmowe i open source (Apache 2.0)."
     ],
     [
      "Czy potrzebuję Claude?",
@@ -538,7 +538,7 @@
     ],
     [
      "Czy moje dane opuszczają dom?",
-     "Tylko odpowiedzi, o które prosi Twój klient AI w ramach Twojego konta. Sama xomtra nigdzie nie wysyła żadnych Twoich danych."
+     "Tylko odpowiedzi, o które prosi Twój klient AI w ramach Twojego konta. Sama xomtra nigdzie nie wysyła żadnych Twoich danych. Jedynym wyjątkiem, opcjonalnym i domyślnie wyłączonym, jest archiwum pogody Open-Meteo, które otrzymuje wtedy tylko Twoją przybliżoną lokalizację (ok. 1 km)."
     ],
     [
      "Czy xomtra albo AI może sterować moim domem?",
@@ -651,12 +651,12 @@
     ],
     [
      "Kan apparaten bedienen",
-     "Ja (admin)",
+     "Ja, tenzij read only aan staat",
      "Nee, xomtra leest alleen"
     ],
     [
      "Rollen en audit",
-     "Alleen admins",
+     "Admin / geen admin",
      "Reader / Admin, volledig auditlog"
     ],
     [
@@ -669,7 +669,7 @@
    "faq": [
     [
      "Wat kost het?",
-     "Niets. Alle functies van xomtra zijn gratis en open source (Apache 2.0). Moet je lachen om hoe de assistent het verbruik van je koelkast becommentarieert, dan kun je de humor belonen met een vrijwillige bijdrage. Extra functies krijg je daar niet voor, grappen wel. De mogelijkheid om bij te dragen komt binnenkort."
+     "Niets. Alle functies van xomtra zijn gratis en open source (Apache 2.0)."
     ],
     [
      "Heb ik Claude nodig?",
@@ -677,7 +677,7 @@
     ],
     [
      "Verlaat mijn data het huis?",
-     "Alleen de antwoorden die je AI-client onder jouw account opvraagt. xomtra zelf verstuurt geen van je gegevens ergens heen."
+     "Alleen de antwoorden die je AI-client onder jouw account opvraagt. xomtra zelf verstuurt geen van je gegevens ergens heen. De enige uitzondering is optioneel en staat standaard uit: het weerarchief van Open-Meteo, dat dan alleen je globale locatie (ongeveer 1 km) krijgt."
     ],
     [
      "Kan xomtra of de AI mijn huis bedienen?",

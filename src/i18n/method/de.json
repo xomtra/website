@@ -208,8 +208,7 @@
         {
           "ul": [
             "<b>Synthetische Haushalte mit bekannter Wahrheit</b>, bei jeder Codeänderung: simuliertes Wetter, Bewohner, Räume, Geräte, Zusammenhänge mit bekannter Stärke und Verzögerung, unabhängige Sensoren sowie typische Fehler realer Geräte.",
-            "<b>Öffentliche Daten realer Haushalte</b>, jede Nacht: Zeitreihen aus unterschiedlichen Haushalten können nicht miteinander zusammenhängen. Jeder erkannte Zusammenhang stellt daher einen Fehlalarm dar. Künstlich eingefügte Episoden zeigen, welchen Anteil der Anomalien xomtra erkennt.",
-            "<b>Freiwillige Metriken aus Beta-Installationen</b>: in Vorbereitung."
+            "<b>Öffentliche Daten realer Haushalte</b>, jede Nacht: Zeitreihen aus unterschiedlichen Haushalten können nicht miteinander zusammenhängen. Jeder erkannte Zusammenhang stellt daher einen Fehlalarm dar. Künstlich eingefügte Episoden zeigen, welchen Anteil der Anomalien xomtra erkennt."
           ]
         }
       ]

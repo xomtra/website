@@ -208,8 +208,7 @@
         {
           "ul": [
             "<b>Synthetische huishoudens met een bekende waarheid</b>, bij elke codewijziging: gesimuleerd weer, bewoners, kamers, apparaten, verbanden met bekende sterkte en vertraging, ongerelateerde sensoren en de typische fouten van echte apparaten.",
-            "<b>Openbare data van echte huishoudens</b>, elke nacht: reeksen uit verschillende huishoudens kunnen niet met elkaar samenhangen, dus elk gevonden verband tussen hen is een valse bevinding. Kunstmatig ingevoegde episodes laten zien welk deel van de anomalieën xomtra vindt.",
-            "<b>Vrijwillige metingen uit bèta-installaties</b>: in voorbereiding."
+            "<b>Openbare data van echte huishoudens</b>, elke nacht: reeksen uit verschillende huishoudens kunnen niet met elkaar samenhangen, dus elk gevonden verband tussen hen is een valse bevinding. Kunstmatig ingevoegde episodes laten zien welk deel van de anomalieën xomtra vindt."
           ]
         }
       ]

@@ -208,8 +208,7 @@
         {
           "ul": [
             "<b>Syntetické domácnosti se známou pravdou</b>, při každé změně kódu: simulované počasí, obyvatelé, místnosti, spotřebiče, souvislosti se známou silou a zpožděním, nesouvisející senzory i typické chyby reálných zařízení.",
-            "<b>Veřejná data skutečných domácností</b>, každou noc: řady z různých domácností spolu nemohou souviset, takže každá nalezená souvislost představuje falešný nález. Uměle vložené epizody ukazují, jakou část anomálií xomtra zachytí.",
-            "<b>Dobrovolné metriky z beta instalací</b>: připravujeme."
+            "<b>Veřejná data skutečných domácností</b>, každou noc: řady z různých domácností spolu nemohou souviset, takže každá nalezená souvislost představuje falešný nález. Uměle vložené epizody ukazují, jakou část anomálií xomtra zachytí."
           ]
         }
       ]
