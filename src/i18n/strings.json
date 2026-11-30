@@ -117,7 +117,7 @@
     ],
     [
      "Do I need Claude?",
-     "No, but it is the best fit. Any MCP client on a computer in your network works with every installation: Claude Desktop, Claude Code, VS Code or Cursor. Claude.ai needs xomtra on its own server with a public https:// address (Docker with access from the internet). ChatGPT and other cloud assistants are not supported yet. Your AI subscription is your own; xomtra never pays or sees it."
+     "No, but it is the best fit. Tested with xomtra: Claude Desktop and Claude Code on a computer in your network (with every installation), and Claude.ai when xomtra runs on its own server with a public https:// address (Docker with access from the internet). Other MCP clients that speak Streamable HTTP and can send a personal token should work too, but we have not tested them yet. ChatGPT and other cloud assistants are not supported yet. Your AI subscription is your own; xomtra never pays or sees it."
     ],
     [
      "Does my data leave the house?",
@@ -256,7 +256,7 @@
     ],
     [
      "Brauche ich Claude?",
-     "Nein, aber es passt am besten. Jeder MCP-Client auf einem Rechner in deinem Netz funktioniert mit jeder Installation: Claude Desktop, Claude Code, VS Code oder Cursor. Claude.ai braucht xomtra auf einem eigenen Server mit öffentlicher https://-Adresse (Docker mit Zugriff aus dem Internet). ChatGPT und andere Cloud-Assistenten werden noch nicht unterstützt. Dein KI-Abo gehört dir; xomtra bezahlt es nicht und sieht es nicht."
+     "Nein, aber es passt am besten. Mit xomtra getestet sind Claude Desktop und Claude Code auf einem Rechner in deinem Netz (mit jeder Installation) sowie Claude.ai, wenn xomtra auf einem eigenen Server mit öffentlicher https://-Adresse läuft (Docker mit Zugriff aus dem Internet). Andere MCP-Clients mit Streamable HTTP und persönlichem Token sollten auch funktionieren, wir haben sie aber noch nicht getestet. ChatGPT und andere Cloud-Assistenten werden noch nicht unterstützt. Dein KI-Abo gehört dir; xomtra bezahlt es nicht und sieht es nicht."
     ],
     [
      "Verlassen meine Daten das Haus?",
@@ -395,7 +395,7 @@
     ],
     [
      "Potřebuji Claude?",
-     "Ne, ale hodí se k němu nejlépe. S každou instalací funguje jakýkoli MCP klient na počítači ve vaší síti: Claude Desktop, Claude Code, VS Code nebo Cursor. Claude.ai potřebuje xomtru na vlastním serveru s veřejnou adresou https:// (Docker s přístupem z internetu). ChatGPT a další cloudoví asistenti zatím podporovaní nejsou. Předplatné AI je vaše, xomtra ho neplatí ani nevidí."
+     "Ne, ale hodí se k němu nejlépe. S xomtrou jsou vyzkoušené Claude Desktop a Claude Code na počítači ve vaší síti (s každou instalací) a Claude.ai, pokud xomtra běží na vlastním serveru s veřejnou adresou https:// (Docker s přístupem z internetu). Další MCP klienti, kteří umí Streamable HTTP a osobní token, by měli fungovat také, zatím jsme je ale nevyzkoušeli. ChatGPT a další cloudoví asistenti zatím podporovaní nejsou. Předplatné AI je vaše, xomtra ho neplatí ani nevidí."
     ],
     [
      "Odcházejí moje data z domu?",
@@ -534,7 +534,7 @@
     ],
     [
      "Czy potrzebuję Claude?",
-     "Nie, ale pasuje najlepiej. Każdy klient MCP na komputerze w Twojej sieci działa z każdą instalacją: Claude Desktop, Claude Code, VS Code lub Cursor. Claude.ai wymaga xomtry na własnym serwerze z publicznym adresem https:// (Docker z dostępem z internetu). ChatGPT i inne asystenty w chmurze nie są jeszcze obsługiwane. Subskrypcja AI jest Twoja, xomtra za nią nie płaci i jej nie widzi."
+     "Nie, ale pasuje najlepiej. Z xomtrą przetestowaliśmy Claude Desktop i Claude Code na komputerze w Twojej sieci (z każdą instalacją) oraz Claude.ai, gdy xomtra działa na własnym serwerze z publicznym adresem https:// (Docker z dostępem z internetu). Inni klienci MCP obsługujący Streamable HTTP i osobisty token też powinni działać, ale jeszcze ich nie przetestowaliśmy. ChatGPT i inne asystenty w chmurze nie są jeszcze obsługiwane. Subskrypcja AI jest Twoja, xomtra za nią nie płaci i jej nie widzi."
     ],
     [
      "Czy moje dane opuszczają dom?",
@@ -673,7 +673,7 @@
     ],
     [
      "Heb ik Claude nodig?",
-     "Nee, maar het past het best. Elke MCP-client op een computer in je netwerk werkt met elke installatie: Claude Desktop, Claude Code, VS Code of Cursor. Claude.ai heeft xomtra nodig op een eigen server met een openbaar https://-adres (Docker met toegang vanaf internet). ChatGPT en andere cloudassistenten worden nog niet ondersteund. Je AI-abonnement is van jou; xomtra betaalt of ziet het niet."
+     "Nee, maar het past het best. Getest met xomtra: Claude Desktop en Claude Code op een computer in je netwerk (met elke installatie) en Claude.ai als xomtra op een eigen server draait met een openbaar https://-adres (Docker met toegang vanaf internet). Andere MCP-clients met Streamable HTTP en een persoonlijk token zouden ook moeten werken, maar die hebben we nog niet getest. ChatGPT en andere cloudassistenten worden nog niet ondersteund. Je AI-abonnement is van jou; xomtra betaalt of ziet het niet."
     ],
     [
      "Verlaat mijn data het huis?",

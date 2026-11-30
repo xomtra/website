@@ -61,7 +61,7 @@
           "<b>Claude Desktop:</b> Lade auf <b>Clients verbinden</b> die Erweiterung <code>xomtra.mcpb</code> herunter (die Adresse ist schon eingetragen), öffne sie und füge den Token ein.",
           "<b>Claude Code:</b>",
           {"code": "ha_claude_code"},
-          "Jeder andere MCP-Client mit Streamable HTTP und <code>Authorization</code>-Header funktioniert genauso. Dann stell deine erste Frage, zum Beispiel „Welche Sensoren melden sich diese Woche nicht mehr?“",
+          "Jeder andere MCP-Client mit Streamable HTTP und <code>Authorization</code>-Header sollte genauso funktionieren (noch nicht getestet). Dann stell deine erste Frage, zum Beispiel „Welche Sensoren melden sich diese Woche nicht mehr?“",
           {"note": "Claude im Web und in den Handy-Apps verbindet sich von den Servern von Anthropic und erreicht dein Heimnetz nicht. Nimm Claude Desktop oder Claude Code auf einem Computer zu Hause oder per VPN verbunden."}
         ]
       },

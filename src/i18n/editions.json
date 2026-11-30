@@ -6,7 +6,7 @@
       {"name": "Home Assistant add-on", "tag": "Smaller data, quick start", "rows": [
         ["History", "State history for 90 days by default, about a year at most; hourly statistics for 5 years. It shares disk and memory with Home Assistant."],
         ["Hardware", "Home Assistant OS or Supervised on an SSD with at least 4 GB of RAM."],
-        ["AI connection", "Only in your home network, over plain HTTP (port 8000) with a personal token. Works with Claude Desktop (extension), Claude Code and other MCP clients that send a token, such as VS Code or Cursor."],
+        ["AI connection", "Only in your home network, over plain HTTP (port 8000) with a personal token. Tested with Claude Desktop (extension) and Claude Code; other MCP clients that send a token should work, not tested yet."],
         ["Not possible", "claude.ai on the web and on phones, ChatGPT and other assistants that connect from the cloud."]
       ]},
       {"name": "Own server (Docker Compose)", "tag": "Large data, long history, access from anywhere", "rows": [
@@ -24,7 +24,7 @@
       {"name": "Doplněk Home Assistantu", "tag": "Menší data, rychlý start", "rows": [
         ["Historie", "Historie stavů standardně 90 dní, nejvýš zhruba rok; hodinové statistiky 5 let. Disk a paměť sdílí s Home Assistantem."],
         ["Hardware", "Home Assistant OS nebo Supervised na SSD s alespoň 4 GB RAM."],
-        ["Připojení AI", "Jen v domácí síti, přes obyčejné HTTP (port 8000) s osobním tokenem. Funguje s Claude Desktop (rozšíření), Claude Code a dalšími MCP klienty, kteří posílají token, například VS Code nebo Cursor."],
+        ["Připojení AI", "Jen v domácí síti, přes obyčejné HTTP (port 8000) s osobním tokenem. Vyzkoušeno s Claude Desktop (rozšíření) a Claude Code; další MCP klienti, kteří posílají token, by měli fungovat, zatím nevyzkoušeno."],
         ["Nejde", "Claude na webu a v telefonu (claude.ai), ChatGPT ani další asistenti, kteří se připojují z cloudu."]
       ]},
       {"name": "Vlastní server (Docker Compose)", "tag": "Velká data, dlouhá historie, přístup odkudkoli", "rows": [
@@ -42,7 +42,7 @@
       {"name": "Home-Assistant-Add-on", "tag": "Kleinere Datenmengen, schneller Start", "rows": [
         ["Historie", "Zustandshistorie standardmäßig 90 Tage, höchstens etwa ein Jahr; Stundenstatistiken 5 Jahre. Teilt Platte und Speicher mit Home Assistant."],
         ["Hardware", "Home Assistant OS oder Supervised auf einer SSD mit mindestens 4 GB RAM."],
-        ["KI-Verbindung", "Nur im Heimnetz, über einfaches HTTP (Port 8000) mit persönlichem Token. Funktioniert mit Claude Desktop (Erweiterung), Claude Code und anderen MCP-Clients, die ein Token senden, etwa VS Code oder Cursor."],
+        ["KI-Verbindung", "Nur im Heimnetz, über einfaches HTTP (Port 8000) mit persönlichem Token. Getestet mit Claude Desktop (Erweiterung) und Claude Code; andere MCP-Clients, die ein Token senden, sollten funktionieren, noch nicht getestet."],
         ["Nicht möglich", "claude.ai im Web und auf dem Handy, ChatGPT und andere Assistenten, die sich aus der Cloud verbinden."]
       ]},
       {"name": "Eigener Server (Docker Compose)", "tag": "Große Datenmengen, lange Historie, Zugriff von überall", "rows": [
@@ -60,7 +60,7 @@
       {"name": "Dodatek Home Assistant", "tag": "Mniej danych, szybki start", "rows": [
         ["Historia", "Historia stanów domyślnie 90 dni, najwyżej około roku; statystyki godzinowe 5 lat. Dzieli dysk i pamięć z Home Assistantem."],
         ["Sprzęt", "Home Assistant OS lub Supervised na dysku SSD z co najmniej 4 GB RAM."],
-        ["Połączenie AI", "Tylko w sieci domowej, przez zwykłe HTTP (port 8000) z osobistym tokenem. Działa z Claude Desktop (rozszerzenie), Claude Code i innymi klientami MCP, które wysyłają token, np. VS Code lub Cursor."],
+        ["Połączenie AI", "Tylko w sieci domowej, przez zwykłe HTTP (port 8000) z osobistym tokenem. Przetestowane z Claude Desktop (rozszerzenie) i Claude Code; inni klienci MCP wysyłający token powinni działać, jeszcze nieprzetestowane."],
         ["Nie działa", "claude.ai w przeglądarce i na telefonie, ChatGPT i inni asystenci łączący się z chmury."]
       ]},
       {"name": "Własny serwer (Docker Compose)", "tag": "Dużo danych, długa historia, dostęp z dowolnego miejsca", "rows": [
@@ -78,7 +78,7 @@
       {"name": "Home Assistant-add-on", "tag": "Minder data, snel van start", "rows": [
         ["Geschiedenis", "Statusgeschiedenis standaard 90 dagen, hooguit ongeveer een jaar; uurstatistieken 5 jaar. Deelt schijf en geheugen met Home Assistant."],
         ["Hardware", "Home Assistant OS of Supervised op een SSD met minstens 4 GB RAM."],
-        ["AI-verbinding", "Alleen in je thuisnetwerk, via gewoon HTTP (poort 8000) met een persoonlijk token. Werkt met Claude Desktop (extensie), Claude Code en andere MCP-clients die een token sturen, zoals VS Code of Cursor."],
+        ["AI-verbinding", "Alleen in je thuisnetwerk, via gewoon HTTP (poort 8000) met een persoonlijk token. Getest met Claude Desktop (extensie) en Claude Code; andere MCP-clients die een token sturen zouden moeten werken, nog niet getest."],
         ["Niet mogelijk", "claude.ai op het web en op de telefoon, ChatGPT en andere assistenten die vanuit de cloud verbinden."]
       ]},
       {"name": "Eigen server (Docker Compose)", "tag": "Veel data, lange geschiedenis, overal bereikbaar", "rows": [
