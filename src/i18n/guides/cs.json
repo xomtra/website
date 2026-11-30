@@ -61,7 +61,7 @@
           "<b>Claude Desktop:</b> na stránce <b>Připojení klientů</b> stáhněte rozšíření <code>xomtra.mcpb</code> (adresa je už vyplněná), otevřete ho a vložte token.",
           "<b>Claude Code:</b>",
           {"code": "ha_claude_code"},
-          "Stejně funguje každý jiný MCP klient, který umí Streamable HTTP a hlavičku <code>Authorization</code>. Pak položte první otázku, třeba „Které senzory tento týden přestaly hlásit?“",
+          "Stejně by měl fungovat každý jiný MCP klient, který umí Streamable HTTP a hlavičku <code>Authorization</code> (zatím nevyzkoušeno). Pak položte první otázku, třeba „Které senzory tento týden přestaly hlásit?“",
           {"note": "Claude na webu a v mobilních aplikacích se připojuje ze serverů Anthropicu a do vaší domácí sítě nedosáhne. Použijte Claude Desktop nebo Claude Code na počítači doma nebo připojeném přes VPN."}
         ]
       },

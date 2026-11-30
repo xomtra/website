@@ -61,7 +61,7 @@
           "<b>Claude Desktop:</b> on <b>Connect clients</b>, download the extension <code>xomtra.mcpb</code> (the address is already filled in), open it and paste the token.",
           "<b>Claude Code:</b>",
           {"code": "ha_claude_code"},
-          "Any other MCP client that speaks Streamable HTTP and can send an <code>Authorization</code> header works the same way. Then ask your first question, for example “Which sensors stopped reporting this week?”",
+          "Any other MCP client that speaks Streamable HTTP and can send an <code>Authorization</code> header should work the same way (not tested yet). Then ask your first question, for example “Which sensors stopped reporting this week?”",
           {"note": "Claude on the web and in the phone apps connects from Anthropic's servers and cannot reach your home network. Use Claude Desktop or Claude Code on a computer at home or connected by your VPN."}
         ]
       },
