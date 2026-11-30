@@ -101,32 +101,19 @@
         ]
       },
       {
-        "h": "Download the latest release",
+        "h": "Install xomtra",
         "b": [
-          "Run every command in the directory where xomtra should live, for example your home directory (called <code>&lt;install directory&gt;</code> below); the archive creates the folder <code>xomtra</code> there. Find the latest version, download it and the release's checksums and pinned image references:",
-          {"code": "dk_version"},
-          {"code": "dk_clone"},
-          "Check the downloaded files against <code>SHA256SUMS</code>; every line must end with <code>OK</code>:",
-          {"code": "dk_sums"},
-          "Unpack the release, copy the image pins next to the compose file and go into <code>&lt;install directory&gt;/xomtra/deploy/compose</code>. Every later command runs there too:",
-          {"code": "dk_unpack"},
+          "Copy the whole block into a terminal on the server (as a user who may run <code>docker</code>) and press Enter. There is nothing to fill in: the block finds the latest version, downloads it, checks it against <code>SHA256SUMS</code>, unpacks it into <code>~/xomtra</code>, pins the release's images, starts xomtra and prints the one-time setup link:",
+          {"code": "dk_install"},
+          "If a download or the checksum check fails, the block stops before it changes anything. On the first start the one-time service <code>secrets-init</code> generates every internal password and key into the Docker volume <code>secrets</code> and finds this server's address in your LAN; this takes a minute or two. The admin page is then at <code>https://&lt;server&gt;/admin/</code> (the bare <code>https://&lt;server&gt;/</code> is not a page); you open it for the first time with the printed link in the step <b>Connect Home Assistant</b>. The other blocks in this guide find the installation themselves; you never have to change into a directory.",
           {"note": "Optional: you can also check that every image was signed by the release workflow of this version, with cosign in its container; see <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">the documentation</a>."}
         ]
       },
       {
-        "h": "Prepare the .env file",
+        "h": "Optional: A name instead of the address",
         "b": [
-          "There are no passwords to fill in: xomtra generates its internal passwords and keys itself on the first start. The only file you create is <code>.env</code> with the pinned images:",
-          {"code": "dk_pin_new"},
-          "Optional: to reach xomtra under a name instead of its LAN address, add the name now, before the first start. It only has to resolve to this server on your own computers (for example a DNS record in your router); no public DNS is needed. Without a name xomtra uses the server's LAN address; reserve it in your router then, so that DHCP does not change it. You can change the name later and then run <code>docker compose up -d --force-recreate</code>.",
+          "Without settings xomtra uses the server's LAN address; reserve it in your router so that DHCP does not change it. If you want to open xomtra under a name, do it now, before you open the setup link and connect clients. In the block replace <code>xomtra.home.arpa</code> with your name (the only place in this guide where you change something) and run it; it restarts xomtra and prints a new setup link. The name only has to resolve to this server on your own computers (for example a DNS record in your router); no public DNS is needed.",
           {"code": "dk_host"}
-        ]
-      },
-      {
-        "h": "Start xomtra",
-        "b": [
-          {"code": "dk_up"},
-          "On the first start the one-time service <code>secrets-init</code> generates every internal password and key into the Docker volume <code>secrets</code> and finds this server's address in your LAN. All services should be <code>running</code> or <code>healthy</code> within a few minutes. The admin page is then at <code>https://&lt;server&gt;/admin/</code> (the bare <code>https://&lt;server&gt;/</code> is not a page); you open it for the first time through the setup link in the step <b>Connect Home Assistant</b>."
         ]
       },
       {
@@ -174,19 +161,22 @@
       {
         "h": "Upgrade",
         "b": [
-          "Read the release notes between your version and the new one and back up xomtra (a cold backup as in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">backup guide</a> is enough). Then go into <code>&lt;install directory&gt;/xomtra/deploy/compose</code> and run the whole block below in one terminal. It finds the new version itself and prints it; if it prints nothing, do not go on.",
-          "Download and verify the new release, unpack it over the old one (your <code>.env</code> is not in the archive and stays), replace the image pins and start. <code>cd ../../..</code> takes you back to <code>&lt;install directory&gt;</code>, where the archive is unpacked. The last command lists every running service with its image. For the xomtra services (<code>mcp</code>, <code>admin</code>, <code>ingest-stream</code>, <code>dagster-daemon</code>, <code>dagster-webserver</code>, <code>caddy</code>) the image must be <code>ghcr.io/xomtra/…:&lt;new version&gt;@sha256:…</code>. If the old version is still there, the pins in <code>.env</code> were not replaced. <code>postgres</code> and <code>seaweedfs</code> have their own images, which do not change:",
+          "Read the release notes between your version and the new one. Then back up xomtra: this block finds it, stops it for a few minutes, packs the data, the keys and <code>.env</code> into <code>~/xomtra-backup/&lt;date&gt;</code> and starts it again. The backup holds every key, keep it like a password:",
+          {"code": "dk_backup"},
+          "Then copy this block into a terminal, from any directory. It finds the installation and the latest version, downloads and checks it, keeps a copy of <code>.env</code> (<code>.env.bak-&lt;date&gt;</code>), unpacks the new release over the old one (your <code>.env</code> and the data stay), replaces the image pins and starts the new version:",
           {"code": "dk_upgrade"},
-          "The way back: a new version may move the databases to a new schema, and an older version then refuses them. To go back, restore the backup taken before the upgrade (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">restore steps</a>), unpack the archive of the previous version and put back <code>.env</code> from <code>.env.bak-…</code>."
+          "At the end it lists the services with their images and checks itself that every xomtra service (<code>ghcr.io/xomtra/…</code>) has the image of the new version and that no service is restarting or has failed; <code>postgres</code> and <code>seaweedfs</code> have their own images. It ends with <code>OK: xomtra &lt;version&gt; runs in …</code>, or with <code>ERROR</code> and the services still on an old version. The way back: a new version may move the databases to a new schema, and an older version then refuses them. To go back, restore the backup taken before the upgrade (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">restore steps</a>)."
         ]
       },
       {
         "h": "Uninstall",
         "b": [
-          {"note": "<b>This cannot be undone.</b> <code>down -v</code> deletes xomtra's whole copy of the history, its settings and issued tokens, the internal passwords and keys (volume <code>secrets</code>) and the server's certificate authority. Home Assistant keeps its own history. If you might come back, back up the volumes first."},
-          "Optional backup: in <code>&lt;install directory&gt;/xomtra/deploy/compose</code> stop xomtra and pack every volume into <code>~/xomtra-backup</code>. The archive of <code>secrets</code> and the <code>.env</code> are secrets, keep them like a password:",
+          {"note": "<b>Deleting cannot be undone.</b> It deletes xomtra's whole copy of the history, its settings and issued tokens, the internal passwords and keys (volume <code>secrets</code>) and the server's certificate authority. Home Assistant keeps its own history."},
+          "If you might come back, first back up xomtra with the same block as before an upgrade:",
           {"code": "dk_backup"},
-          "Remove the containers, networks, volumes and images, check that no volume is left, delete the downloaded release and the unused image layers:",
+          "<b>Only stop it, keep the data:</b> xomtra stops running (it does not start again after a reboot either) and the data stay in the Docker volumes. The upgrade block, or <code>docker compose up -d</code> in the printed directory, starts it again:",
+          {"code": "dk_stop"},
+          "<b>Delete everything:</b> the block lists the volumes it will delete and asks. It goes on only when you type <code>DELETE</code>; anything else ends it without a change. It then deletes the containers, networks, volumes, images, the installation directory with <code>.env</code> and unused image layers, and ends with <code>Volumes left: 0</code>. A backup in <code>~/xomtra-backup</code> stays; delete it yourself once you no longer need it:",
           {"code": "dk_down"},
           "<b>On your computers:</b> in Claude Desktop remove the extension under <b>Settings → Extensions → xomtra → Uninstall</b> and delete <code>xomtra.mcpb</code>. Remove <code>NODE_EXTRA_CA_CERTS</code> from your shell profile if you set it. In Claude Code find the server by its address (you may have named it differently) and remove it by its name:",
           {"code": "dk_mcp_remove"},
@@ -233,7 +223,7 @@
       {
         "h": "Switch to access from the internet",
         "b": [
-          "In <code>&lt;install directory&gt;/xomtra/deploy/compose</code> add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the sign-in of the connector needs it here:",
+          "In <code>~/xomtra/deploy/compose</code> add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the sign-in of the connector needs it here:",
           {"code": "net_env"},
           "Restart everything and wait for the certificate:",
           {"code": "net_up"},
