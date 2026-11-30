@@ -1,0 +1,63 @@
+{
+  "nav": "Beta",
+  "crumb": "Beta",
+  "title": "Mach mit bei der xomtra-Beta",
+  "desc": "Wir suchen 5 bis 10 Home-Assistant-Nutzer, die xomtra ein paar Wochen zu Hause ausprobieren und uns ehrlich sagen, was funktioniert und was nicht.",
+  "lead": "xomtra läuft schon als Home-Assistant-Add-on und mit Docker Compose. Vor der öffentlichen Beta wollen wir in einer kleinen Gruppe echter Haushalte herausfinden, ob die Erkenntnisse nützlich sind und ob die Installation auf unterschiedlicher Hardware schnell geht. Deine Daten bleiben auch in der Beta auf deinem Rechner: Wir sehen sie nie.",
+  "facts": [["Tester", "5 bis 10"], ["Dauer", "4 bis 6 Wochen"], ["Preis", "kostenlos, Open Source"]],
+  "cta": "Per E-Mail anmelden",
+  "sections": [
+    {
+      "id": "who",
+      "h": "Für wen",
+      "b": [
+        "Du betreibst Home Assistant zu Hause und hast dort schon einige Wochen oder Monate Verlauf.",
+        {"ul": [
+          "<b>Home-Assistant-Add-on:</b> Home Assistant OS oder Supervised auf einer SSD mit mindestens 4 GB RAM.",
+          "<b>Docker Compose:</b> ein Linux-Rechner mit Docker, SSD und mindestens 4 GB RAM, empfohlen 8 GB.",
+          "Ein KI-Assistent, den wir getestet haben: Claude Desktop, Claude Code oder Claude.ai."
+        ]},
+        "Die genauen Anforderungen stehen in den Installationsanleitungen. Du musst kein Entwickler sein, solltest aber ein Log lesen und einer Anleitung Schritt für Schritt folgen können."
+      ]
+    },
+    {
+      "id": "expect",
+      "h": "Was wir von dir erwarten",
+      "b": [
+        {"ul": [
+          "<b>Installiere xomtra</b> und notiere, wie lange es gedauert hat, bis dein KI-Assistent die erste Antwort gab. Unser Ziel sind 15 Minuten.",
+          "<b>Nutze es 4 bis 6 Wochen</b> und installiere neue Versionen, sobald sie erscheinen, höchstens einmal pro Woche.",
+          "<b>Bewerte Erkenntnisse:</b> Sag bei einer Erkenntnis, die xomtra dir zeigt, ob sie stimmt und wie nützlich sie für deinen Haushalt ist, auf einer kurzen vierstufigen Skala. Ein paar Minuten pro Woche reichen.",
+          "<b>Melde, was nicht funktioniert,</b> über die Formulare auf GitHub."
+        ]},
+        {"note": "Das GitHub-Repository ist öffentlich. Schreib nie IP-Adressen, Hostnamen, Tokens oder etwas, das verrät, wann jemand zu Hause ist, in ein Issue. Die Formulare erinnern dich daran."}
+      ]
+    },
+    {
+      "id": "feedback",
+      "h": "Wohin das Feedback geht",
+      "b": [
+        {"ul": [
+          "<b>Fehler, Installationsprobleme und Feedback zu Erkenntnissen:</b> <a href=\"https://github.com/xomtra/xomtra/issues/new/choose\">Issue-Formulare auf GitHub</a>.",
+          "<b>Fragen und Ideen:</b> <a href=\"https://github.com/xomtra/xomtra/discussions\">GitHub Discussions</a> oder support@xomtra.com, wenn es nicht öffentlich sein soll.",
+          "<b>Sicherheitslücken:</b> nur vertraulich, wie in <a href=\"https://github.com/xomtra/xomtra/blob/main/SECURITY.md\">SECURITY.md</a> beschrieben."
+        ]}
+      ]
+    },
+    {
+      "id": "join",
+      "h": "So meldest du dich an",
+      "b": [
+        "Schreib an <a href=\"mailto:info@xomtra.com?subject=xomtra%20beta\">info@xomtra.com</a> mit dem Betreff „xomtra beta“ und erzähl uns in ein paar Sätzen:",
+        {"ul": [
+          "wie du Home Assistant betreibst (Add-on oder Docker, ungefähr welche Hardware),",
+          "ungefähr wie viele Entitäten und wie viele Monate Verlauf du hast,",
+          "welchen KI-Assistenten du nutzt und in welcher Sprache du schreiben möchtest."
+        ]},
+        "Wir antworten innerhalb weniger Tage. Deine E-Mail-Adresse nutzen wir nur zur Organisation der Beta und geben sie nicht weiter.",
+        {"note": "Bitte schick keine IP-Adressen, Hostnamen, Tokens oder Exporte deines Home Assistant, auch nicht per E-Mail."}
+      ]
+    }
+  ],
+  "help": "Nutzt du xomtra schon? Dann kannst du Feedback gleich über die Formulare auf GitHub schicken."
+}

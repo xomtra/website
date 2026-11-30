@@ -1,8 +1,8 @@
 ---
 import "../styles/site.css";
 import Mark from "../components/Mark.astro";
-import { LANGS, TITLES, REPO, CONTACT, SITE, SPONSOR, LAUNCHED, pathFor, urlFor, methodPath, securityPath, blogPath, type Lang } from "../config";
-import { T, M, S, B, stripTags } from "../i18n";
+import { LANGS, TITLES, REPO, CONTACT, SITE, SPONSOR, LAUNCHED, pathFor, urlFor, methodPath, securityPath, betaPath, blogPath, type Lang } from "../config";
+import { T, M, S, B, BT, stripTags } from "../i18n";
 import { postsIn } from "../lib/blog";
 
 // Home page by default; other pages pass their own title, description, path and JSON-LD.
@@ -109,7 +109,7 @@ const faq = {
 <footer><div class="wrap">
   <span class="brand"><Mark /><span>xomtra</span></span>
   <p id="foot">{t.foot}</p>
-  <span style="font-family:var(--mono)"><a href={REPO} style="text-decoration:none">GitHub</a> · Apache 2.0 · {CONTACT}{LAUNCHED && <> · <a href={SPONSOR} style="text-decoration:none">{t.support} ♥</a></>}</span>
+  <span style="font-family:var(--mono)"><a href={REPO} style="text-decoration:none">GitHub</a> · <a href={betaPath(lang)} style="text-decoration:none">{BT[lang].nav}</a> · Apache 2.0 · {CONTACT}{LAUNCHED && <> · <a href={SPONSOR} style="text-decoration:none">{t.support} ♥</a></>}</span>
 </div></footer>
 </body>
 </html>

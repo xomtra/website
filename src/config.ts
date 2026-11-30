@@ -7,7 +7,8 @@ export const MYHA = `https://my.home-assistant.io/redirect/supervisor_add_addon_
 // Donations (GitHub Sponsors of the xomtra organization); the link shows after launch.
 export const SPONSOR = "https://github.com/sponsors/xomtra";
 export const CONTACT = "support@xomtra.com";
-export const NOTIFY = "mailto:support@xomtra.com?subject=xomtra%20beta";
+// Beta sign-up: by e-mail only, no form or backend (personal data). Page /beta/.
+export const BETA_MAIL = "info@xomtra.com";
 export const LANGS = ["en", "de", "cs", "pl", "nl"] as const;
 export type Lang = (typeof LANGS)[number];
 export const TITLES: Record<Lang, string> = {
@@ -25,6 +26,8 @@ export const guidePath = (l: Lang, slug: string) => `${pathFor(l)}install/${slug
 export const methodPath = (l: Lang) => `${pathFor(l)}method/`;
 // Security page: /security/ in English, /<lang>/security/ otherwise.
 export const securityPath = (l: Lang) => `${pathFor(l)}security/`;
+// Beta page: /beta/ in English, /<lang>/beta/ otherwise.
+export const betaPath = (l: Lang) => `${pathFor(l)}beta/`;
 // Blog: /blog/ and /blog/<id>/ in English, /<lang>/blog/... otherwise.
 export const blogPath = (l: Lang) => `${pathFor(l)}blog/`;
 export const postPath = (l: Lang, id: string) => `${blogPath(l)}${id}/`;
