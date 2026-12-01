@@ -35,7 +35,7 @@
   "nav": "Beispiele",
   "title": "Beispielantworten",
   "desc": "Echte Antworten von Claude mit xomtra: die Frage und ein Screenshot des Ergebnisses, aus einem ganz normalen Zuhause mit Home Assistant.",
-  "lead": "Was ein Sprachmodell über den MCP-Server von xomtra antwortet, wenn es Jahre deiner Home-Assistant-Historie zur Hand hat. Immer die Frage und das echte Ergebnis.",
+  "lead": "Was ein Sprachmodell über den MCP-Server von xomtra antwortet, wenn es Jahre Ihrer Home-Assistant-Historie zur Hand hat. Immer die Frage und das echte Ergebnis.",
   "disc": "<b>Echte Antworten, nicht umgeschrieben.</b> xomtra liefert die Daten und Befunde, die Schlussfolgerung und die Diagramme erstellt das Modell, und es kann sich irren.",
   "topics": {
    "weekly": "Wochenübersicht",
