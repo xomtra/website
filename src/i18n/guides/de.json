@@ -153,6 +153,15 @@
         ]
       },
       {
+        "h": "Optional: Mit Microsoft Entra ID anmelden",
+        "b": [
+          "Die Admin-Seite meldet Sie mit Ihrem Home-Assistant-Konto an. Möchten Sie stattdessen Microsoft Entra ID (Microsoft 365) nutzen, registrieren Sie in Ihrem Tenant eine Anwendung: Plattform Web mit der Umleitungs-URI <code>https://&lt;server&gt;/admin/auth/callback</code>, den Berechtigungen <code>openid</code>, <code>profile</code> und <code>email</code> sowie einem Client-Geheimnis (client secret). Die Einzelheiten stehen in der <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra-Anleitung</a>. Beim lokalen Zugriff meldet Entra nur an der Admin-Seite an; Claude Desktop und Claude Code nutzen weiter persönliche Tokens.",
+          "Kopieren Sie dann diesen Block in ein Terminal auf dem Server. Er findet die Installation selbst, fragt nach der Tenant-ID, der Client-ID und dem Geheimnis (das nicht angezeigt wird), behält eine Kopie der <code>.env</code>, startet nur die zwei betroffenen Dienste neu und gibt einen Einmal-Link aus. Wer sich darüber anmeldet, wird Administrator von xomtra.",
+          {"code": "dk_entra"},
+          "Vor der Umstellung ausgestellte Tokens funktionieren weiter, bis Sie sie widerrufen. Stellen Sie unter Ihrem Entra-Konto auf <b>MCP-Tokens</b> neue aus, tragen Sie sie in Ihren Clients ein und widerrufen Sie dort danach die alten."
+        ]
+      },
+      {
         "h": "Optional: Wählen, wie xomtra antwortet",
         "b": [
           "Auf der Admin-Seite <b>MCP-Guardrails</b> wählen Sie die Leitplanken für die Antworten Ihres Assistenten. Das Set <b>Standard</b> sucht zuerst die relevanten Daten, gibt zuerst die Antwort und dann die Belege als Diagramm oder Tabelle, in freundlichem Ton. <b>Knapp</b> antwortet so knapp wie möglich, und Sie können jedes Set duplizieren und ein eigenes schreiben. Über jedem Set gilt immer ein fester Kern: nur Werte, die aus xomtra abgerufen wurden, keine Schlüsse über Anwesenheit, Schlaf oder Gesundheit einer Person, wenn Sie nicht danach fragen, und keine Witze über Unfälle oder Gefahren für Leben und Gesundheit. Eine Änderung gilt innerhalb von 30 Sekunden, ohne Neustart."
@@ -234,7 +243,9 @@
       {
         "h": "Auf Zugriff aus dem Internet umschalten",
         "b": [
-          "Ergänzen Sie in <code>~/xomtra/deploy/compose</code> diese Zeilen mit Ihren Werten in <code>.env</code>. <code>XOMTRA_HA_URL</code> ist dieselbe Home-Assistant-URL wie auf der Admin-Seite; die Anmeldung des Connectors braucht sie hier:",
+          "Wechseln Sie in das Verzeichnis der laufenden Installation. Der Befehl fragt Docker danach, er funktioniert also auch, wenn ein anderer Benutzer xomtra installiert hat oder sie verschoben wurde; verwenden Sie keine andere Kopie von xomtra auf dem Rechner:",
+          {"code": "dk_cd"},
+          "Ergänzen Sie diese Zeilen mit Ihren Werten in <code>.env</code>. <code>XOMTRA_HA_URL</code> ist dieselbe Home-Assistant-URL wie auf der Admin-Seite; die Anmeldung des Connectors braucht sie hier:",
           {"code": "net_env"},
           "Starten Sie alles neu und warten Sie auf das Zertifikat:",
           {"code": "net_up"},
