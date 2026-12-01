@@ -1,11 +1,12 @@
 ---
 // Examples page: real answers of Claude with xomtra, grouped by topic. No JavaScript:
-// the topic chips are anchors and a screenshot opens in full size as a plain link.
+// the topic chips are anchors and a screenshot opens enlarged over the page as a declarative popover.
 import Base from "../layouts/Base.astro";
 import { SITE, examplesPath, pathFor, type Lang } from "../config";
 import { EX } from "../i18n";
 import { allExamples, imageFor, TOPICS } from "../lib/examples";
 import { fmtDate, isoDate } from "../lib/blog";
+import Shot from "./Shot.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -66,7 +67,7 @@ const crumbs = {
                 <dt>{x.m_taken}</dt><dd><time datetime={isoDate(e.data.taken)}>{fmtDate(lang, e.data.taken)}</time></dd>
               </dl>
             </div>
-            <a class="xshot framed" href={img}><img src={img} alt={e.data.alt[lang]} width={e.data.width} height={e.data.height} loading="lazy" decoding="async"><span class="xz">{x.zoom} ↗</span></a>
+            <Shot lang={lang} id={e.id} src={img} alt={e.data.alt[lang]} width={e.data.width} height={e.data.height} framed />
           </article>
         );
       })}
