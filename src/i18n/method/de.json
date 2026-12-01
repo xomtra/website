@@ -1,13 +1,13 @@
 {
   "nav": "Methode",
   "crumb": "Methode",
-  "title": "Wie xomtra dein Zuhause versteht",
+  "title": "Wie xomtra Ihr Zuhause versteht",
   "desc": "Statistik für Haushalte: wie xomtra aus der Home-Assistant-Historie Erkenntnisse macht, denen man trauen kann, was vor jedem Release getestet wird und wo die Grenzen liegen.",
-  "lead": "Jede Nacht analysiert xomtra die Historie deines Zuhauses und bewertet, welche Ereignisse zusammenhängen, was ungewöhnlich war und was sich dauerhaft verändert hat. Statt fester Grenzwerte für einzelne Sensoren nutzt xomtra statistische Verfahren, die berücksichtigen, wie häufig ähnliche Zusammenhänge im normalen Haushaltsbetrieb zufällig entstehen können.",
+  "lead": "Jede Nacht analysiert xomtra die Historie Ihres Zuhauses und bewertet, welche Ereignisse zusammenhängen, was ungewöhnlich war und was sich dauerhaft verändert hat. Statt fester Grenzwerte für einzelne Sensoren nutzt xomtra statistische Verfahren, die berücksichtigen, wie häufig ähnliche Zusammenhänge im normalen Haushaltsbetrieb zufällig entstehen können.",
   "facts": [
     [
       "Läuft",
-      "jede Nacht auf deinem eigenen System"
+      "jede Nacht auf Ihrem eigenen System"
     ],
     [
       "Liest",
@@ -21,7 +21,7 @@
   "illus": "Illustration, keine echten Daten",
   "pipe": {
     "cap": "Von Home Assistant zur Antwort",
-    "frame": "xomtra, auf deinem Rechner",
+    "frame": "xomtra, auf Ihrem Rechner",
     "ro": "read only",
     "mcp": "MCP",
     "nodes": [
@@ -51,7 +51,7 @@
         "Wochenübersicht"
       ],
       [
-        "Deine KI",
+        "Ihre KI",
         "natürliche Sprache",
         "Erklärung über MCP"
       ]
@@ -76,7 +76,7 @@
     "anom": {
       "cap": "Ungewöhnlich für diesen Zeitpunkt der Woche",
       "band": "üblicher Bereich",
-      "series": "deine Daten",
+      "series": "Ihre Daten",
       "ep": "Episode"
     }
   },
@@ -94,7 +94,7 @@
       "id": "store",
       "h": "Jahre an Historie im eigenen Data Lake",
       "b": [
-        "Die Daten werden in einem Data Lake auf deinem eigenen Datenträger gespeichert. Verwendet werden komprimierte spaltenorientierte Dateien mit einem schlanken Katalogsystem (DuckLake).",
+        "Die Daten werden in einem Data Lake auf Ihrem eigenen Datenträger gespeichert. Verwendet werden komprimierte spaltenorientierte Dateien mit einem schlanken Katalogsystem (DuckLake).",
         "Die Datenbank von Home Assistant bleibt unverändert und wächst nicht aufgrund langfristiger Historien. Dadurch kann die Historie Jahre zurückreichen und ist nicht auf wenige Tage oder Wochen beschränkt."
       ]
     },
@@ -122,7 +122,7 @@
       "b": [
         "xomtra vergleicht Paare von Zeitreihen, auch mit zeitlicher Verschiebung. Beispielsweise kann eine Heizung jetzt einschalten, während sich die Temperatur eines Raumes erst einige Stunden später erhöht.",
         "Bei Hunderten von Sensoren entstehen Zehntausende Vergleiche. Manche Zusammenhänge können dabei rein zufällig erscheinen.",
-        "Deshalb schätzt xomtra anhand deiner Daten ab, wie starke statistische Zusammenhänge zufällig entstehen können, und kontrolliert den Anteil falscher Treffer über alle Vergleiche hinweg statt für jede Beziehung einzeln.",
+        "Deshalb schätzt xomtra anhand Ihrer Daten ab, wie starke statistische Zusammenhänge zufällig entstehen können, und kontrolliert den Anteil falscher Treffer über alle Vergleiche hinweg statt für jede Beziehung einzeln.",
         "Anschließend versucht xomtra, gefundene Zusammenhänge durch bekannte Faktoren zu erklären, beispielsweise durch:",
         {
           "ul": [
@@ -141,11 +141,11 @@
     },
     {
       "id": "anomalies",
-      "h": "Was in deinem Zuhause ungewöhnlich ist",
+      "h": "Was in Ihrem Zuhause ungewöhnlich ist",
       "fig": "anom",
       "b": [
         "Ein eingeschalteter Fernseher am Samstagabend ist normal. Ein eingeschalteter Fernseher um drei Uhr morgens an einem Dienstag kann ungewöhnlich sein.",
-        "xomtra vergleicht jede Zeitreihe mit dem, was in deiner Historie für denselben Zeitpunkt innerhalb der Woche üblich ist. Geräte, die die meiste Zeit inaktiv sind, werden nach ihrem normalen Nutzungsverhalten bewertet und nicht nach Rauschen im Ruhezustand.",
+        "xomtra vergleicht jede Zeitreihe mit dem, was in Ihrer Historie für denselben Zeitpunkt innerhalb der Woche üblich ist. Geräte, die die meiste Zeit inaktiv sind, werden nach ihrem normalen Nutzungsverhalten bewertet und nicht nach Rauschen im Ruhezustand.",
         "Ungewöhnliche Zeitpunkte werden zu Episoden zusammengefasst. Eine Episode wird nur dann als Erkenntnis eingestuft, wenn sie im Vergleich zu allen beobachteten Zeitreihen außergewöhnlich ist.",
         "Eine separate Analyse sucht außerdem nach dauerhaften Veränderungen, etwa nach einem Kühlschrank, der langfristig mehr Strom verbraucht als früher.",
         "Episoden, die durch außergewöhnliche Wetterbedingungen verursacht werden, kurzfristige Ausreißer oder Zeiträume unmittelbar nach einer erkannten dauerhaften Veränderung werden entsprechend markiert, damit sie andere Erkenntnisse nicht überlagern."
@@ -165,8 +165,8 @@
           ]
         },
         "Triviale Erkenntnisse, beispielsweise der erwartbare Zusammenhang zwischen Photovoltaik-Ertrag und Sonneneinstrahlung, bleiben standardmäßig ausgeblendet.",
-        "Jeden Montagmorgen erstellt xomtra eine Zusammenfassung der vergangenen Woche. Dadurch kannst du nachfragen, was neu ist, was verschwunden ist oder welche ungewöhnlichen Ereignisse aufgetreten sind.",
-        "Dein KI-Assistent greift über MCP mit denselben Read-only-Werkzeugen auf die Erkenntnisse zu wie jede andere Anfrage und übersetzt sie in verständliche Sprache.",
+        "Jeden Montagmorgen erstellt xomtra eine Zusammenfassung der vergangenen Woche. Dadurch können Sie nachfragen, was neu ist, was verschwunden ist oder welche ungewöhnlichen Ereignisse aufgetreten sind.",
+        "Ihr KI-Assistent greift über MCP mit denselben Read-only-Werkzeugen auf die Erkenntnisse zu wie jede andere Anfrage und übersetzt sie in verständliche Sprache.",
         "Seine Antworten folgen den Regeln von xomtra: einem festen Kern, der beispielsweise Aussagen über die Anwesenheit oder den Gesundheitszustand von Personen nur dann trifft, wenn der Benutzer ausdrücklich danach fragt, sowie einem konfigurierbaren Satz von Anweisungen in der Administrationsoberfläche."
       ]
     },
@@ -181,15 +181,15 @@
     },
     {
       "id": "tips",
-      "h": "So bereitest du Home Assistant für xomtra vor",
+      "h": "So bereiten Sie Home Assistant für xomtra vor",
       "b": [
         "Die besten Ergebnisse erzielt ein gut beschriebenes Zuhause. Einige kleine Anpassungen in Home Assistant können die Qualität der Analyse deutlich verbessern.",
         {
           "ul": [
-            "<b>Geräte Bereichen zuordnen.</b> Ordne jedes Gerät dem Raum zu, in dem es sich tatsächlich befindet. Entitäten übernehmen diese Bereichsinformation automatisch, wodurch xomtra Zusammenhänge besser erkennen kann, die sich durch den Standort erklären lassen. Wenn die meisten Entitäten keinem Bereich zugeordnet sind, wird die Analyse als Analyse mit geringer Sicherheit gekennzeichnet.",
-            "<b>Eine Anwesenheitsentität einrichten.</b> Verwende beispielsweise einen Device Tracker aus der Home-Assistant-App oder einen speziellen Anwesenheitssensor. Ohne diese Information lassen sich manche Zusammenhänge nicht korrekt erklären.",
+            "<b>Geräte Bereichen zuordnen.</b> Ordnen Sie jedes Gerät dem Raum zu, in dem es sich tatsächlich befindet. Entitäten übernehmen diese Bereichsinformation automatisch, wodurch xomtra Zusammenhänge besser erkennen kann, die sich durch den Standort erklären lassen. Wenn die meisten Entitäten keinem Bereich zugeordnet sind, wird die Analyse als Analyse mit geringer Sicherheit gekennzeichnet.",
+            "<b>Eine Anwesenheitsentität einrichten.</b> Verwenden Sie beispielsweise einen Device Tracker aus der Home-Assistant-App oder einen speziellen Anwesenheitssensor. Ohne diese Information lassen sich manche Zusammenhänge nicht korrekt erklären.",
             "<b>Defekte oder unnötige Geräte ausschließen.</b> Das Label <code>xomtra_no_analysis</code> schließt eine Entität von der Analyse aus, lässt die Daten jedoch weiterhin für Abfragen verfügbar. Das Label <code>xomtra_no_ingest</code> verhindert zusätzlich die Speicherung der Daten. Ein Label auf Geräteebene gilt automatisch für alle aktuellen und zukünftigen Entitäten dieses Geräts.",
-            "<b>Doppelte Entitäten entfernen.</b> Wenn ein Gerät über zwei Integrationen eingebunden ist, deaktiviere eine der Entitäten in Home Assistant. Dadurch reduzieren sich triviale Erkenntnisse.",
+            "<b>Doppelte Entitäten entfernen.</b> Wenn ein Gerät über zwei Integrationen eingebunden ist, deaktivieren Sie eine der Entitäten in Home Assistant. Dadurch reduzieren sich triviale Erkenntnisse.",
             "<b>Langzeitstatistiken aktivieren.</b> Sensoren sollten korrekt konfigurierte Einheiten und Statusklassen (<code>measurement</code> oder <code>total</code>) besitzen. Bei selbst erstellten oder Template-Sensoren müssen diese Angaben oft ergänzt werden.",
             "<b>Geräte mit häufigen Ausfällen reparieren.</b> Zeitreihen mit vielen fehlenden Daten können von der Analyse ausgeschlossen werden oder weniger zuverlässige Ergebnisse liefern."
           ]
@@ -215,6 +215,6 @@
     }
   ],
   "docs": "Evaluation der Analysen auf GitHub",
-  "help": "Fragen, oder eine Erkenntnis, die falsch aussieht? Schreib an support@xomtra.com oder eröffne ein Issue auf GitHub.",
+  "help": "Fragen, oder eine Erkenntnis, die falsch aussieht? Schreiben Sie an support@xomtra.com oder eröffnen Sie ein Issue auf GitHub.",
   "more": "So funktioniert die Analyse"
 }

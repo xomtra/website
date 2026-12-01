@@ -155,8 +155,8 @@
   },
   "de": {
    "pre_eyebrow": "Öffentliche Beta bald verfügbar · für Home Assistant",
-   "pre_cta": "Mach bei der Beta mit",
-   "pre_inst": "Das Home-Assistant-Add-on und Docker Compose funktionieren schon. Fragen? Schreib an support@xomtra.com.",
+   "pre_cta": "Bei der Beta mitmachen",
+   "pre_inst": "Das Home-Assistant-Add-on und Docker Compose funktionieren schon. Fragen? Schreiben Sie an support@xomtra.com.",
    "nav": [
     "Funktionsweise",
     "Installation",
@@ -175,21 +175,21 @@
     ],
     [
      "Fragen",
-     "Die Historie wird im Hintergrund importiert. Stell sofort deine erste Frage."
+     "Die Historie wird im Hintergrund importiert. Stellen Sie sofort Ihre erste Frage."
     ]
    ],
    "eyebrow": "Open Source · für Home Assistant",
-   "h1": "Frag dein Haus, was wirklich passiert ist.",
-   "lead": "xomtra speichert jahrelang die Historie deines Home Assistant, findet Muster und Anomalien und lässt Claude oder einen anderen MCP-Client Fragen zu deinem Zuhause beantworten. Es ändert nichts in Home Assistant und läuft auf deiner eigenen Hardware.",
+   "h1": "Fragen Sie Ihr Haus, was wirklich passiert ist.",
+   "lead": "xomtra speichert jahrelang die Historie Ihres Home Assistant, findet Muster und Anomalien und lässt Claude oder einen anderen MCP-Client Fragen zu Ihrem Zuhause beantworten. Es ändert nichts in Home Assistant und läuft auf Ihrer eigenen Hardware.",
    "cta1": "Kostenlos installieren",
    "cta2": "So funktioniert es",
    "note": "Apache 2.0 · kein Konto nötig · Daten bleiben zu Hause",
    "q": "Warum hat die Wärmepumpe im Oktober mehr verbraucht als letztes Jahr?",
    "a": "Im Oktober <span class='data'>412</span>&nbsp;kWh statt <span class='data'>349</span>&nbsp;kWh (+18 %). Der größte Teil folgt der Außentemperatur (<span class='data'>r = 0,71</span>, 2 h Verzug). An 9 Tagen lief die Abtauung doppelt so oft wie üblich, seit dem Firmware-Update am 14. Okt.",
-   "you": "Du",
+   "you": "Sie",
    "hm": "Claude mit xomtra",
    "f_h": "Was xomtra zu Home Assistant hinzufügt",
-   "f_s": "Home Assistant zeigt dir die Gegenwart. xomtra macht aus der Historie Antworten.",
+   "f_s": "Home Assistant zeigt Ihnen die Gegenwart. xomtra macht aus der Historie Antworten.",
    "feats": [
     [
      "jahre",
@@ -199,12 +199,12 @@
     [
      "täglich",
      "Täglich neue Erkenntnisse",
-     "Entitätskatalog, Datenqualität, Zusammenhänge zwischen Geräten und Anomalien, fertig bevor du fragst."
+     "Entitätskatalog, Datenqualität, Zusammenhänge zwischen Geräten und Anomalien, fertig bevor Sie fragen."
     ],
     [
      "liest nur",
      "Von Grund auf sicher",
-     "xomtra liest nur Daten und ändert nichts in Home Assistant. Der KI-Assistent bekommt keinen Zugriff auf die Steuerung deines Zuhauses. Rollen für Familienmitglieder, jede Abfrage wird protokolliert."
+     "xomtra liest nur Daten und ändert nichts in Home Assistant. Der KI-Assistent bekommt keinen Zugriff auf die Steuerung Ihres Zuhauses. Rollen für Familienmitglieder, jede Abfrage wird protokolliert."
     ]
    ],
    "qs_h": "Typische Fragen",
@@ -215,7 +215,7 @@
     "Welche Sensoren melden sich diese Woche nicht mehr?"
    ],
    "in_h": "Direkt in Home Assistant oder daneben",
-   "in_s": "Wähle die passende Variante. Alle sind kostenlos.",
+   "in_s": "Wählen Sie die passende Variante. Alle sind kostenlos.",
    "myha": "Zu Home Assistant hinzufügen",
    "inst": [
     [
@@ -225,7 +225,7 @@
     ],
     [
      "Docker Compose",
-     "Für deinen eigenen Linux-Server.",
+     "Für Ihren eigenen Linux-Server.",
      "docker compose up -d"
     ]
    ],
@@ -275,27 +275,27 @@
     ],
     [
      "Brauche ich Claude?",
-     "Nein, aber es passt am besten. Mit xomtra getestet sind Claude Desktop und Claude Code auf einem Rechner in deinem Netz (mit jeder Installation) sowie claude.ai, wenn xomtra auf einem eigenen Server mit öffentlicher https://-Adresse läuft (Docker mit Zugriff aus dem Internet). Andere MCP-Clients mit Streamable HTTP und persönlichem Token sollten auch funktionieren, wir haben sie aber noch nicht getestet. ChatGPT und andere Cloud-Assistenten werden noch nicht unterstützt. Dein KI-Abo gehört dir; xomtra bezahlt es nicht und sieht es nicht."
+     "Nein, aber es passt am besten. Mit xomtra getestet sind Claude Desktop und Claude Code auf einem Rechner in Ihrem Netz (mit jeder Installation) sowie claude.ai, wenn xomtra auf einem eigenen Server mit öffentlicher https://-Adresse läuft (Docker mit Zugriff aus dem Internet). Andere MCP-Clients mit Streamable HTTP und persönlichem Token sollten auch funktionieren, wir haben sie aber noch nicht getestet. ChatGPT und andere Cloud-Assistenten werden noch nicht unterstützt. Ihr KI-Abo gehört Ihnen; xomtra bezahlt es nicht und sieht es nicht."
     ],
     [
      "Verlassen meine Daten das Haus?",
-     "Nur die Antworten, die dein KI-Client unter deinem Konto anfragt. xomtra selbst sendet keine deiner Daten irgendwohin. Einzige Ausnahme, optional und standardmäßig aus: das Wetterarchiv Open-Meteo, das dann nur deinen ungefähren Standort (etwa 1 km) erhält."
+     "Nur die Antworten, die Ihr KI-Client unter Ihrem Konto anfragt. xomtra selbst sendet keine Ihrer Daten irgendwohin. Einzige Ausnahme, optional und standardmäßig aus: das Wetterarchiv Open-Meteo, das dann nur Ihren ungefähren Standort (etwa 1 km) erhält."
     ],
     [
      "Kann xomtra oder die KI mein Zuhause steuern?",
-     "Nein. xomtra liest aus Home Assistant nur Zustände, Verlauf und Statistiken und ruft nie dessen Dienste auf. Dein KI-Assistent spricht nur mit xomtra und bekommt nur lesende Werkzeuge über xomtras eigene Kopie der Daten, nie direkten Zugriff auf Home Assistant. Home Assistant selbst kennt keine read-only-Tokens, das garantiert also der offene Quellcode von xomtra, nicht Home Assistant. Unter Docker meldest du xomtra als eigenen Home-Assistant-Benutzer ohne Administratorrechte an, damit du den Zugriff jederzeit entziehen kannst. Der MCP-Server, mit dem die KI spricht, hat überhaupt keinen Home-Assistant-Token."
+     "Nein. xomtra liest aus Home Assistant nur Zustände, Verlauf und Statistiken und ruft nie dessen Dienste auf. Ihr KI-Assistent spricht nur mit xomtra und bekommt nur lesende Werkzeuge über xomtras eigene Kopie der Daten, nie direkten Zugriff auf Home Assistant. Home Assistant selbst kennt keine read-only-Tokens, das garantiert also der offene Quellcode von xomtra, nicht Home Assistant. Unter Docker melden Sie xomtra als eigenen Home-Assistant-Benutzer ohne Administratorrechte an, damit Sie den Zugriff jederzeit entziehen können. Der MCP-Server, mit dem die KI spricht, hat überhaupt keinen Home-Assistant-Token."
     ],
     [
      "Kann ich es zusammen mit ha-mcp nutzen?",
-     "Ja, genau dafür ist es gebaut. ha-mcp oder der eingebaute MCP-Server von Home Assistant zeigt den aktuellen Zustand und steuert Geräte; xomtra ergänzt die lange Historie und die Analysen und liest nur. Füge beide demselben KI-Client hinzu. Read only, die Rolle Reader, die Antwortregeln und das Audit gelten nur für die Werkzeuge von xomtra, nicht für den anderen Server. Die Anleitung „xomtra with ha-mcp“ findest du in der Dokumentation auf GitHub."
+     "Ja, genau dafür ist es gebaut. ha-mcp oder der eingebaute MCP-Server von Home Assistant zeigt den aktuellen Zustand und steuert Geräte; xomtra ergänzt die lange Historie und die Analysen und liest nur. Fügen Sie beide demselben KI-Client hinzu. Read only, die Rolle Reader, die Antwortregeln und das Audit gelten nur für die Werkzeuge von xomtra, nicht für den anderen Server. Die Anleitung „xomtra with ha-mcp“ finden Sie in der Dokumentation auf GitHub."
     ],
     [
      "Was kann es noch nicht?",
-     "Es steuert nichts, arbeitet nicht in Echtzeit (Werte bis zu einigen Minuten alt, Analysen einmal pro Nacht) und macht keine Prognosen. Es schätzt nicht, wer zu Hause ist. Anomalien decken die letzten 7 Tage ab, nicht jedes ungewöhnliche Ereignis wird gefunden, und im Winter sowie zu Beginn oder Ende der Heizperiode sind mehr davon falsch; das verbessert Version 1.0. Die Docker-Installation läuft nur auf amd64, das Add-on dient nur deinem Heimnetz, und ChatGPT wird nicht unterstützt. Die vollständige Liste steht unter „Known limitations“ in der Dokumentation auf GitHub."
+     "Es steuert nichts, arbeitet nicht in Echtzeit (Werte bis zu einigen Minuten alt, Analysen einmal pro Nacht) und macht keine Prognosen. Es schätzt nicht, wer zu Hause ist. Anomalien decken die letzten 7 Tage ab, nicht jedes ungewöhnliche Ereignis wird gefunden, und im Winter sowie zu Beginn oder Ende der Heizperiode sind mehr davon falsch; das verbessert Version 1.0. Die Docker-Installation läuft nur auf amd64, das Add-on dient nur Ihrem Heimnetz, und ChatGPT wird nicht unterstützt. Die vollständige Liste steht unter „Known limitations“ in der Dokumentation auf GitHub."
     ],
     [
      "Wie viel Speicher braucht es?",
-     "Das hängt vor allem davon ab, wie viele Zustandsänderungen Home Assistant aufzeichnet. Als Richtwert brauchst du für 1000 Entitäten (rund 500.000 Zustandsänderungen am Tag) etwa 6 GB für 90 Tage Zustände und 5 Jahre Stundenstatistiken und etwa 20 GB für jedes Jahr an Zuständen. Ein kleinerer Haushalt mit 300 Entitäten kommt mit einem Drittel aus. Willst du jahrelange Zustandshistorie behalten, betreibe xomtra auf einem eigenen Server oder einer virtuellen Maschine mit Docker Compose."
+     "Das hängt vor allem davon ab, wie viele Zustandsänderungen Home Assistant aufzeichnet. Als Richtwert brauchen Sie für 1000 Entitäten (rund 500.000 Zustandsänderungen am Tag) etwa 6 GB für 90 Tage Zustände und 5 Jahre Stundenstatistiken und etwa 20 GB für jedes Jahr an Zuständen. Ein kleinerer Haushalt mit 300 Entitäten kommt mit einem Drittel aus. Wollen Sie jahrelange Zustandshistorie behalten, betreiben Sie xomtra auf einem eigenen Server oder einer virtuellen Maschine mit Docker Compose."
     ],
     [
      "Gehört xomtra zu Home Assistant?",
@@ -878,8 +878,8 @@
    "cv": "2 · Virtuální stroj nebo Docker"
   },
   "de": {
-   "h": "Wie xomtra deine Frage verarbeitet",
-   "s": "Der Agent fragt nur xomtra, nie direkt Home Assistant. xomtra liest Home Assistant nur und schaltet nichts. Das Modell sieht nur die Antworten, die es angefordert hat. Die Antworten folgen den Leitplanken von xomtra: einem festen Kern und dem Set, das du auf der Admin-Seite wählst.",
+   "h": "Wie xomtra Ihre Frage verarbeitet",
+   "s": "Der Agent fragt nur xomtra, nie direkt Home Assistant. xomtra liest Home Assistant nur und schaltet nichts. Das Modell sieht nur die Antworten, die es angefordert hat. Die Antworten folgen den Leitplanken von xomtra: einem festen Kern und dem Set, das Sie auf der Admin-Seite wählen.",
    "agent": [
     "LLM-Agent",
     "Claude Desktop, Claude Code",
