@@ -1,0 +1,17 @@
+---
+// A screenshot that opens enlarged over the page, with the page left in the background.
+// Declarative popover (popovertarget): no JavaScript, so it works under the site's CSP (script-src 'none').
+// Esc, a click outside or the close button hide it; the original file stays one link away.
+import type { Lang } from "../config";
+import { EX } from "../i18n";
+
+interface Props { lang: Lang; id: string; src: string; alt: string; width: number; height: number; framed?: boolean }
+const { lang, id, src, alt, width, height, framed = false } = Astro.props;
+const x = EX[lang];
+const pid = `shot-${id}-${lang}`;
+---
+<button type="button" class:list={["xshot", { framed }]} popovertarget={pid}><img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async"><span class="xz">{x.zoom} ↗</span></button>
+<div class="xpop" id={pid} popover aria-label={alt}>
+  <div class="xpbar"><a href={src}>{x.original} ↗</a><button type="button" class="xclose" popovertarget={pid} popovertargetaction="hide" aria-label={x.close}>×</button></div>
+  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async">
+</div>

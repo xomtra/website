@@ -28,7 +28,9 @@
   "home_kick": "Real answers",
   "home_h": "Questions people ask, and what they get back",
   "home_s": "Screenshots from an ordinary home: the question and Claude's answer with xomtra, nothing rewritten.",
-  "more": "All examples"
+  "more": "All examples",
+  "close": "Close",
+  "original": "Open the original image"
  },
  "de": {
   "nav": "Beispiele",
@@ -59,7 +61,9 @@
   "home_kick": "Echte Antworten",
   "home_h": "Was Leute fragen und was sie zurückbekommen",
   "home_s": "Screenshots aus einem ganz normalen Zuhause: die Frage und die Antwort von Claude mit xomtra, nichts umgeschrieben.",
-  "more": "Alle Beispiele"
+  "more": "Alle Beispiele",
+  "close": "Schließen",
+  "original": "Originalbild öffnen"
  },
  "cs": {
   "nav": "Ukázky",
@@ -90,7 +94,9 @@
   "home_kick": "Skutečné odpovědi",
   "home_h": "Na co se lidé ptají a co dostanou",
   "home_s": "Screenshoty z běžné domácnosti: dotaz a odpověď, kterou Claude dal s xomtrou, nic přepsaného.",
-  "more": "Všechny ukázky"
+  "more": "Všechny ukázky",
+  "close": "Zavřít",
+  "original": "Otevřít původní obrázek"
  },
  "pl": {
   "nav": "Przykłady",
@@ -121,7 +127,9 @@
   "home_kick": "Prawdziwe odpowiedzi",
   "home_h": "O co pytają użytkownicy i co dostają w odpowiedzi",
   "home_s": "Zrzuty ekranu ze zwykłego domu: pytanie i odpowiedź Claude z xomtrą, bez przeróbek.",
-  "more": "Wszystkie przykłady"
+  "more": "Wszystkie przykłady",
+  "close": "Zamknij",
+  "original": "Otwórz oryginalny obraz"
  },
  "nl": {
   "nav": "Voorbeelden",
@@ -152,6 +160,8 @@
   "home_kick": "Echte antwoorden",
   "home_h": "Wat mensen vragen en wat ze terugkrijgen",
   "home_s": "Screenshots uit een gewoon huis: de vraag en het antwoord van Claude met xomtra, niets herschreven.",
-  "more": "Alle voorbeelden"
+  "more": "Alle voorbeelden",
+  "close": "Sluiten",
+  "original": "Originele afbeelding openen"
  }
 }

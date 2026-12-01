@@ -316,3 +316,12 @@ figure.mfig.small{margin:8px 0 18px;max-width:640px}
 .xmeta dt{font:500 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .xmeta dd{margin:0;font:400 13px/1.9 var(--mono);overflow-wrap:anywhere}
 @media (max-width:900px){.xcards{grid-template-columns:1fr}.xex{grid-template-columns:1fr;gap:18px}}
+button.xshot{width:100%;padding:0;border:0;font:inherit;color:inherit;cursor:zoom-in;text-align:left}
+.xshot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.xpop{margin:auto;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(1600px,96vw);max-height:94vh;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 80px rgb(0 0 0/.35)}
+.xpop::backdrop{background:rgb(10 14 18/.62);backdrop-filter:blur(3px)}
+.xpop img{display:block;width:100%;height:auto}
+.xpbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);font:500 12px/1 var(--mono)}
+.xpbar a{color:var(--muted)}
+.xclose{font:400 22px/1 var(--sans,inherit);width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.xclose:hover{border-color:var(--muted)}
