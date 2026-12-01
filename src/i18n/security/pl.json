@@ -115,6 +115,23 @@
       ]
     },
     {
+      "id": "process",
+      "h": "Tworzy AI, decydują ludzie",
+      "b": [
+        "Większość kodu, testów i dokumentacji xomtry pisze AI (Claude). Właściciel projektu decyduje o projekcie, zatwierdza i scala każdą zmianę i jako jedyny publikuje nowe wersje. Ponadto:",
+        {
+          "ul": [
+            "każdą zmianę w xomtrze przegląda inna sesja AI niż ta, która ją napisała,",
+            "przy zmianach dotyczących bezpieczeństwa testy negatywne pisze kolejna sesja, a właściciel przed scaleniem przechodzi listę kontrolną bezpieczeństwa."
+          ]
+        },
+        "Ten sposób pracy opisujemy otwarcie w <a href=\"https://github.com/xomtra/prcat\">metodyce PRCAT ↗</a> (CC BY 4.0). Wymienia ona również własne słabości, na przykład to, że autor i recenzenci pochodzą z tej samej rodziny modeli.",
+        {
+          "note": "Niezależny przegląd i testy zmniejszają ryzyko błędów. Nie zastępują jednak audytu bezpieczeństwa."
+        }
+      ]
+    },
+    {
       "id": "data",
       "h": "Twoje dane i Twoja AI",
       "b": [
