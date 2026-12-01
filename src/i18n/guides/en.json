@@ -155,7 +155,7 @@
       {
         "h": "Optional: Sign in with Microsoft Entra ID",
         "b": [
-          "The admin page signs you in with your Home Assistant account. If you would rather use Microsoft Entra ID (Microsoft 365), register an application in your tenant: platform Web with the redirect URI <code>https://&lt;server&gt;/admin/auth/callback</code>, the permissions <code>openid</code>, <code>profile</code> and <code>email</code>, and a client secret. The details are in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra guide</a>. With local access Entra signs in only to the admin page; Claude Desktop and Claude Code keep using personal tokens.",
+          "The admin page signs you in with your Home Assistant account. If you would rather use Microsoft Entra ID (Microsoft 365), register an application in your tenant: platform Web with the redirect URI <code>https://&lt;server&gt;/admin/auth/callback</code>, the permissions <code>openid</code>, <code>profile</code> and <code>email</code>, and a client secret. The details are in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra guide</a>. With local access Entra signs in only to the admin page; Claude Desktop and Claude Code keep using personal tokens. For access from the internet the app needs more settings; follow the Entra step of the <a href=\"{internet}\">internet guide</a> instead.",
           "Sign out of the admin page first and ask the other admins to do the same; an open session keeps working for up to 8 hours. <code>&lt;server&gt;</code> is the address the admin page runs under now, as <code>docker compose exec admin xomtra-admin setup-link</code> prints it. Then copy this block into a terminal on the server. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown), keeps a copy of <code>.env</code>, restarts only the two services concerned and prints a one-time link. Whoever signs in through it becomes the administrator of xomtra.",
           {"code": "dk_entra"},
           "Tokens issued before the switch keep working until you revoke them. Issue new ones under your Entra account on <b>MCP tokens</b>, put them into your clients and then revoke the old ones there."
@@ -199,9 +199,9 @@
   "internet": {
     "name": "Access from the internet",
     "title": "Claude on the web: xomtra from the internet",
-    "desc": "Advanced and optional: make a Docker installation of xomtra reachable for Claude on the web and on the phone, with your own domain, a Let's Encrypt certificate, Claude's IP ranges and sign-in with your Home Assistant account.",
+    "desc": "Advanced and optional: make a Docker installation of xomtra reachable for Claude on the web and on the phone, with your own domain, a Let's Encrypt certificate, Claude's IP ranges and sign-in with your Home Assistant account or Microsoft Entra ID.",
     "lead": "Only if you want Claude on the web and on the phone, also away from home. Most homes do not need this: the Docker Compose guide with local access is enough for Claude Desktop and Claude Code. This setup replaces local access on the same installation; the two do not run side by side.",
-    "facts": [["Time", "about 30 minutes"], ["Needs", "own domain at Cloudflare, port 443"], ["Access", "claude.ai, sign-in with Home Assistant"]],
+    "facts": [["Time", "about 30 minutes"], ["Needs", "own domain at Cloudflare, port 443"], ["Access", "claude.ai, sign-in with Home Assistant or Entra ID"]],
     "steps": [
       {
         "h": "Before you start",
@@ -216,7 +216,7 @@
             "A working installation from the <a href=\"{docker}\">Docker Compose</a> guide with Home Assistant connected. Start locally, check that it works, then switch.",
             "<b>Your own domain with its DNS at Cloudflare</b> (the free plan is enough) and an A record, e.g. <code>xomtra.example.org</code>, to the public IPv4 address of your home, <b>DNS only</b> (grey cloud). A dynamic address needs DDNS; CGNAT does not work.",
             "<b>Port forward</b> on the router: TCP 443 from the internet to this server. Port 80 stays closed.",
-            "<b>Two-factor authentication</b> for the Home Assistant users who will connect Claude.",
+            "<b>Two-factor authentication</b> for the Home Assistant users who will connect Claude. If you sign in with Microsoft Entra ID instead (optional step below), your tenant decides, e.g. with Conditional Access.",
             "A Claude plan with <b>custom connectors</b>."
           ]}
         ]
@@ -239,7 +239,7 @@
           "<code>CLAUDE_IP_RANGES</code> are the addresses Anthropic's servers use to reach xomtra when you use Claude on the web or the phone. Caddy lets the connector registration, the tokens and the MCP calls through only from them and answers everyone else with <code>403</code>. Anthropic publishes them on the page <a href=\"https://platform.claude.com/docs/en/api/ip-addresses\">IP addresses</a> under <b>Outbound IP addresses</b> (not Inbound, those are for the API, and not Phased out).",
           "On 1 December 2026 the page listed <code>160.79.104.0/21 153.61.208.0/20</code>; these are already in the block of the next step, check them on the page before you paste it. Anthropic does not change them without notice. When they change, or the connector suddenly gets <code>403</code>, put the new ranges on the <code>R=</code> line of this block and run it. It replaces the line in <code>.env</code> and restarts only Caddy:",
           {"code": "net_ranges"},
-          "The admin page moves to <code>https://xomtra.example.org/admin/</code> and stays open only from your private network. So that your computer at home reaches it, add a local DNS record for the name pointing to the server's LAN address (router, Pi-hole), or enable NAT loopback in the router."
+          "The admin page moves to <code>https://xomtra.example.org/admin/</code> and stays open only from the networks in <code>ADMIN_CIDR</code> (next step). So that your computer at home reaches it, add a local DNS record for the name pointing to the server's LAN address (router, Pi-hole), or enable NAT loopback in the router."
         ]
       },
       {
@@ -247,7 +247,7 @@
         "b": [
           "Go to the directory of the running installation. This command asks Docker for it, so it also works when xomtra was installed by another user or moved; do not use another copy of xomtra on the machine:",
           {"code": "dk_cd"},
-          "Add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the sign-in of the connector needs it here:",
+          "Add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the Home Assistant sign-in of the connector needs it here (with Entra ID leave it out). <code>ADMIN_CIDR</code> limits who may open the admin page; without it every private address may (<code>10.0.0.0/8</code>, <code>192.168.0.0/16</code>), so put in only the network of your own computer:",
           {"code": "net_env"},
           "Restart everything and wait for the certificate:",
           {"code": "net_up"},
@@ -257,16 +257,38 @@
       {
         "h": "Check from outside",
         "b": [
-          "From a phone on mobile data (outside your network and outside Claude's ranges): the MCP endpoint must refuse you, the sign-in page must answer:",
-          {"code": "net_check"}
+          "First check that the name resolves publicly to the public IPv4 address of your home. Ask a public resolver, because a local DNS record (router, Pi-hole) answers with the LAN address:",
+          {"code": "net_dns"},
+          "Then from a phone on mobile data (outside your network and outside Claude's ranges): the MCP endpoint must refuse you, the sign-in page must answer:",
+          {"code": "net_check"},
+          {"note": "From now on <code>/mcp</code> answers only Claude's ranges, so Claude Desktop with the extension, Claude Code and other local clients with personal tokens <code>xmt_…</code> get <code>403</code> too. That is expected."}
+        ]
+      },
+      {
+        "h": "Optional: Sign in with Microsoft Entra ID",
+        "b": [
+          "Skip this step if you sign in with Home Assistant. With Entra ID the connector and the admin page sign in with a Microsoft account, from anywhere and without Home Assistant. Switch only now, when access from the internet works. You need a tenant where you can register applications and grant admin consent; the details are in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra guide</a>. In the Entra admin center under <b>App registrations</b> register an application for this directory only (single tenant), or extend the one you use with local access:",
+          {"ul": [
+            "<b>Authentication:</b> platform <b>Web</b> with two redirect URIs, <code>https://xomtra.example.org/auth/callback</code> for the connector and <code>https://xomtra.example.org/admin/auth/callback</code> for the admin page.",
+            "<b>Manifest:</b> <code>\"requestedAccessTokenVersion\": 2</code> in the <code>api</code> section (<code>accessTokenAcceptedVersion</code> in the old format). xomtra accepts only v2 access tokens.",
+            "<b>Expose an API:</b> the Application ID URI <code>api://&lt;client-id&gt;</code> and a scope <code>mcp.access</code> (Who can consent: Admins only, State: Enabled).",
+            "<b>API permissions:</b> Microsoft Graph, delegated <code>openid</code>, <code>profile</code>, <code>email</code> and <code>offline_access</code>, plus <code>mcp.access</code> from your own API, then <b>Grant admin consent</b>.",
+            "<b>Certificates &amp; secrets:</b> a new client secret. Copy its <b>Value</b>, not the Secret ID, and set a reminder before it expires.",
+            "<b>Enterprise applications</b>, the same app, <b>Properties</b>: <b>Assignment required = Yes</b>, and under <b>Users and groups</b> add the people who may use xomtra."
+          ]},
+          "Sign out of the admin page first; an open session keeps working for up to 8 hours. Then run this block on the server. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown), keeps a copy of <code>.env</code>, restarts only the two services concerned and prints a one-time link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (valid once, for 24 hours). Open it from your home network; whoever signs in through it becomes the administrator of xomtra.",
+          {"code": "dk_entra"},
+          {"note": "Do not add <code>XOMTRA_JWT_SIGNING_KEY</code> or <code>XOMTRA_BASE_URL</code> to <code>.env</code>: xomtra generates the key itself and derives the address from <code>XOMTRA_PUBLIC_HOST</code>."}
         ]
       },
       {
         "h": "Add the connector in Claude",
         "b": [
           "In <a href=\"https://claude.ai\">claude.ai</a> open <b>Settings → Connectors → Add custom connector</b>, name it <code>xomtra</code> and enter <code>https://xomtra.example.org/mcp</code>. Leave the OAuth client ID and secret empty; Claude registers itself.",
-          "Click <b>Connect</b>: xomtra's consent page, then the Home Assistant sign-in with two-factor authentication, then back in Claude. Your browser must reach Home Assistant at that moment, so connect at home or over VPN; afterwards the connector works from anywhere.",
-          "Home Assistant administrators get access right away, always with the role <code>xomtra.Admin</code>. Other people appear on the admin page <b>Users</b> after their first attempt, where you give them a role. If xomtra's own Home Assistant token has no administrator rights, xomtra does not notice when you remove someone in Home Assistant: then also click <b>Disconnect everywhere</b> for them and take their role away."
+          "Click <b>Connect</b>: xomtra's consent page, then the sign-in, then back in Claude. With Home Assistant it is the Home Assistant sign-in with two-factor authentication, and your browser must reach Home Assistant at that moment, so connect at home or over VPN; afterwards the connector works from anywhere. With Entra ID it is the Microsoft sign-in, which works from anywhere.",
+          "With Home Assistant, its administrators get access right away, always with the role <code>xomtra.Admin</code>. Other people appear on the admin page <b>Users</b> after their first attempt, where you give them a role. If xomtra's own Home Assistant token has no administrator rights, xomtra does not notice when you remove someone in Home Assistant: then also click <b>Disconnect everywhere</b> for them and take their role away.",
+          "With Entra ID, the administrator from the one-time link gets access right away. Other people must be assigned to the app in Entra; they appear on the page <b>Users</b> after their first sign-in and see no data until you give them a role there (the connector connects, but only <code>whoami</code> answers).",
+          {"note": "If claude.ai reports that it cannot reach the server, it usually comes down to DNS or the port forward: check the name with the step “Check from outside” and TCP 443 on the router."}
         ]
       },
       {
