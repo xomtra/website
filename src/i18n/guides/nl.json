@@ -247,7 +247,7 @@
         "b": [
           "Ga naar de map van de draaiende installatie. Deze opdracht vraagt Docker erom, dus het werkt ook als een andere gebruiker xomtra heeft geïnstalleerd of als ze is verplaatst; gebruik geen andere kopie van xomtra op de machine:",
           {"code": "dk_cd"},
-          "Voeg deze regels met jouw waarden toe aan <code>.env</code>. <code>XOMTRA_HA_URL</code> is dezelfde Home Assistant-URL als op de beheerpagina; de Home Assistant-aanmelding van de connector heeft hem hier nodig (laat de regel weg met Entra ID). <code>ADMIN_CIDR</code> bepaalt vanwaar de beheerpagina open mag; zonder deze waarde vanaf elk privéadres (<code>10.0.0.0/8</code>, <code>192.168.0.0/16</code>), dus zet er alleen het netwerk van je eigen computer in:",
+          "Voeg deze regels met jouw waarden toe aan <code>.env</code>. <code>XOMTRA_HA_URL</code> is dezelfde Home Assistant-URL als op de beheerpagina; de Home Assistant-aanmelding van de connector heeft hem hier nodig, en zonder deze waarde start de server niet tot je naar Entra ID omschakelt. <code>ADMIN_CIDR</code> bepaalt vanwaar de beheerpagina open mag; zonder deze waarde vanuit de privébereiken <code>10.0.0.0/8</code>, <code>192.168.0.0/16</code> en <code>fc00::/7</code>, dus zet er alleen het netwerk van je eigen computer in:",
           {"code": "net_env"},
           "Start alles opnieuw en wacht op het certificaat:",
           {"code": "net_up"},
@@ -261,13 +261,13 @@
           {"code": "net_dns"},
           "Dan vanaf een telefoon op mobiele data (buiten je netwerk en buiten de bereiken van Claude): het MCP-endpoint moet je weigeren, de aanmeldpagina moet antwoorden:",
           {"code": "net_check"},
-          {"note": "Vanaf nu antwoordt <code>/mcp</code> alleen de bereiken van Claude, dus ook Claude Desktop met de extensie, Claude Code en andere lokale clients met persoonlijke tokens <code>xmt_…</code> krijgen <code>403</code>. Dat is de bedoeling."}
+          {"note": "Vanaf nu antwoordt <code>/mcp</code> alleen de bereiken van Claude, en persoonlijke tokens <code>xmt_…</code> werken in deze modus helemaal niet: Claude Desktop met de extensie, Claude Code en andere lokale clients krijgen <code>403</code>. Dat is de bedoeling."}
         ]
       },
       {
         "h": "Optioneel: Aanmelden met Microsoft Entra ID",
         "b": [
-          "Sla deze stap over als je je met Home Assistant aanmeldt. Met Entra ID melden de connector en de beheerpagina zich aan met een Microsoft-account, overal vandaan en zonder Home Assistant. Schakel pas nu om, als toegang vanaf internet werkt. Je hebt een tenant nodig waarin je applicaties mag registreren en beheerderstoestemming mag geven; de details staan in de <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra-handleiding</a>. Registreer in het Entra admin center onder <b>App registrations</b> een applicatie alleen voor deze directory (single tenant), of breid de applicatie uit die je bij lokale toegang gebruikt:",
+          "Sla deze stap over als je je met Home Assistant aanmeldt. Met Entra ID meldt de connector zich aan met een Microsoft-account, overal vandaan en zonder Home Assistant. De beheerpagina gebruikt ook het Microsoft-account, maar blijft alleen bereikbaar vanuit <code>ADMIN_CIDR</code>. Schakel pas nu om, als toegang vanaf internet werkt. Je hebt een tenant nodig waarin je applicaties mag registreren en beheerderstoestemming mag geven; de details staan in de <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra-handleiding</a>. Registreer in het Entra admin center onder <b>App registrations</b> een applicatie alleen voor deze directory (single tenant), of breid de applicatie uit die je bij lokale toegang gebruikt:",
           {"ul": [
             "<b>Authentication:</b> platform <b>Web</b> met twee redirect-URI's, <code>https://xomtra.example.org/auth/callback</code> voor de connector en <code>https://xomtra.example.org/admin/auth/callback</code> voor de beheerpagina.",
             "<b>Manifest:</b> <code>\"requestedAccessTokenVersion\": 2</code> in de sectie <code>api</code> (in het oude formaat <code>accessTokenAcceptedVersion</code>). xomtra accepteert alleen access tokens v2.",
@@ -276,9 +276,9 @@
             "<b>Certificates &amp; secrets:</b> een nieuw client secret. Kopieer de <b>Value</b>, niet de Secret ID, en zet een herinnering voor het verloopt.",
             "<b>Enterprise applications</b>, dezelfde app, <b>Properties</b>: <b>Assignment required = Yes</b>, en voeg onder <b>Users and groups</b> de mensen toe die xomtra mogen gebruiken."
           ]},
-          "Meld je eerst af op de beheerpagina; een open sessie blijft tot 8 uur werken. Voer dan dit blok uit op de server. Het vindt de installatie zelf, vraagt om de tenant-id, de client-id en het secret (het secret wordt niet getoond), bewaart een kopie van <code>.env</code>, herstart alleen de twee betrokken services en toont een eenmalige link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (één keer geldig, 24 uur). Open hem vanuit je thuisnetwerk; wie zich daarmee aanmeldt, wordt beheerder van xomtra.",
+          "Meld je eerst af op de beheerpagina; een open sessie blijft tot 8 uur werken. Voer dan dit blok uit op de server. Het vindt de installatie zelf, vraagt om de tenant-id, de client-id en het secret (het secret wordt niet getoond), bewaart een kopie van <code>.env</code>, herstart alleen de twee betrokken services en toont een eenmalige link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (één keer geldig, 24 uur). Open hem op een computer in <code>ADMIN_CIDR</code>; wie zich daarmee aanmeldt, wordt beheerder van xomtra.",
           {"code": "dk_entra"},
-          {"note": "Zet <code>XOMTRA_JWT_SIGNING_KEY</code> en <code>XOMTRA_BASE_URL</code> niet in <code>.env</code>: xomtra maakt de sleutel zelf en leidt het adres af uit <code>XOMTRA_PUBLIC_HOST</code>."}
+          {"note": "Zet <code>XOMTRA_JWT_SIGNING_KEY</code> en <code>XOMTRA_BASE_URL</code> niet in <code>.env</code>: xomtra maakt de sleutel zelf en leidt het adres af uit <code>XOMTRA_PUBLIC_HOST</code>. De regel <code>XOMTRA_HA_URL</code> is na de omschakeling niet meer nodig en mag weg."}
         ]
       },
       {
@@ -307,7 +307,7 @@
         "b": [
           "Zet de modus terug en start opnieuw; de andere waarden in <code>.env</code> mogen blijven:",
           {"code": "net_back"},
-          "Verwijder daarna de connector in claude.ai, de port forwarding en, als je ze niet meer nodig hebt, het DNS-record en het Cloudflare-token. Claude Desktop en Claude Code verbinden weer met persoonlijke tokens."
+          "Verwijder daarna de connector in claude.ai, de port forwarding en, als je ze niet meer nodig hebt, het DNS-record en het Cloudflare-token. Claude Desktop en Claude Code verbinden weer met persoonlijke tokens. Met Entra ID heeft de app voor de aanmelding op de beheerpagina ook de redirect-URI van het lokale adres nodig, zie de handleiding <a href=\"{docker}\">Docker Compose</a>."
         ]
       }
     ]

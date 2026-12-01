@@ -247,7 +247,7 @@
         "b": [
           "Przejdź do katalogu działającej instalacji. Polecenie pyta o niego Dockera, więc działa też wtedy, gdy xomtrę zainstalował inny użytkownik albo została przeniesiona; nie używaj innej kopii xomtry na tej maszynie:",
           {"code": "dk_cd"},
-          "Dopisz do <code>.env</code> te wiersze ze swoimi wartościami. <code>XOMTRA_HA_URL</code> to ten sam adres Home Assistant co na stronie administracji; logowanie konektora kontem Home Assistant potrzebuje go tutaj (z Entra ID pomiń ten wiersz). <code>ADMIN_CIDR</code> ogranicza, skąd można otworzyć administrację; bez niego z każdego adresu prywatnego (<code>10.0.0.0/8</code>, <code>192.168.0.0/16</code>), więc wpisz tylko sieć swojego komputera:",
+          "Dopisz do <code>.env</code> te wiersze ze swoimi wartościami. <code>XOMTRA_HA_URL</code> to ten sam adres Home Assistant co na stronie administracji; logowanie konektora kontem Home Assistant potrzebuje go tutaj, a bez niego serwer nie wystartuje, dopóki nie przełączysz na Entra ID. <code>ADMIN_CIDR</code> ogranicza, skąd można otworzyć administrację; bez niego z prywatnych zakresów <code>10.0.0.0/8</code>, <code>192.168.0.0/16</code> i <code>fc00::/7</code>, więc wpisz tylko sieć swojego komputera:",
           {"code": "net_env"},
           "Uruchom wszystko ponownie i poczekaj na certyfikat:",
           {"code": "net_up"},
@@ -261,13 +261,13 @@
           {"code": "net_dns"},
           "Potem z telefonu na danych mobilnych (poza twoją siecią i poza zakresami Claude): endpoint MCP musi cię odrzucić, strona logowania musi odpowiedzieć:",
           {"code": "net_check"},
-          {"note": "Od teraz <code>/mcp</code> odpowiada tylko zakresom Claude, więc <code>403</code> dostanie też Claude Desktop z rozszerzeniem, Claude Code i inni lokalni klienci z tokenami osobistymi <code>xmt_…</code>. Tak ma być."}
+          {"note": "Od teraz <code>/mcp</code> odpowiada tylko zakresom Claude, a tokeny osobiste <code>xmt_…</code> w tym trybie w ogóle nie działają: Claude Desktop z rozszerzeniem, Claude Code i inni lokalni klienci dostaną <code>403</code>. Tak ma być."}
         ]
       },
       {
         "h": "Opcjonalnie: Logowanie przez Microsoft Entra ID",
         "b": [
-          "Jeśli logujesz się kontem Home Assistant, pomiń ten krok. Z Entra ID konektor i administracja logują kontem Microsoft, z każdego miejsca i bez Home Assistant. Przełącz dopiero teraz, gdy dostęp z internetu działa. Potrzebujesz tenanta, w którym możesz rejestrować aplikacje i udzielić zgody administratora; szczegóły są w <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">przewodniku Entra</a>. W Entra admin center w <b>App registrations</b> zarejestruj aplikację tylko dla tego katalogu (single tenant) albo rozszerz tę, której używasz przy dostępie lokalnym:",
+          "Jeśli logujesz się kontem Home Assistant, pomiń ten krok. Z Entra ID konektor loguje kontem Microsoft, z każdego miejsca i bez Home Assistant. Administracja też używa konta Microsoft, ale pozostaje dostępna tylko z <code>ADMIN_CIDR</code>. Przełącz dopiero teraz, gdy dostęp z internetu działa. Potrzebujesz tenanta, w którym możesz rejestrować aplikacje i udzielić zgody administratora; szczegóły są w <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">przewodniku Entra</a>. W Entra admin center w <b>App registrations</b> zarejestruj aplikację tylko dla tego katalogu (single tenant) albo rozszerz tę, której używasz przy dostępie lokalnym:",
           {"ul": [
             "<b>Authentication:</b> platforma <b>Web</b> z dwoma redirect URI, <code>https://xomtra.example.org/auth/callback</code> dla konektora i <code>https://xomtra.example.org/admin/auth/callback</code> dla administracji.",
             "<b>Manifest:</b> <code>\"requestedAccessTokenVersion\": 2</code> w sekcji <code>api</code> (w starym formacie <code>accessTokenAcceptedVersion</code>). xomtra przyjmuje tylko access tokeny v2.",
@@ -276,9 +276,9 @@
             "<b>Certificates &amp; secrets:</b> nowy client secret. Skopiuj jego <b>Value</b>, nie Secret ID, i ustaw przypomnienie przed wygaśnięciem.",
             "<b>Enterprise applications</b>, ta sama aplikacja, <b>Properties</b>: <b>Assignment required = Yes</b>, a w <b>Users and groups</b> dodaj osoby, które mogą używać xomtry."
           ]},
-          "Najpierw wyloguj się ze strony administracji; otwarta sesja działa jeszcze do 8 godzin. Potem uruchom ten blok na serwerze. Sam znajdzie instalację, zapyta o tenant id, client id i secret (secret nie jest wyświetlany), zachowa kopię <code>.env</code>, zrestartuje tylko dwie dotknięte usługi i wypisze jednorazowy link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (ważny raz, 24 godziny). Otwórz go z sieci domowej; kto się przez niego zaloguje, zostanie administratorem xomtry.",
+          "Najpierw wyloguj się ze strony administracji; otwarta sesja działa jeszcze do 8 godzin. Potem uruchom ten blok na serwerze. Sam znajdzie instalację, zapyta o tenant id, client id i secret (secret nie jest wyświetlany), zachowa kopię <code>.env</code>, zrestartuje tylko dwie dotknięte usługi i wypisze jednorazowy link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (ważny raz, 24 godziny). Otwórz go na komputerze w <code>ADMIN_CIDR</code>; kto się przez niego zaloguje, zostanie administratorem xomtry.",
           {"code": "dk_entra"},
-          {"note": "Nie dodawaj do <code>.env</code> <code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code>: klucz xomtra generuje sama, a adres wyprowadza z <code>XOMTRA_PUBLIC_HOST</code>."}
+          {"note": "Nie dodawaj do <code>.env</code> <code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code>: klucz xomtra generuje sama, a adres wyprowadza z <code>XOMTRA_PUBLIC_HOST</code>. Wiersz <code>XOMTRA_HA_URL</code> po przełączeniu nie jest już potrzebny i można go usunąć."}
         ]
       },
       {
@@ -307,7 +307,7 @@
         "b": [
           "Przywróć tryb i uruchom ponownie; pozostałe wartości w <code>.env</code> mogą zostać:",
           {"code": "net_back"},
-          "Następnie usuń konektor w claude.ai, przekierowanie portu i, jeśli już ich nie potrzebujesz, rekord DNS oraz token Cloudflare. Claude Desktop i Claude Code znów łączą się tokenami osobistymi."
+          "Następnie usuń konektor w claude.ai, przekierowanie portu i, jeśli już ich nie potrzebujesz, rekord DNS oraz token Cloudflare. Claude Desktop i Claude Code znów łączą się tokenami osobistymi. Z Entra ID aplikacja potrzebuje do logowania do administracji także redirect URI adresu lokalnego, patrz przewodnik <a href=\"{docker}\">Docker Compose</a>."
         ]
       }
     ]

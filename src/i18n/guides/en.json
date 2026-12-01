@@ -247,7 +247,7 @@
         "b": [
           "Go to the directory of the running installation. This command asks Docker for it, so it also works when xomtra was installed by another user or moved; do not use another copy of xomtra on the machine:",
           {"code": "dk_cd"},
-          "Add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the Home Assistant sign-in of the connector needs it here (with Entra ID leave it out). <code>ADMIN_CIDR</code> limits who may open the admin page; without it every private address may (<code>10.0.0.0/8</code>, <code>192.168.0.0/16</code>), so put in only the network of your own computer:",
+          "Add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the Home Assistant sign-in of the connector needs it here, and the server does not start without it until you switch to Entra ID. <code>ADMIN_CIDR</code> limits who may open the admin page; without it the private ranges <code>10.0.0.0/8</code>, <code>192.168.0.0/16</code> and <code>fc00::/7</code> may, so put in only the network of your own computer:",
           {"code": "net_env"},
           "Restart everything and wait for the certificate:",
           {"code": "net_up"},
@@ -261,13 +261,13 @@
           {"code": "net_dns"},
           "Then from a phone on mobile data (outside your network and outside Claude's ranges): the MCP endpoint must refuse you, the sign-in page must answer:",
           {"code": "net_check"},
-          {"note": "From now on <code>/mcp</code> answers only Claude's ranges, so Claude Desktop with the extension, Claude Code and other local clients with personal tokens <code>xmt_…</code> get <code>403</code> too. That is expected."}
+          {"note": "From now on <code>/mcp</code> answers only Claude's ranges, and personal tokens <code>xmt_…</code> do not work in this mode at all: Claude Desktop with the extension, Claude Code and other local clients get <code>403</code>. That is expected."}
         ]
       },
       {
         "h": "Optional: Sign in with Microsoft Entra ID",
         "b": [
-          "Skip this step if you sign in with Home Assistant. With Entra ID the connector and the admin page sign in with a Microsoft account, from anywhere and without Home Assistant. Switch only now, when access from the internet works. You need a tenant where you can register applications and grant admin consent; the details are in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra guide</a>. In the Entra admin center under <b>App registrations</b> register an application for this directory only (single tenant), or extend the one you use with local access:",
+          "Skip this step if you sign in with Home Assistant. With Entra ID the connector signs in with a Microsoft account, from anywhere and without Home Assistant. The admin page uses the Microsoft account too, but stays reachable only from <code>ADMIN_CIDR</code>. Switch only now, when access from the internet works. You need a tenant where you can register applications and grant admin consent; the details are in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra guide</a>. In the Entra admin center under <b>App registrations</b> register an application for this directory only (single tenant), or extend the one you use with local access:",
           {"ul": [
             "<b>Authentication:</b> platform <b>Web</b> with two redirect URIs, <code>https://xomtra.example.org/auth/callback</code> for the connector and <code>https://xomtra.example.org/admin/auth/callback</code> for the admin page.",
             "<b>Manifest:</b> <code>\"requestedAccessTokenVersion\": 2</code> in the <code>api</code> section (<code>accessTokenAcceptedVersion</code> in the old format). xomtra accepts only v2 access tokens.",
@@ -276,9 +276,9 @@
             "<b>Certificates &amp; secrets:</b> a new client secret. Copy its <b>Value</b>, not the Secret ID, and set a reminder before it expires.",
             "<b>Enterprise applications</b>, the same app, <b>Properties</b>: <b>Assignment required = Yes</b>, and under <b>Users and groups</b> add the people who may use xomtra."
           ]},
-          "Sign out of the admin page first; an open session keeps working for up to 8 hours. Then run this block on the server. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown), keeps a copy of <code>.env</code>, restarts only the two services concerned and prints a one-time link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (valid once, for 24 hours). Open it from your home network; whoever signs in through it becomes the administrator of xomtra.",
+          "Sign out of the admin page first; an open session keeps working for up to 8 hours. Then run this block on the server. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown), keeps a copy of <code>.env</code>, restarts only the two services concerned and prints a one-time link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (valid once, for 24 hours). Open it from a computer in <code>ADMIN_CIDR</code>; whoever signs in through it becomes the administrator of xomtra.",
           {"code": "dk_entra"},
-          {"note": "Do not add <code>XOMTRA_JWT_SIGNING_KEY</code> or <code>XOMTRA_BASE_URL</code> to <code>.env</code>: xomtra generates the key itself and derives the address from <code>XOMTRA_PUBLIC_HOST</code>."}
+          {"note": "Do not add <code>XOMTRA_JWT_SIGNING_KEY</code> or <code>XOMTRA_BASE_URL</code> to <code>.env</code>: xomtra generates the key itself and derives the address from <code>XOMTRA_PUBLIC_HOST</code>. The line <code>XOMTRA_HA_URL</code> is no longer needed after the switch and may go."}
         ]
       },
       {
@@ -307,7 +307,7 @@
         "b": [
           "Set the mode back and restart; the other values in <code>.env</code> can stay:",
           {"code": "net_back"},
-          "Then remove the connector in claude.ai, the port forward and, if you no longer need them, the DNS record and the Cloudflare token. Claude Desktop and Claude Code connect with personal tokens again."
+          "Then remove the connector in claude.ai, the port forward and, if you no longer need them, the DNS record and the Cloudflare token. Claude Desktop and Claude Code connect with personal tokens again. With Entra ID the app also needs the redirect URI of the local address for the admin sign-in, see the <a href=\"{docker}\">Docker Compose</a> guide."
         ]
       }
     ]

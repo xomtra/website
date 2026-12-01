@@ -247,7 +247,7 @@
         "b": [
           "Přejděte do adresáře běžící instalace. Příkaz se na něj zeptá Dockeru, takže funguje i tehdy, když xomtru instaloval jiný uživatel nebo byla přesunuta; jinou kopii xomtry na stroji nepoužívejte:",
           {"code": "dk_cd"},
-          "Přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru účtem Home Assistantu ji potřebuje tady (s Entra ID řádek vynechte). <code>ADMIN_CIDR</code> omezuje, odkud lze administraci otevřít; bez něj z kterékoli privátní adresy (<code>10.0.0.0/8</code>, <code>192.168.0.0/16</code>), takže uveďte jen síť svého počítače:",
+          "Přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru účtem Home Assistantu ji potřebuje tady a bez ní server do přepnutí na Entra ID nenastartuje. <code>ADMIN_CIDR</code> omezuje, odkud lze administraci otevřít; bez něj z privátních rozsahů <code>10.0.0.0/8</code>, <code>192.168.0.0/16</code> a <code>fc00::/7</code>, takže uveďte jen síť svého počítače:",
           {"code": "net_env"},
           "Restartujte vše a počkejte na certifikát:",
           {"code": "net_up"},
@@ -261,13 +261,13 @@
           {"code": "net_dns"},
           "Pak z telefonu na mobilních datech (mimo vaši síť i mimo rozsahy Claude): MCP endpoint vás musí odmítnout, přihlašovací stránka musí odpovědět:",
           {"code": "net_check"},
-          {"note": "Od teď <code>/mcp</code> odpovídá jen rozsahům Claude, takže <code>403</code> dostane i Claude Desktop s rozšířením, Claude Code a další lokální klienti s osobními tokeny <code>xmt_…</code>. To je v pořádku."}
+          {"note": "Od teď <code>/mcp</code> odpovídá jen rozsahům Claude, a osobní tokeny <code>xmt_…</code> v tomto režimu nefungují vůbec: Claude Desktop s rozšířením, Claude Code a další lokální klienti dostanou <code>403</code>. To je v pořádku."}
         ]
       },
       {
         "h": "Volitelně: Přihlášení přes Microsoft Entra ID",
         "b": [
-          "Pokud se přihlašujete účtem Home Assistantu, tento krok přeskočte. S Entra ID se konektor i administrace přihlašují účtem Microsoft, odkudkoli a bez Home Assistantu. Přepněte až teď, když přístup z internetu funguje. Potřebujete tenant, ve kterém smíte registrovat aplikace a udělit souhlas správce; podrobnosti jsou v <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">návodu k Entra ID</a>. V Entra admin center v <b>App registrations</b> zaregistrujte aplikaci jen pro tento adresář (single tenant), nebo rozšiřte tu, kterou používáte s lokálním přístupem:",
+          "Pokud se přihlašujete účtem Home Assistantu, tento krok přeskočte. S Entra ID se konektor přihlašuje účtem Microsoft, odkudkoli a bez Home Assistantu. Administrace používá také účet Microsoft, ale zůstává dostupná jen z <code>ADMIN_CIDR</code>. Přepněte až teď, když přístup z internetu funguje. Potřebujete tenant, ve kterém smíte registrovat aplikace a udělit souhlas správce; podrobnosti jsou v <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">návodu k Entra ID</a>. V Entra admin center v <b>App registrations</b> zaregistrujte aplikaci jen pro tento adresář (single tenant), nebo rozšiřte tu, kterou používáte s lokálním přístupem:",
           {"ul": [
             "<b>Authentication:</b> platforma <b>Web</b> se dvěma redirect URI, <code>https://xomtra.example.org/auth/callback</code> pro konektor a <code>https://xomtra.example.org/admin/auth/callback</code> pro administraci.",
             "<b>Manifest:</b> <code>\"requestedAccessTokenVersion\": 2</code> v sekci <code>api</code> (ve starém formátu <code>accessTokenAcceptedVersion</code>). xomtra přijímá jen access tokeny v2.",
@@ -276,9 +276,9 @@
             "<b>Certificates &amp; secrets:</b> nový client secret. Zkopírujte jeho <b>Value</b>, ne Secret ID, a před vypršením si dejte připomínku.",
             "<b>Enterprise applications</b>, tatáž aplikace, <b>Properties</b>: <b>Assignment required = Yes</b> a v <b>Users and groups</b> přidejte lidi, kteří smějí xomtru používat."
           ]},
-          "Nejdřív se z administrace odhlaste; otevřená relace platí až 8 hodin. Pak na serveru spusťte tento blok. Sám najde instalaci, zeptá se na tenant id, client id a secret (secret se nezobrazí), uloží kopii <code>.env</code>, restartuje jen obě dotčené služby a vypíše jednorázový odkaz <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (platí jednou, 24 hodin). Otevřete ho z domácí sítě; kdo se přes něj přihlásí, stane se administrátorem xomtry.",
+          "Nejdřív se z administrace odhlaste; otevřená relace platí až 8 hodin. Pak na serveru spusťte tento blok. Sám najde instalaci, zeptá se na tenant id, client id a secret (secret se nezobrazí), uloží kopii <code>.env</code>, restartuje jen obě dotčené služby a vypíše jednorázový odkaz <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (platí jednou, 24 hodin). Otevřete ho z počítače v <code>ADMIN_CIDR</code>; kdo se přes něj přihlásí, stane se administrátorem xomtry.",
           {"code": "dk_entra"},
-          {"note": "<code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code> do <code>.env</code> nepřidávejte: klíč si xomtra vygeneruje sama a adresu odvodí z <code>XOMTRA_PUBLIC_HOST</code>."}
+          {"note": "<code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code> do <code>.env</code> nepřidávejte: klíč si xomtra vygeneruje sama a adresu odvodí z <code>XOMTRA_PUBLIC_HOST</code>. Řádek <code>XOMTRA_HA_URL</code> po přepnutí už není potřeba a můžete ho smazat."}
         ]
       },
       {
@@ -307,7 +307,7 @@
         "b": [
           "Vraťte režim a restartujte; ostatní hodnoty v <code>.env</code> mohou zůstat:",
           {"code": "net_back"},
-          "Pak odeberte konektor v claude.ai, přesměrování portu a pokud je už nepotřebujete, i DNS záznam a token v Cloudflare. Claude Desktop a Claude Code se zase připojují osobními tokeny."
+          "Pak odeberte konektor v claude.ai, přesměrování portu a pokud je už nepotřebujete, i DNS záznam a token v Cloudflare. Claude Desktop a Claude Code se zase připojují osobními tokeny. S Entra ID potřebuje aplikace pro přihlášení do administrace i redirect URI lokální adresy, viz návod <a href=\"{docker}\">Docker Compose</a>."
         ]
       }
     ]
