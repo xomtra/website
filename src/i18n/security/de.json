@@ -115,6 +115,23 @@
       ]
     },
     {
+      "id": "process",
+      "h": "Von KI entwickelt, von Menschen entschieden",
+      "b": [
+        "Den Großteil von Code, Tests und Dokumentation von xomtra schreibt KI (Claude). Der Projektinhaber entscheidet über den Entwurf, genehmigt und übernimmt jede Änderung und veröffentlicht als Einziger neue Versionen. Außerdem gilt:",
+        {
+          "ul": [
+            "Jede Änderung an xomtra prüft eine andere KI-Sitzung als die, die sie geschrieben hat.",
+            "Bei sicherheitsrelevanten Änderungen schreibt eine weitere Sitzung Negativtests, und der Inhaber arbeitet vor der Übernahme eine Sicherheits-Checkliste durch."
+          ]
+        },
+        "Diese Arbeitsweise beschreiben wir offen in der <a href=\"https://github.com/xomtra/prcat\">PRCAT-Methodik ↗</a> (CC BY 4.0). Sie nennt auch ihre eigenen Schwächen, zum Beispiel dass Autor und Prüfer aus derselben Modellfamilie stammen.",
+        {
+          "note": "Unabhängige Prüfungen und Tests verringern das Fehlerrisiko. Ein Sicherheitsaudit ersetzen sie nicht."
+        }
+      ]
+    },
+    {
       "id": "data",
       "h": "Deine Daten und deine KI",
       "b": [

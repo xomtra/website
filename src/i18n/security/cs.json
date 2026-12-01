@@ -115,6 +115,23 @@
       ]
     },
     {
+      "id": "process",
+      "h": "Vyvíjí AI, rozhodují lidé",
+      "b": [
+        "Většinu kódu, testů a dokumentace xomtry píše AI (Claude). Vlastník projektu rozhoduje o návrhu, schvaluje a začleňuje každou změnu a jako jediný vydává nové verze. Navíc:",
+        {
+          "ul": [
+            "každou změnu xomtry reviduje jiná relace AI než ta, která ji napsala,",
+            "u změn týkajících se bezpečnosti píše negativní testy další relace a vlastník před začleněním projde bezpečnostní checklist."
+          ]
+        },
+        "Tento postup otevřeně popisujeme v <a href=\"https://github.com/xomtra/prcat\">metodice PRCAT ↗</a> (CC BY 4.0). Uvádí i své slabiny, například že autor i revidenti pocházejí ze stejné rodiny modelů.",
+        {
+          "note": "Nezávislá revize a testy snižují riziko chyb. Bezpečnostní audit ale nenahrazují."
+        }
+      ]
+    },
+    {
       "id": "data",
       "h": "Vaše data a vaše AI",
       "b": [
