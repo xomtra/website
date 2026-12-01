@@ -3,7 +3,7 @@
   "nav": "Examples",
   "title": "Example answers",
   "desc": "Real answers of Claude with xomtra: the question and a screenshot of the result, from an ordinary home running Home Assistant.",
-  "lead": "What Claude answers when it can reach years of your Home Assistant history. Always the question and the real result.",
+  "lead": "What a language model answers through the xomtra MCP server, with years of your Home Assistant history at hand. Always the question and the real result.",
   "disc": "<b>Real answers, not rewritten.</b> xomtra supplies the data and findings; the model writes the conclusion and draws the charts, and it can be wrong.",
   "topics": {
    "weekly": "Weekly summary",
@@ -35,7 +35,7 @@
   "nav": "Beispiele",
   "title": "Beispielantworten",
   "desc": "Echte Antworten von Claude mit xomtra: die Frage und ein Screenshot des Ergebnisses, aus einem ganz normalen Zuhause mit Home Assistant.",
-  "lead": "Was Claude antwortet, wenn es auf Jahre deiner Home-Assistant-Historie zugreifen kann. Immer die Frage und das echte Ergebnis.",
+  "lead": "Was ein Sprachmodell über den MCP-Server von xomtra antwortet, wenn es Jahre deiner Home-Assistant-Historie zur Hand hat. Immer die Frage und das echte Ergebnis.",
   "disc": "<b>Echte Antworten, nicht umgeschrieben.</b> xomtra liefert die Daten und Befunde, die Schlussfolgerung und die Diagramme erstellt das Modell, und es kann sich irren.",
   "topics": {
    "weekly": "Wochenübersicht",
@@ -67,7 +67,7 @@
   "nav": "Ukázky",
   "title": "Ukázky odpovědí",
   "desc": "Skutečné odpovědi, které Claude dává s xomtrou: dotaz a screenshot výsledku z běžné domácnosti s Home Assistantem.",
-  "lead": "Co odpoví Claude, když může sáhnout do let historie vašeho Home Assistantu. Vždy dotaz a skutečný výsledek.",
+  "lead": "Co odpoví jazykový model přes MCP server xomtry, když má po ruce roky historie vašeho Home Assistantu. Vždy dotaz a skutečný výsledek.",
   "disc": "<b>Skutečné odpovědi, nepřepsané.</b> xomtra dodává data a nálezy, závěr a grafy dělá model, a ten se může mýlit.",
   "topics": {
    "weekly": "Týdenní přehled",
@@ -99,7 +99,7 @@
   "nav": "Przykłady",
   "title": "Przykładowe odpowiedzi",
   "desc": "Prawdziwe odpowiedzi Claude z xomtrą: pytanie i zrzut ekranu wyniku, ze zwykłego domu z Home Assistantem.",
-  "lead": "Co odpowiada Claude, gdy może sięgnąć do lat historii Twojego Home Assistanta. Zawsze pytanie i prawdziwy wynik.",
+  "lead": "Co odpowiada model językowy przez serwer MCP xomtry, gdy ma pod ręką lata historii Twojego Home Assistanta. Zawsze pytanie i prawdziwy wynik.",
   "disc": "<b>Prawdziwe odpowiedzi, bez przeróbek.</b> xomtra dostarcza dane i wnioski z analiz, odpowiedź i wykresy przygotowuje model, a ten może się mylić.",
   "topics": {
    "weekly": "Podsumowanie tygodnia",
@@ -131,7 +131,7 @@
   "nav": "Voorbeelden",
   "title": "Voorbeeldantwoorden",
   "desc": "Echte antwoorden van Claude met xomtra: de vraag en een screenshot van het resultaat, uit een gewoon huis met Home Assistant.",
-  "lead": "Wat Claude antwoordt als het jaren van je Home Assistant-geschiedenis kan raadplegen. Altijd de vraag en het echte resultaat.",
+  "lead": "Wat een taalmodel antwoordt via de MCP-server van xomtra, met jaren van je Home Assistant-geschiedenis binnen handbereik. Altijd de vraag en het echte resultaat.",
   "disc": "<b>Echte antwoorden, niet herschreven.</b> xomtra levert de data en bevindingen, het model formuleert de conclusie en tekent de grafieken, en dat kan zich vergissen.",
   "topics": {
    "weekly": "Weekoverzicht",
