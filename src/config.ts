@@ -32,3 +32,5 @@ export const betaPath = (l: Lang) => `${pathFor(l)}beta/`;
 export const blogPath = (l: Lang) => `${pathFor(l)}blog/`;
 export const postPath = (l: Lang, id: string) => `${blogPath(l)}${id}/`;
 export const LANG_NAMES: Record<Lang, string> = { en: "English", de: "Deutsch", cs: "Čeština", pl: "Polski", nl: "Nederlands" };
+// Examples (real answers of Claude with xomtra): /examples/ in English, /<lang>/examples/ otherwise.
+export const examplesPath = (l: Lang) => `${pathFor(l)}examples/`;

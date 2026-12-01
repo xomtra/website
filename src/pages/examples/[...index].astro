@@ -1,0 +1,10 @@
+---
+// /examples/ exists only once there is a published example (like the blog link in the menu).
+import ExamplesPage from "../../components/ExamplesPage.astro";
+import { allExamples } from "../../lib/examples";
+
+export async function getStaticPaths() {
+  return (await allExamples()).length ? [{ params: { index: undefined } }] : [];
+}
+---
+<ExamplesPage lang="en" />

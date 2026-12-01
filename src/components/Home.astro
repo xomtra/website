@@ -1,6 +1,8 @@
 ---
-import { LAUNCHED, betaPath, guidePath, methodPath, type Lang } from "../config";
-import { T, LEG, FLOW, G, M } from "../i18n";
+import { LAUNCHED, betaPath, examplesPath, guidePath, methodPath, type Lang } from "../config";
+import { T, LEG, FLOW, G, M, EX } from "../i18n";
+import ExampleCard from "./ExampleCard.astro";
+import { allExamples, HOME_MIN } from "../lib/examples";
 import Flow from "./Flow.astro";
 import MyHaBadge from "./MyHaBadge.astro";
 import Editions from "./Editions.astro";
@@ -11,6 +13,9 @@ const t = T[lang];
 // Install cards in the order of strings.json "inst": guide page, or null = coming soon.
 const GUIDE = ["home-assistant", "docker"];
 const ui = G[lang].ui;
+// Real examples replace the list of typical questions once there are enough of them.
+const examples = await allExamples();
+const showEx = examples.length >= HOME_MIN;
 const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 250,20 275,13 300,15";
 ---
 <div class="hero" id="top">
@@ -55,10 +60,19 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
   <p class="more"><a href={methodPath(lang)}>{M[lang].more} →</a></p>
 </div></section>
 
+{showEx ? (
+<section id={`examples-${lang}`}><div class="wrap">
+  <p class="kick">{EX[lang].home_kick}</p>
+  <h2>{EX[lang].home_h}</h2><p class="sub">{EX[lang].home_s}</p>
+  <div class="xcards">{examples.slice(0, 3).map((ex) => <ExampleCard lang={lang} ex={ex} />)}</div>
+  <p class="more"><a href={examplesPath(lang)}>{EX[lang].more} →</a></p>
+</div></section>
+) : (
 <section><div class="wrap">
   <h2>{t.qs_h}</h2><div style="height:20px"></div>
   <ul class="qs">{t.qs.map((q) => <li>{q}</li>)}</ul>
 </div></section>
+)}
 
 <section id={`install-${lang}`}><div class="wrap">
   <h2>{t.in_h}</h2><p class="sub">{LAUNCHED ? t.in_s : t.pre_inst}</p>

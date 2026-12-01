@@ -1,10 +1,11 @@
 import type { APIRoute } from "astro";
-import { LANGS, SITE, pathFor, guidePath, methodPath, securityPath, betaPath, blogPath, postPath, type Lang } from "../config";
+import { LANGS, SITE, pathFor, guidePath, methodPath, securityPath, betaPath, blogPath, postPath, examplesPath, type Lang } from "../config";
 import { GUIDES } from "../i18n";
 import { allPosts } from "../lib/blog";
+import { allExamples } from "../lib/examples";
 
 // Home page, the method, security and beta pages and every installation guide, each with its language versions;
-// once the blog has a published post, also the blog index and every post in the languages it was written in.
+// the examples page once it has an example; once the blog has a published post, also the blog index and every post in the languages it was written in.
 const pages: ((l: Lang) => string)[] = [pathFor, methodPath, securityPath, betaPath, ...GUIDES.map((g) => (l: Lang) => guidePath(l, g))];
 
 const entry = (path: (l: Lang) => string, langs: readonly Lang[]) => {
@@ -15,8 +16,9 @@ const entry = (path: (l: Lang) => string, langs: readonly Lang[]) => {
 
 export const GET: APIRoute = async () => {
   const posts = await allPosts();
+  const hasExamples = (await allExamples()).length > 0;
   const slugs = [...new Set(posts.map((p) => p.slug))];
-  const body = [...pages, ...(posts.length ? [blogPath] : [])].map((path) => entry(path, LANGS)).join("")
+  const body = [...pages, ...(hasExamples ? [examplesPath] : []), ...(posts.length ? [blogPath] : [])].map((path) => entry(path, LANGS)).join("")
     + slugs.map((slug) => {
       const versions = posts.filter((p) => p.slug === slug);
       const langs = LANGS.filter((l) => versions.some((p) => p.lang === l));
