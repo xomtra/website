@@ -10,11 +10,11 @@ taken: 2026-12-01
 order: 30
 draft: false
 question:
-  en: Chart Tesla Wall Connector charging power (kW) and grid voltage (V) for last two days. Three aligned panels, charging power, voltage vs the EN 50160 band (207–253 V), and voltage zoomed to 220–242 V. Shade the hours when the Tesla is charging.
-  de: Zeichne die Ladeleistung des Tesla Wall Connector (kW) und die Netzspannung (V) der letzten zwei Tage. Drei ausgerichtete Diagramme, Ladeleistung, Spannung im Vergleich zum Band nach EN 50160 (207–253 V) und Spannung vergrößert auf 220–242 V. Markiere die Stunden, in denen der Tesla lädt.
-  cs: Vykresli nabíjecí výkon Tesla Wall Connectoru (kW) a napětí sítě (V) za poslední dva dny. Tři zarovnané grafy, nabíjecí výkon, napětí proti pásmu EN 50160 (207–253 V) a napětí přiblížené na 220–242 V. Vystínuj hodiny, kdy se Tesla nabíjí.
-  pl: Narysuj moc ładowania Tesla Wall Connector (kW) i napięcie sieci (V) z ostatnich dwóch dni. Trzy wyrównane wykresy, moc ładowania, napięcie na tle pasma EN 50160 (207–253 V) i napięcie w powiększeniu 220–242 V. Zacieniuj godziny, w których Tesla się ładuje.
-  nl: Teken het laadvermogen van de Tesla Wall Connector (kW) en de netspanning (V) van de afgelopen twee dagen. Drie uitgelijnde panelen, laadvermogen, spanning tegenover de EN 50160-band (207–253 V) en spanning ingezoomd op 220–242 V. Arceer de uren waarin de Tesla laadt.
+  en: Chart the car wallbox charging power (kW) and grid voltage (V) for last two days. Three aligned panels, charging power, voltage vs the EN 50160 band (207–253 V), and voltage zoomed to 220–242 V. Shade the hours when the car is charging.
+  de: Zeichne die Ladeleistung der Wallbox des Autos (kW) und die Netzspannung (V) der letzten zwei Tage. Drei ausgerichtete Diagramme, Ladeleistung, Spannung im Vergleich zum Band nach EN 50160 (207–253 V) und Spannung vergrößert auf 220–242 V. Markiere die Stunden, in denen das Auto lädt.
+  cs: Vykresli nabíjecí výkon wallboxu auta (kW) a napětí sítě (V) za poslední dva dny. Tři zarovnané grafy, nabíjecí výkon, napětí proti pásmu EN 50160 (207–253 V) a napětí přiblížené na 220–242 V. Vystínuj hodiny, kdy se auto nabíjí.
+  pl: Narysuj moc ładowania wallboxa samochodu (kW) i napięcie sieci (V) z ostatnich dwóch dni. Trzy wyrównane wykresy, moc ładowania, napięcie na tle pasma EN 50160 (207–253 V) i napięcie w powiększeniu 220–242 V. Zacieniuj godziny, w których samochód się ładuje.
+  nl: Teken het laadvermogen van de wallbox van de auto (kW) en de netspanning (V) van de afgelopen twee dagen. Drie uitgelijnde panelen, laadvermogen, spanning tegenover de EN 50160-band (207–253 V) en spanning ingezoomd op 220–242 V. Arceer de uren waarin de auto laadt.
 comment:
   en: xomtra returned the history of the wallbox power and the grid voltage. Claude drew the three panels and added the EN 50160 limits. While the car charges at about 11 kW the voltage drops by roughly 10 V, but it stays well inside the permitted band.
   de: xomtra hat den Verlauf der Wallbox-Leistung und der Netzspannung geliefert. Claude hat die drei Diagramme gezeichnet und die Grenzen nach EN 50160 eingetragen. Lädt das Auto mit etwa 11 kW, sinkt die Spannung um rund 10 V, bleibt aber deutlich im zulässigen Band.
