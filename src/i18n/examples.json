@@ -5,7 +5,6 @@
   "desc": "Real answers of Claude with xomtra: the question and a screenshot of the result, from an ordinary home running Home Assistant.",
   "lead": "What Claude answers when it can reach years of your Home Assistant history. Always the question and the real result.",
   "disc": "<b>Real answers, not rewritten.</b> xomtra supplies the data and findings; the model writes the conclusion and draws the charts, and it can be wrong.",
-  "all": "All",
   "topics": {
    "weekly": "Weekly summary",
    "energy": "Energy",
@@ -37,7 +36,6 @@
   "desc": "Echte Antworten von Claude mit xomtra: die Frage und ein Screenshot des Ergebnisses, aus einem ganz normalen Zuhause mit Home Assistant.",
   "lead": "Was Claude antwortet, wenn es auf Jahre deiner Home-Assistant-Historie zugreifen kann. Immer die Frage und das echte Ergebnis.",
   "disc": "<b>Echte Antworten, nicht umgeschrieben.</b> xomtra liefert die Daten und Befunde, die Schlussfolgerung und die Diagramme erstellt das Modell, und es kann sich irren.",
-  "all": "Alle",
   "topics": {
    "weekly": "Wochenübersicht",
    "energy": "Energie",
@@ -66,10 +64,9 @@
  "cs": {
   "nav": "Ukázky",
   "title": "Ukázky odpovědí",
-  "desc": "Skutečné odpovědi Clauda s xomtrou: dotaz a screenshot výsledku z běžné domácnosti s Home Assistantem.",
+  "desc": "Skutečné odpovědi, které Claude dává s xomtrou: dotaz a screenshot výsledku z běžné domácnosti s Home Assistantem.",
   "lead": "Co odpoví Claude, když může sáhnout do let historie vašeho Home Assistantu. Vždy dotaz a skutečný výsledek.",
   "disc": "<b>Skutečné odpovědi, nepřepsané.</b> xomtra dodává data a nálezy, závěr a grafy dělá model, a ten se může mýlit.",
-  "all": "Vše",
   "topics": {
    "weekly": "Týdenní přehled",
    "energy": "Energie",
@@ -78,7 +75,7 @@
    "history": "Historie dat"
   },
   "you": "Dotaz",
-  "comment": "Co se stalo",
+  "comment": "Jak odpověď vznikla",
   "m_client": "Klient",
   "m_tools": "Nástroje xomtry",
   "m_taken": "Pořízeno",
@@ -92,7 +89,7 @@
   },
   "home_kick": "Skutečné odpovědi",
   "home_h": "Na co se lidé ptají a co dostanou",
-  "home_s": "Screenshoty z běžné domácnosti: dotaz a odpověď Clauda s xomtrou, nic přepsaného.",
+  "home_s": "Screenshoty z běžné domácnosti: dotaz a odpověď, kterou Claude dal s xomtrou, nic přepsaného.",
   "more": "Všechny ukázky"
  },
  "pl": {
@@ -101,7 +98,6 @@
   "desc": "Prawdziwe odpowiedzi Claude z xomtrą: pytanie i zrzut ekranu wyniku, ze zwykłego domu z Home Assistantem.",
   "lead": "Co odpowiada Claude, gdy może sięgnąć do lat historii Twojego Home Assistanta. Zawsze pytanie i prawdziwy wynik.",
   "disc": "<b>Prawdziwe odpowiedzi, bez przeróbek.</b> xomtra dostarcza dane i wnioski z analiz, odpowiedź i wykresy przygotowuje model, a ten może się mylić.",
-  "all": "Wszystkie",
   "topics": {
    "weekly": "Podsumowanie tygodnia",
    "energy": "Energia",
@@ -133,7 +129,6 @@
   "desc": "Echte antwoorden van Claude met xomtra: de vraag en een screenshot van het resultaat, uit een gewoon huis met Home Assistant.",
   "lead": "Wat Claude antwoordt als het jaren van je Home Assistant-geschiedenis kan raadplegen. Altijd de vraag en het echte resultaat.",
   "disc": "<b>Echte antwoorden, niet herschreven.</b> xomtra levert de data en bevindingen, het model formuleert de conclusie en tekent de grafieken, en dat kan zich vergissen.",
-  "all": "Alle",
   "topics": {
    "weekly": "Weekoverzicht",
    "energy": "Energie",

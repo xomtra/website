@@ -24,6 +24,6 @@ comment:
 alt:
   en: Heatmap by Claude with three rows (living room, technical room, upstairs hallway) and 24 hourly cells, coloured by temperature from 21 to 26 °C, with the number of motion detections in each cell and a note on missing data.
   de: Heatmap von Claude mit drei Zeilen (Wohnzimmer, Technikraum, Flur oben) und 24 Stundenzellen, nach Temperatur von 21 bis 26 °C eingefärbt, mit der Zahl der Bewegungserkennungen in jeder Zelle und einem Hinweis auf fehlende Daten.
-  cs: Heatmapa od Clauda se třemi řádky (obývák, technická místnost, chodba v patře) a 24 hodinovými buňkami, obarvenými podle teploty od 21 do 26 °C, s počtem detekcí pohybu v každé buňce a poznámkou o chybějících datech.
+  cs: Heatmapa, kterou nakreslil Claude, se třemi řádky (obývák, technická místnost, chodba v patře) a 24 hodinovými buňkami, obarvenými podle teploty od 21 do 26 °C, s počtem detekcí pohybu v každé buňce a poznámkou o chybějících datech.
   pl: Mapa cieplna od Claude z trzema wierszami (salon, pomieszczenie techniczne, korytarz na piętrze) i 24 komórkami godzinowymi, pokolorowanymi według temperatury od 21 do 26 °C, z liczbą wykryć ruchu w każdej komórce i uwagą o brakujących danych.
   nl: Heatmap van Claude met drie rijen (woonkamer, technische ruimte, gang boven) en 24 uurcellen, gekleurd naar temperatuur van 21 tot 26 °C, met het aantal bewegingsdetecties in elke cel en een opmerking over ontbrekende data.

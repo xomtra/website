@@ -11,7 +11,7 @@ The page /examples/ and the link in the menu appear with the first published exa
 the home page shows three examples instead of "Questions people ask" once there are three.
 
 ```yaml
-image: /media/examples/weekly-summary.webp   # WebP, 1600 px wide
+image: /media/examples/weekly-summary.webp   # WebP, up to 1600 px wide
 width: 1600
 height: 1000
 image_by_lang: { en: /media/examples/weekly-summary-en.webp }   # optional, same size
