@@ -23,7 +23,7 @@
             "<b>SSD, mindestens 4 GB RAM und 20 GB freier Speicher.</b> Home Assistant Green (32 GB eMMC) und SD-Karten werden nicht unterstützt.",
             "<b>64-Bit-System:</b> amd64 (Intel, AMD) oder aarch64 (zum Beispiel Raspberry Pi 5 mit SSD)."
           ]},
-          {"note": "Wollen Sie den Zustandsverlauf länger als ein Jahr behalten oder den ganzen Verlauf sichern? Betreiben Sie xomtra auf einer eigenen Maschine mit <a href=\"{docker}\">Docker Compose</a>."}
+          {"note": "Möchten Sie den Zustandsverlauf länger als ein Jahr behalten oder den ganzen Verlauf sichern? Betreiben Sie xomtra auf einer eigenen Maschine mit <a href=\"{docker}\">Docker Compose</a>."}
         ]
       },
       {
@@ -38,7 +38,7 @@
         "h": "Add-on installieren und starten",
         "b": [
           "Laden Sie den Store neu, öffnen Sie <b>xomtra</b> und wählen Sie <b>Installieren</b>. Der Supervisor lädt das signierte Image für Ihr System. Lassen Sie <b>Beim Booten starten</b> und <b>Watchdog</b> an.",
-          "Vor dem Start können Sie im Tab <b>Konfiguration</b> <code>mcp_url</code> setzen: die Adresse, unter der MCP-Clients xomtra erreichen (Port 8000 Ihres Home Assistant Hosts). Sie steht bei jedem neuen Token, zum Beispiel:",
+          "Vor dem Start können Sie im Tab <b>Konfiguration</b> <code>mcp_url</code> setzen: die Adresse, unter der MCP-Clients xomtra erreichen (Port 8000 Ihres Home Assistant Hosts). Diese Adresse steht bei jedem neuen Token, zum Beispiel:",
           {"code": "ha_mcpurl"},
           "Die Einstellung ist optional: Ohne sie nimmt die Admin-Seite den Host, unter dem Sie Home Assistant geöffnet haben. Wählen Sie dann <b>Starten</b>.",
           "Der erste Start legt die Datenbank und alle internen Schlüssel im Datenordner des Add-ons an; das dauert etwa eine Minute. Niemand muss ein Passwort eintippen. Danach lädt xomtra im Hintergrund den Verlauf, den Home Assistant noch hat."
@@ -50,7 +50,7 @@
           "Öffnen Sie <b>xomtra</b> in der Seitenleiste (nur Home Assistant Administratoren sehen es) und gehen Sie zu <b>MCP-Tokens</b>. Geben Sie Gerät oder App und Ablauf an und wählen Sie die Rolle:",
           {"ul": [
             "<code>xomtra.Reader</code> liest Verlauf und Befunde, ohne Anwesenheit, Standorte, Kameras und Schlösser. Richtig für die meisten Geräte und vorausgewählt. Was genau verborgen bleibt, legen Sie auf der Seite <b>Für Reader verborgen</b> fest.",
-            "<code>xomtra.Admin</code> ist Ihre eigene Rolle: Sie sieht alle Entitäten, auch diese, und die Änderungen des Katalogs. Nutzen Sie sie nur auf Ihrem eigenen Gerät."
+            "<code>xomtra.Admin</code> ist Ihre eigene Rolle. Diese Rolle sieht alle Entitäten, auch diese, und die Änderungen des Katalogs. Nutzen Sie sie nur auf Ihrem eigenen Gerät."
           ]},
           "Der Token (<code>xmt_…</code>) wird <b>nur einmal</b> angezeigt. Er gehört Ihnen: Wie ein langlebiger Token in Home Assistant hat er Ihre Rolle in xomtra und funktioniert nicht mehr, wenn Sie den Zugriff verlieren. Stellen Sie einen pro Gerät aus: So können Sie einen widerrufen, ohne die anderen, und das Audit zeigt, welches Gerät was gefragt hat."
         ]
@@ -62,7 +62,7 @@
           "<b>Claude Code:</b>",
           {"code": "ha_claude_code"},
           "Jeder andere MCP-Client mit Streamable HTTP und <code>Authorization</code>-Header sollte genauso funktionieren (noch nicht getestet). Dann stellen Sie Ihre erste Frage, zum Beispiel „Welche Sensoren melden sich diese Woche nicht mehr?“",
-          {"note": "Claude im Web und in den Handy-Apps verbindet sich von den Servern von Anthropic und erreicht Ihr Heimnetz nicht. Nehmen Sie Claude Desktop oder Claude Code auf einem Computer zu Hause oder per VPN verbunden."}
+          {"note": "Claude im Web und in den Handy-Apps verbindet sich von den Servern von Anthropic und erreicht Ihr Heimnetz nicht. Verwenden Sie Claude Desktop oder Claude Code auf einem Computer zu Hause oder per VPN verbunden."}
         ]
       },
       {
@@ -84,7 +84,7 @@
     "name": "Docker Compose",
     "title": "xomtra mit Docker Compose installieren",
     "desc": "Schritt-für-Schritt-Installation von xomtra auf Ihrem Linux-Server mit Docker Compose: geprüftes Release, Start mit einem Befehl, Home Assistant im Browser verbinden, erster Token, Claude verbinden, Upgrades und Deinstallation.",
-    "lead": "Für Home Assistant Container oder Core, oder wenn Sie xomtra auf einem eigenen Linux-Server wollen. xomtra liest Home Assistant über Ihr Netz; Claude Desktop und Claude Code verbinden sich mit persönlichen Tokens, nur aus Ihrem LAN.",
+    "lead": "Für Home Assistant Container oder Core, oder wenn Sie xomtra auf einem eigenen Linux-Server möchten. xomtra liest Home Assistant über Ihr Netz; Claude Desktop und Claude Code verbinden sich mit persönlichen Tokens, nur aus Ihrem LAN.",
     "facts": [["Dauer", "etwa 15 Minuten"], ["Voraussetzung", "Linux, Docker mit Compose v2"], ["Zugriff", "LAN, persönliche Tokens"]],
     "steps": [
       {
@@ -92,7 +92,7 @@
         "b": [
           {"ul": [
             "<b>Linux mit Docker Engine und Compose v2</b>, amd64 (Intel, AMD; für arm64 werden die Images noch nicht gebaut). Installieren Sie es nach der <a href=\"https://docs.docker.com/engine/install/\">offiziellen Anleitung</a> und prüfen Sie es mit <code>docker compose version</code>.",
-            "<b>SSD, mindestens 4 GB RAM (8 GB empfohlen) und 20 GB freier Speicher</b> für einen typischen Haushalt; mehr für Jahre an Zustandsverlauf. Die Docker-Installation startet xomtra komplett und ist für einen Rechner mit genug Arbeitsspeicher gedacht, nicht für einen kleinen Server; auf einem kleinen Rechner nehmen Sie das Home-Assistant-Add-on.",
+            "<b>SSD, mindestens 4 GB RAM (8 GB empfohlen) und 20 GB freier Speicher</b> für einen typischen Haushalt; mehr für Jahre an Zustandsverlauf. Die Docker-Installation startet xomtra komplett und ist für einen Rechner mit genug Arbeitsspeicher gedacht, nicht für einen kleinen Server; auf einem kleinen Rechner verwenden Sie das Home-Assistant-Add-on.",
             "<b>curl</b> (git wird nicht gebraucht).",
             "<b>Home Assistant von dieser Maschine erreichbar</b>, meist auf Port 8123 (URL wie <code>http://&lt;adresse&gt;:8123</code>)."
           ]},
@@ -112,7 +112,7 @@
       {
         "h": "Optional: Ein Name statt der Adresse",
         "b": [
-          "Ohne Einstellung nimmt xomtra die LAN-Adresse des Servers; reservieren Sie sie im Router, damit DHCP sie nicht ändert. Wollen Sie xomtra unter einem Namen öffnen, tun Sie das jetzt, bevor Sie den Einrichtungslink öffnen und Clients verbinden. Ersetzen Sie im Block <code>xomtra.home.arpa</code> durch Ihren Namen (die einzige Stelle dieser Anleitung, an der Sie etwas ändern) und führen Sie ihn aus; er startet xomtra neu und gibt einen neuen Einrichtungslink aus. Der Name muss nur auf Ihren eigenen Rechnern zu diesem Server auflösen (zum Beispiel ein DNS-Eintrag im Router); öffentliches DNS ist nicht nötig.",
+          "Ohne Einstellung nimmt xomtra die LAN-Adresse des Servers; reservieren Sie sie im Router, damit DHCP sie nicht ändert. Möchten Sie xomtra unter einem Namen öffnen, erledigen Sie das jetzt, bevor Sie den Einrichtungslink öffnen und Clients verbinden. Ersetzen Sie im Block <code>xomtra.home.arpa</code> durch Ihren Namen (die einzige Stelle dieser Anleitung, an der Sie etwas ändern) und führen Sie ihn aus; er startet xomtra neu und gibt einen neuen Einrichtungslink aus. Der Name muss nur auf Ihren eigenen Rechnern zu diesem Server auflösen (zum Beispiel ein DNS-Eintrag im Router); öffentliches DNS ist nicht nötig.",
           {"code": "dk_host"}
         ]
       },
@@ -135,8 +135,8 @@
         "h": "Token ausstellen und Claude verbinden",
         "b": [
           "Öffnen Sie <code>https://&lt;server&gt;/admin/</code>, melden Sie sich als Home Assistant Administrator an und gehen Sie zu <b>MCP-Tokens</b>. Stellen Sie einen Token pro Gerät aus (<code>xomtra.Reader</code> für die meisten, einen Token mit Ihrer Rolle <code>xomtra.Admin</code> nur auf Ihrem eigenen Gerät); er wird <b>nur einmal</b> angezeigt. Andere Personen im Haushalt können sich mit ihrem eigenen Home-Assistant-Konto anmelden, sobald Sie ihnen auf der Seite <b>Benutzer</b> eine Rolle geben, und auf der Seite <b>Mein Token</b> eigene Tokens ausstellen.",
-          "<b>Claude Desktop:</b> Klicken Sie nach dem Ausstellen des Tokens auf <b>Für Claude Desktop herunterladen</b> (auch auf <b>Clients verbinden</b>), öffnen Sie <code>xomtra.mcpb</code>, fügen Sie den Token ein und installieren Sie. Die Datei ist für Ihren Server gemacht: Adresse und Zertifikat sind eingetragen und die Erweiterung vertraut nur diesem Zertifikat, daher muss nichts in den Computer importiert werden. Der Token ist nicht in der Datei, Claude Desktop speichert ihn als Geheimnis.",
-          "<b>Claude Code</b> muss dem Zertifikat des Servers vertrauen: Anders als der Browser kann es die Warnung nicht übergehen und bricht mit <code>unable to get local issuer certificate</code> ab. Caddy stellt das Zertifikat aus einer eigenen lokalen Zertifizierungsstelle aus. Laden Sie ihr Zertifikat einmal von <code>https://&lt;server&gt;/xomtra-ca.crt</code> und vergleichen Sie den Fingerabdruck mit dem Server:",
+          "<b>Claude Desktop:</b> Klicken Sie nach dem Ausstellen des Tokens auf <b>Für Claude Desktop herunterladen</b> (auch auf <b>Clients verbinden</b>), öffnen Sie <code>xomtra.mcpb</code>, fügen Sie den Token ein und installieren Sie die Erweiterung. Die Datei ist für Ihren Server gemacht: Adresse und Zertifikat sind eingetragen und die Erweiterung vertraut nur diesem Zertifikat, daher muss nichts in den Computer importiert werden. Der Token ist nicht in der Datei, Claude Desktop speichert ihn als Geheimnis.",
+          "<b>Claude Code</b> muss dem Zertifikat des Servers vertrauen: Anders als der Browser kann es die Warnung nicht übergehen und bricht mit <code>unable to get local issuer certificate</code> ab. Caddy stellt das Zertifikat aus einer eigenen lokalen Zertifizierungsstelle aus. Laden Sie deren Zertifikat einmal von <code>https://&lt;server&gt;/xomtra-ca.crt</code> und vergleichen Sie den Fingerabdruck mit dem Server:",
           {"code": "dk_ca"},
           "Auf Ihrem Computer muss die heruntergeladene Datei denselben Fingerabdruck zeigen:",
           {"code": "dk_ca_local"},
@@ -191,7 +191,7 @@
     "name": "Zugriff aus dem Internet",
     "title": "Claude im Web: xomtra aus dem Internet",
     "desc": "Fortgeschritten und optional: eine Docker-Installation von xomtra für Claude im Web und auf dem Handy erreichbar machen, mit eigener Domain, Let's-Encrypt-Zertifikat, den IP-Bereichen von Claude und Anmeldung mit Ihrem Home-Assistant-Konto.",
-    "lead": "Nur wenn Sie Claude im Web und auf dem Handy wollen, auch unterwegs. Die meisten Haushalte brauchen das nicht: Für Claude Desktop und Claude Code reicht die Anleitung Docker Compose mit lokalem Zugriff. Diese Einrichtung ersetzt den lokalen Zugriff auf derselben Installation; beide laufen nicht nebeneinander.",
+    "lead": "Nur wenn Sie Claude im Web und auf dem Handy möchten, auch unterwegs. Die meisten Haushalte brauchen das nicht: Für Claude Desktop und Claude Code reicht die Anleitung Docker Compose mit lokalem Zugriff. Diese Einrichtung ersetzt den lokalen Zugriff auf derselben Installation; beide laufen nicht nebeneinander.",
     "facts": [["Dauer", "etwa 30 Minuten"], ["Voraussetzung", "eigene Domain bei Cloudflare, Port 443"], ["Zugriff", "claude.ai, Anmeldung mit Home Assistant"]],
     "steps": [
       {
@@ -199,7 +199,7 @@
         "b": [
           {"ul": [
             "<b>Immer nur ein Zugriffsmodus.</b> xomtra läuft entweder mit lokalem Zugriff (persönliche Tokens, nur LAN) oder mit Zugriff aus dem Internet (claude.ai, OAuth-Anmeldung). Der MCP-Server prüft Aufrufer auf eine Art und Caddy hat eine Konfiguration, persönliche Tokens werden also nie aus dem Internet angenommen.",
-            "<b>Persönliche Tokens funktionieren nicht mehr.</b> Claude Desktop mit der Erweiterung und Claude Code verlieren die Verbindung; in Claude Desktop nehmen Sie dann den Connector von claude.ai. Ausgestellte Tokens bleiben gespeichert und gelten nach dem Zurückschalten wieder.",
+            "<b>Persönliche Tokens funktionieren nicht mehr.</b> Claude Desktop mit der Erweiterung und Claude Code verlieren die Verbindung; in Claude Desktop verwenden Sie dann den Connector von claude.ai. Ausgestellte Tokens bleiben gespeichert und gelten nach dem Zurückschalten wieder.",
             "<b>Umgeschaltet wird in <code>.env</code></b>, nicht auf der Admin-Seite, danach <code>docker compose up -d --force-recreate</code>. Daten, Einstellungen und die Verbindung zu Home Assistant bleiben."
           ]},
           "Sie brauchen:",

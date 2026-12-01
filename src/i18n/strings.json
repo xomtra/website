@@ -295,7 +295,7 @@
     ],
     [
      "Wie viel Speicher braucht es?",
-     "Das hängt vor allem davon ab, wie viele Zustandsänderungen Home Assistant aufzeichnet. Als Richtwert brauchen Sie für 1000 Entitäten (rund 500.000 Zustandsänderungen am Tag) etwa 6 GB für 90 Tage Zustände und 5 Jahre Stundenstatistiken und etwa 20 GB für jedes Jahr an Zuständen. Ein kleinerer Haushalt mit 300 Entitäten kommt mit einem Drittel aus. Wollen Sie jahrelange Zustandshistorie behalten, betreiben Sie xomtra auf einem eigenen Server oder einer virtuellen Maschine mit Docker Compose."
+     "Das hängt vor allem davon ab, wie viele Zustandsänderungen Home Assistant aufzeichnet. Als Richtwert brauchen Sie für 1000 Entitäten (rund 500.000 Zustandsänderungen am Tag) etwa 6 GB für 90 Tage Zustände und 5 Jahre Stundenstatistiken und etwa 20 GB für jedes Jahr an Zuständen. Ein kleinerer Haushalt mit 300 Entitäten kommt mit einem Drittel aus. Möchten Sie jahrelange Zustandshistorie behalten, betreiben Sie xomtra auf einem eigenen Server oder einer virtuellen Maschine mit Docker Compose."
     ],
     [
      "Gehört xomtra zu Home Assistant?",
