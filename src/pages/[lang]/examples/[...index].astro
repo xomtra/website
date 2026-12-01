@@ -1,0 +1,11 @@
+---
+import ExamplesPage from "../../../components/ExamplesPage.astro";
+import { LANGS, type Lang } from "../../../config";
+import { allExamples } from "../../../lib/examples";
+
+export async function getStaticPaths() {
+  if (!(await allExamples()).length) return [];
+  return LANGS.filter((l) => l !== "en").map((lang) => ({ params: { lang, index: undefined } }));
+}
+---
+<ExamplesPage lang={Astro.params.lang as Lang} />

@@ -282,3 +282,37 @@ figure.mfig.small{margin:8px 0 18px;max-width:640px}
 .prose hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 .prose table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 16px;font-size:14.5px}
 .prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+
+/* Examples: real answers of Claude with xomtra (home cards and /examples/) */
+.xcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.xcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.xq{padding:16px 16px 14px}
+.xcard .who,.xside .who{display:block;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.xbubble{background:var(--raise);border-radius:10px;padding:11px 13px;font-size:15px;line-height:1.45;margin:0}
+.xbubble.big{font-size:18px;padding:16px 18px;line-height:1.4}
+.xshot{display:block;position:relative;background:var(--bg);text-decoration:none}
+.xcard .xshot{border-top:1px solid var(--line)}
+.xcard .xshot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.xshot.framed{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.xshot.framed img{display:block;width:100%;height:auto}
+.xz{position:absolute;right:10px;bottom:10px;font:500 11px/1 var(--mono);background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--muted)}
+.xshot:hover .xz{color:var(--ink);border-color:var(--muted)}
+.xfoot{display:flex;gap:8px;flex-wrap:wrap;margin:auto 0 0;padding:12px 16px 14px;border-top:1px solid var(--line)}
+.xchip{font:500 11px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 8px}
+.xchip.t{color:var(--signal);border-color:color-mix(in srgb,var(--signal) 40%,transparent)}
+.xdisc{border-left:2px solid var(--signal);padding:12px 16px;background:var(--surface);border-radius:0 8px 8px 0;color:var(--muted);font-size:15px;max-width:52em;margin:0 0 28px}
+.xdisc b{color:var(--ink);font-weight:500}
+.xtopics{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.xtopics a{font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--muted);text-decoration:none}
+.xtopics a:hover{color:var(--ink);border-color:var(--muted)}
+.xgroup{padding-top:28px;scroll-margin-top:80px}
+.xgroup>h2{font-size:clamp(22px,2.8vw,28px);margin:0 0 4px}
+.xex{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px;padding-block:28px;border-bottom:1px solid var(--line);align-items:start}
+.xside{min-width:0}
+.xorig{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin:10px 0 0}
+.xside h3{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:22px 0 8px}
+.xc{margin:0;color:var(--muted);font-size:15.5px}
+.xmeta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:18px 0 0}
+.xmeta dt{font:500 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.xmeta dd{margin:0;font:400 13px/1.9 var(--mono);overflow-wrap:anywhere}
+@media (max-width:900px){.xcards{grid-template-columns:1fr}.xex{grid-template-columns:1fr;gap:18px}}

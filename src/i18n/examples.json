@@ -1,0 +1,162 @@
+{
+ "en": {
+  "nav": "Examples",
+  "title": "Example answers",
+  "desc": "Real answers of Claude with xomtra: the question and a screenshot of the result, from an ordinary home running Home Assistant.",
+  "lead": "What Claude answers when it can reach years of your Home Assistant history. Always the question and the real result.",
+  "disc": "<b>Real answers, not rewritten.</b> We only covered device names, rooms, addresses and similar personal details. xomtra supplies the data and findings; the model writes the conclusion, and it can be wrong.",
+  "all": "All",
+  "topics": {
+   "weekly": "Weekly summary",
+   "energy": "Energy",
+   "relations": "Relations",
+   "anomalies": "Anomalies",
+   "history": "Data history"
+  },
+  "you": "Question",
+  "comment": "What happened",
+  "m_client": "Client",
+  "m_tools": "xomtra tools",
+  "m_taken": "Taken",
+  "zoom": "Full size",
+  "orig": {
+   "en": "Original question in English",
+   "de": "Original question in German",
+   "cs": "Original question in Czech",
+   "pl": "Original question in Polish",
+   "nl": "Original question in Dutch"
+  },
+  "home_kick": "Real answers",
+  "home_h": "Questions people ask, and what they get back",
+  "home_s": "Screenshots from an ordinary home: the question and Claude's answer with xomtra. Personal details are covered.",
+  "more": "All examples"
+ },
+ "de": {
+  "nav": "Beispiele",
+  "title": "Beispielantworten",
+  "desc": "Echte Antworten von Claude mit xomtra: die Frage und ein Screenshot des Ergebnisses, aus einem ganz normalen Zuhause mit Home Assistant.",
+  "lead": "Was Claude antwortet, wenn es auf Jahre deiner Home-Assistant-Historie zugreifen kann. Immer die Frage und das echte Ergebnis.",
+  "disc": "<b>Echte Antworten, nicht umgeschrieben.</b> Abgedeckt haben wir nur Gerätenamen, Räume, Adressen und ähnliche persönliche Angaben. xomtra liefert die Daten und Befunde, die Schlussfolgerung formuliert das Modell, und es kann sich irren.",
+  "all": "Alle",
+  "topics": {
+   "weekly": "Wochenübersicht",
+   "energy": "Energie",
+   "relations": "Zusammenhänge",
+   "anomalies": "Anomalien",
+   "history": "Datenhistorie"
+  },
+  "you": "Frage",
+  "comment": "Was passiert ist",
+  "m_client": "Client",
+  "m_tools": "xomtra-Werkzeuge",
+  "m_taken": "Aufgenommen",
+  "zoom": "Volle Größe",
+  "orig": {
+   "en": "Originalfrage auf Englisch",
+   "de": "Originalfrage auf Deutsch",
+   "cs": "Originalfrage auf Tschechisch",
+   "pl": "Originalfrage auf Polnisch",
+   "nl": "Originalfrage auf Niederländisch"
+  },
+  "home_kick": "Echte Antworten",
+  "home_h": "Was Leute fragen und was sie zurückbekommen",
+  "home_s": "Screenshots aus einem ganz normalen Zuhause: die Frage und die Antwort von Claude mit xomtra. Persönliche Angaben sind abgedeckt.",
+  "more": "Alle Beispiele"
+ },
+ "cs": {
+  "nav": "Ukázky",
+  "title": "Ukázky odpovědí",
+  "desc": "Skutečné odpovědi Clauda s xomtrou: dotaz a screenshot výsledku z běžné domácnosti s Home Assistantem.",
+  "lead": "Co odpoví Claude, když může sáhnout do let historie vašeho Home Assistantu. Vždy dotaz a skutečný výsledek.",
+  "disc": "<b>Skutečné odpovědi, nepřepsané.</b> Zakryli jsme jen názvy zařízení, místností, adresy a podobné osobní údaje. xomtra dodává data a nálezy, závěr formuluje model, a ten se může mýlit.",
+  "all": "Vše",
+  "topics": {
+   "weekly": "Týdenní přehled",
+   "energy": "Energie",
+   "relations": "Souvislosti",
+   "anomalies": "Anomálie",
+   "history": "Historie dat"
+  },
+  "you": "Dotaz",
+  "comment": "Co se stalo",
+  "m_client": "Klient",
+  "m_tools": "Nástroje xomtry",
+  "m_taken": "Pořízeno",
+  "zoom": "Plná velikost",
+  "orig": {
+   "en": "Původní dotaz v angličtině",
+   "de": "Původní dotaz v němčině",
+   "cs": "Původní dotaz v češtině",
+   "pl": "Původní dotaz v polštině",
+   "nl": "Původní dotaz v nizozemštině"
+  },
+  "home_kick": "Skutečné odpovědi",
+  "home_h": "Na co se lidé ptají a co dostanou",
+  "home_s": "Screenshoty z běžné domácnosti: dotaz a odpověď Clauda s xomtrou. Osobní údaje jsou zakryté.",
+  "more": "Všechny ukázky"
+ },
+ "pl": {
+  "nav": "Przykłady",
+  "title": "Przykładowe odpowiedzi",
+  "desc": "Prawdziwe odpowiedzi Claude z xomtrą: pytanie i zrzut ekranu wyniku, ze zwykłego domu z Home Assistantem.",
+  "lead": "Co odpowiada Claude, gdy może sięgnąć do lat historii Twojego Home Assistanta. Zawsze pytanie i prawdziwy wynik.",
+  "disc": "<b>Prawdziwe odpowiedzi, bez przeróbek.</b> Zakryliśmy tylko nazwy urządzeń, pomieszczeń, adresy i podobne dane osobowe. xomtra dostarcza dane i wnioski z analiz, ostateczną odpowiedź formułuje model, a ten może się mylić.",
+  "all": "Wszystkie",
+  "topics": {
+   "weekly": "Podsumowanie tygodnia",
+   "energy": "Energia",
+   "relations": "Zależności",
+   "anomalies": "Anomalie",
+   "history": "Historia danych"
+  },
+  "you": "Pytanie",
+  "comment": "Co się stało",
+  "m_client": "Klient",
+  "m_tools": "Narzędzia xomtry",
+  "m_taken": "Wykonano",
+  "zoom": "Pełny rozmiar",
+  "orig": {
+   "en": "Oryginalne pytanie po angielsku",
+   "de": "Oryginalne pytanie po niemiecku",
+   "cs": "Oryginalne pytanie po czesku",
+   "pl": "Oryginalne pytanie po polsku",
+   "nl": "Oryginalne pytanie po niderlandzku"
+  },
+  "home_kick": "Prawdziwe odpowiedzi",
+  "home_h": "O co pytają użytkownicy i co dostają w odpowiedzi",
+  "home_s": "Zrzuty ekranu ze zwykłego domu: pytanie i odpowiedź Claude z xomtrą. Dane osobowe są zakryte.",
+  "more": "Wszystkie przykłady"
+ },
+ "nl": {
+  "nav": "Voorbeelden",
+  "title": "Voorbeeldantwoorden",
+  "desc": "Echte antwoorden van Claude met xomtra: de vraag en een screenshot van het resultaat, uit een gewoon huis met Home Assistant.",
+  "lead": "Wat Claude antwoordt als het jaren van je Home Assistant-geschiedenis kan raadplegen. Altijd de vraag en het echte resultaat.",
+  "disc": "<b>Echte antwoorden, niet herschreven.</b> We hebben alleen apparaatnamen, kamers, adressen en vergelijkbare persoonlijke gegevens afgedekt. xomtra levert de data en bevindingen, het model formuleert de conclusie, en dat kan zich vergissen.",
+  "all": "Alle",
+  "topics": {
+   "weekly": "Weekoverzicht",
+   "energy": "Energie",
+   "relations": "Verbanden",
+   "anomalies": "Afwijkingen",
+   "history": "Datageschiedenis"
+  },
+  "you": "Vraag",
+  "comment": "Wat er gebeurde",
+  "m_client": "Client",
+  "m_tools": "xomtra-tools",
+  "m_taken": "Gemaakt",
+  "zoom": "Volledige grootte",
+  "orig": {
+   "en": "Oorspronkelijke vraag in het Engels",
+   "de": "Oorspronkelijke vraag in het Duits",
+   "cs": "Oorspronkelijke vraag in het Tsjechisch",
+   "pl": "Oorspronkelijke vraag in het Pools",
+   "nl": "Oorspronkelijke vraag in het Nederlands"
+  },
+  "home_kick": "Echte antwoorden",
+  "home_h": "Wat mensen vragen en wat ze terugkrijgen",
+  "home_s": "Screenshots uit een gewoon huis: de vraag en het antwoord van Claude met xomtra. Persoonlijke gegevens zijn afgedekt.",
+  "more": "Alle voorbeelden"
+ }
+}

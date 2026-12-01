@@ -1,0 +1,76 @@
+---
+// Examples page: real answers of Claude with xomtra, grouped by topic. No JavaScript:
+// the topic chips are anchors and a screenshot opens in full size as a plain link.
+import Base from "../layouts/Base.astro";
+import { SITE, examplesPath, pathFor, type Lang } from "../config";
+import { EX } from "../i18n";
+import { allExamples, imageFor, TOPICS } from "../lib/examples";
+import { fmtDate, isoDate } from "../lib/blog";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = EX[lang];
+const all = await allExamples();
+const topics = TOPICS.filter((t) => all.some((e) => e.data.topic === t));
+const id = (t: string) => `${t}-${lang}`;
+const QUOTE: Record<Lang, [string, string]> = { en: ["“", "”"], de: ["„", "“"], cs: ["„", "“"], pl: ["„", "”"], nl: ["“", "”"] };
+const [qo, qc] = QUOTE[lang];
+
+const page = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: x.title,
+  description: x.desc,
+  inLanguage: lang,
+  url: SITE + examplesPath(lang),
+  isPartOf: { "@type": "WebSite", name: "xomtra", url: SITE + pathFor(lang) },
+  hasPart: all.map((e) => ({ "@type": "ImageObject", contentUrl: SITE + imageFor(e, lang), caption: e.data.question[lang], description: e.data.alt[lang] })),
+};
+const crumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "xomtra", item: SITE + pathFor(lang) },
+    { "@type": "ListItem", position: 2, name: x.title, item: SITE + examplesPath(lang) },
+  ],
+};
+---
+<Base lang={lang} title={`${x.title} · xomtra`} description={x.desc} path={examplesPath} ld={[page, crumbs]}>
+<div class="ghead"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href={pathFor(lang)}>xomtra</a> / <span>{x.nav}</span></nav>
+  <h1>{x.title}</h1>
+  <p class="lead">{x.lead}</p>
+</div></div>
+
+<section class="msec"><div class="wrap">
+  <p class="xdisc" set:html={x.disc} />
+  {topics.length > 1 && <nav class="xtopics" aria-label={x.nav}>{topics.map((t) => <a href={`#${id(t)}`}>{x.topics[t]}</a>)}</nav>}
+  {topics.map((t) => (
+    <div class="xgroup" id={id(t)}>
+      <h2>{x.topics[t]}</h2>
+      {all.filter((e) => e.data.topic === t).map((e) => {
+        const img = imageFor(e, lang);
+        const shotLang = img === e.data.image ? e.data.shot_lang : lang;
+        return (
+          <article class="xex">
+            <div class="xside">
+              <span class="who">{x.you}</span>
+              <p class="xbubble big">{e.data.question[lang]}</p>
+              {shotLang !== lang && <p class="xorig">{x.orig[shotLang]}: {qo}{e.data.question[shotLang]}{qc}</p>}
+              <h3>{x.comment}</h3>
+              <p class="xc">{e.data.comment[lang]}</p>
+              <dl class="xmeta">
+                <dt>{x.m_client}</dt><dd>{e.data.client}</dd>
+                <dt>xomtra</dt><dd>{e.data.xomtra}</dd>
+                <dt>{x.m_tools}</dt><dd>{e.data.tools.join(", ")}</dd>
+                <dt>{x.m_taken}</dt><dd><time datetime={isoDate(e.data.taken)}>{fmtDate(lang, e.data.taken)}</time></dd>
+              </dl>
+            </div>
+            <a class="xshot framed" href={img}><img src={img} alt={e.data.alt[lang]} width={e.data.width} height={e.data.height} loading="lazy" decoding="async"><span class="xz">{x.zoom} ↗</span></a>
+          </article>
+        );
+      })}
+    </div>
+  ))}
+</div></section>
+</Base>

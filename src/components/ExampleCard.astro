@@ -1,0 +1,16 @@
+---
+// One example as a card (home page): the question, then the screenshot linking to its full size.
+import type { Lang } from "../config";
+import { EX } from "../i18n";
+import { imageFor, type Example } from "../lib/examples";
+
+interface Props { lang: Lang; ex: Example }
+const { lang, ex } = Astro.props;
+const x = EX[lang];
+const img = imageFor(ex, lang);
+---
+<article class="xcard">
+  <div class="xq"><span class="who">{x.you}</span><p class="xbubble">{ex.data.question[lang]}</p></div>
+  <a class="xshot" href={img}><img src={img} alt={ex.data.alt[lang]} width={ex.data.width} height={ex.data.height} loading="lazy" decoding="async"><span class="xz">{x.zoom} ↗</span></a>
+  <p class="xfoot"><span class="xchip t">{x.topics[ex.data.topic]}</span><span class="xchip">{ex.data.client}</span><span class="xchip">xomtra {ex.data.xomtra}</span></p>
+</article>

@@ -60,3 +60,8 @@ export const BT = { en: ben, de: bde, cs: bcs, pl: bpl, nl: bnl } as unknown as 
 import blog from "./blog.json";
 export type BlogText = (typeof blog)["en"];
 export const B = blog as Record<Lang, BlogText>;
+
+// Examples page (/examples/ and /<lang>/examples/) and the examples section of the home page.
+import examples from "./examples.json";
+export type ExamplesText = (typeof examples)["en"];
+export const EX = examples as Record<Lang, ExamplesText>;
