@@ -1,0 +1,29 @@
+image: /media/examples/rooms-heatmap.webp
+width: 1506
+height: 778
+shot_lang: en
+topic: history
+client: Claude Desktop
+xomtra: 0.13.0
+tools: [search_catalog, query_sql]
+taken: 2026-12-01
+order: 40
+draft: false
+question:
+  en: Heatmap of Living room, Technical room and Upstairs hallway for the last 24 hours, one cell per hour, color = room temperature, number in cell = motion detections.
+  de: Heatmap von Wohnzimmer, Technikraum und Flur oben für die letzten 24 Stunden, eine Zelle pro Stunde, Farbe = Raumtemperatur, Zahl in der Zelle = Bewegungserkennungen.
+  cs: Heatmapa obýváku, technické místnosti a chodby v patře za posledních 24 hodin, jedna buňka na hodinu, barva = teplota v místnosti, číslo v buňce = počet detekcí pohybu.
+  pl: Mapa cieplna salonu, pomieszczenia technicznego i korytarza na piętrze z ostatnich 24 godzin, jedna komórka na godzinę, kolor = temperatura w pomieszczeniu, liczba w komórce = wykrycia ruchu.
+  nl: Heatmap van woonkamer, technische ruimte en gang boven voor de afgelopen 24 uur, één cel per uur, kleur = kamertemperatuur, getal in de cel = bewegingsdetecties.
+comment:
+  en: xomtra returned hourly temperatures and motion counts for the three rooms. Claude drew the heatmap and said honestly what the data cannot show, the hallway has no motion sensor, the newest hours have no hourly statistics yet and one thermometer reports whole degrees only.
+  de: xomtra hat stündliche Temperaturen und Bewegungszähler der drei Räume geliefert. Claude hat die Heatmap gezeichnet und ehrlich gesagt, was die Daten nicht zeigen können, der Flur hat keinen Bewegungsmelder, für die letzten Stunden gibt es noch keine Stundenstatistik und ein Thermometer meldet nur ganze Grad.
+  cs: xomtra vrátila hodinové teploty a počty detekcí pohybu pro tři místnosti. Claude nakreslil heatmapu a poctivě řekl, co data ukázat nemůžou, chodba nemá čidlo pohybu, nejnovější hodiny ještě nemají hodinovou statistiku a jeden teploměr hlásí jen celé stupně.
+  pl: xomtra zwróciła godzinowe temperatury i liczby wykryć ruchu dla trzech pomieszczeń. Claude narysował mapę cieplną i uczciwie powiedział, czego dane nie pokażą, korytarz nie ma czujnika ruchu, ostatnie godziny nie mają jeszcze statystyk godzinowych, a jeden termometr podaje tylko pełne stopnie.
+  nl: xomtra leverde uurtemperaturen en aantallen bewegingsdetecties voor de drie kamers. Claude tekende de heatmap en zei eerlijk wat de data niet kan laten zien, de gang heeft geen bewegingssensor, de laatste uren hebben nog geen uurstatistiek en één thermometer meldt alleen hele graden.
+alt:
+  en: Heatmap by Claude with three rows (living room, technical room, upstairs hallway) and 24 hourly cells, coloured by temperature from 21 to 26 °C, with the number of motion detections in each cell and a note on missing data.
+  de: Heatmap von Claude mit drei Zeilen (Wohnzimmer, Technikraum, Flur oben) und 24 Stundenzellen, nach Temperatur von 21 bis 26 °C eingefärbt, mit der Zahl der Bewegungserkennungen in jeder Zelle und einem Hinweis auf fehlende Daten.
+  cs: Heatmapa od Clauda se třemi řádky (obývák, technická místnost, chodba v patře) a 24 hodinovými buňkami, obarvenými podle teploty od 21 do 26 °C, s počtem detekcí pohybu v každé buňce a poznámkou o chybějících datech.
+  pl: Mapa cieplna od Claude z trzema wierszami (salon, pomieszczenie techniczne, korytarz na piętrze) i 24 komórkami godzinowymi, pokolorowanymi według temperatury od 21 do 26 °C, z liczbą wykryć ruchu w każdej komórce i uwagą o brakujących danych.
+  nl: Heatmap van Claude met drie rijen (woonkamer, technische ruimte, gang boven) en 24 uurcellen, gekleurd naar temperatuur van 21 tot 26 °C, met het aantal bewegingsdetecties in elke cel en een opmerking over ontbrekende data.
