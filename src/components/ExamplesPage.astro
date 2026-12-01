@@ -1,5 +1,5 @@
 ---
-// Examples page: real answers of Claude with xomtra, grouped by topic. No JavaScript:
+// Examples page: real answers of Claude with xomtra, grouped by topic (groups in `order`). No JavaScript:
 // the topic chips are anchors; each example has its id as anchor (home page cards link to it).
 // Screenshots sit next to the text and do not expand.
 import Base from "../layouts/Base.astro";
@@ -12,7 +12,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const x = EX[lang];
 const all = await allExamples();
-const topics = TOPICS.filter((t) => all.some((e) => e.data.topic === t));
+// Topic groups follow the examples' `order`: a group sits where its first example would.
+const topics = [...new Set(all.map((e) => e.data.topic))].filter((t) => TOPICS.includes(t));
 const id = (t: string) => `${t}-${lang}`;
 const QUOTE: Record<Lang, [string, string]> = { en: ["“", "”"], de: ["„", "“"], cs: ["„", "“"], pl: ["„", "”"], nl: ["“", "”"] };
 const [qo, qc] = QUOTE[lang];
