@@ -224,19 +224,21 @@
       {
         "h": "Przygotuj token i adresy Claude",
         "b": [
-          "Caddy potrzebuje tokenu API Cloudflare: tworzy nim rekord <code>_acme-challenge</code> przy wydaniu certyfikatu i przy każdym odnowieniu (mniej więcej co 60 dni). Utwórz go tak:",
+          "Caddy potrzebuje tokenu API Cloudflare: tworzy nim rekord <code>_acme-challenge</code> przy wydaniu certyfikatu i przy każdym odnowieniu (zawsze na długo przed wygaśnięciem). Utwórz go tak:",
           {"ul": [
             "W Cloudflare otwórz <b>My Profile → API Tokens → Create Token</b> i wybierz szablon <b>Edit zone DNS</b>.",
             "<b>Permissions:</b> zostaw <code>Zone → DNS → Edit</code> i dodaj wiersz <code>Zone → Zone → Read</code> (Caddy szuka nim strefy).",
             "<b>Zone Resources:</b> <code>Include → Specific zone</code> i tylko twoja domena, np. <code>example.org</code>. Nie <i>All zones</i>.",
-            "Opcjonalnie <b>Client IP Address Filtering</b> na twój publiczny IP, ale tylko przy stałym adresie: po zmianie IP odnowienie by się nie udało.",
-            "Opcjonalnie <b>TTL</b> (data wygaśnięcia). Po niej kolejne odnowienie się nie uda i certyfikat wygaśnie w ciągu miesiąca, więc ustaw przypomnienie i wymień token na czas. Bez TTL wymieniaj go co najmniej raz w roku.",
+            "Opcjonalnie <b>Client IP Address Filtering</b> na twój publiczny IP, ale tylko przy stałym adresie: po zmianie IP odnowienie by się nie udało. Jeśli serwer ma publiczny IPv6, dodaj też ten adres (lub prefiks) albo pomiń filtr.",
+            "Opcjonalnie <b>TTL</b> (data wygaśnięcia). Po niej kolejne odnowienie się nie uda i certyfikat wygaśnie w ciągu kilku tygodni, więc ustaw przypomnienie i wymień token na czas. Bez TTL wymieniaj go co najmniej raz w roku.",
             "<b>Continue to summary → Create Token</b> i skopiuj wartość. Cloudflare pokazuje ją tylko raz."
           ]},
-          "Token jest tajny: kto go ma, może zmieniać DNS twojej domeny. Nie wklejaj go do czatu, zgłoszenia ani na zrzut ekranu; należy tylko do <code>.env</code>, który może czytać tylko właściciel (<code>chmod 600</code>, ustawia to już instalacja). Ten blok zapyta o token bez wyświetlania (nie zostanie w historii powłoki), sprawdzi go w Cloudflare, zapisze do <code>.env</code> (zastąpi starszą wartość) i zrestartuje tylko Caddy:",
+          "Token jest tajny: kto go ma, może zmieniać DNS twojej domeny. Nie wklejaj go do czatu, zgłoszenia ani na zrzut ekranu; należy tylko do <code>.env</code>, który może czytać tylko właściciel (<code>chmod 600</code>, ustawia to już instalacja). Ten blok zapyta o token bez wyświetlania (nie zostanie w historii powłoki), sprawdzi go w Cloudflare (odrzuci token, który nie widzi żadnej strefy albo widzi więcej niż jedną), zapisze do <code>.env</code> (zastąpi starszą wartość) i zrestartuje tylko Caddy (w trybie lokalnym ignoruje on token):",
           {"code": "net_token"},
           {"note": "Sprawdzenie pokazuje tylko, że token jest aktywny i ile stref widzi. Czy może edytować DNS, okaże się przy pierwszym certyfikacie (<code>certificate obtained</code> w logu Caddy)."},
-          "Aktualne wychodzące zakresy IP Claude znajdziesz w dokumentacji Anthropic (API → IP addresses). Tylko z nich można wywołać endpoint MCP.",
+          "<code>CLAUDE_IP_RANGES</code> to adresy, z których serwery Anthropic łączą się z xomtrą, gdy używasz Claude w przeglądarce lub na telefonie. Caddy przepuszcza z nich rejestrację konektora, tokeny i wywołania MCP, a wszystkim innym odpowiada <code>403</code>. Anthropic publikuje je na stronie <a href=\"https://platform.claude.com/docs/en/api/ip-addresses\">IP addresses</a> w części <b>Outbound IP addresses</b> (nie Inbound, te są dla API, i nie Phased out).",
+          "1 grudnia 2026 były tam <code>160.79.104.0/21 153.61.208.0/20</code>; te wartości są już w bloku w następnym kroku, przed wklejeniem sprawdź je na stronie. Anthropic nie zmienia ich bez zapowiedzi. Gdy się zmienią albo konektor nagle dostaje <code>403</code>, wpisz nowe zakresy w wiersz <code>R=</code> tego bloku i uruchom go. Zastąpi wiersz w <code>.env</code> i zrestartuje tylko Caddy:",
+          {"code": "net_ranges"},
           "Strona administracji przenosi się na <code>https://xomtra.example.org/admin/</code> i pozostaje otwarta tylko z twojej sieci prywatnej. Żeby komputer w domu do niej docierał, dodaj lokalny rekord DNS dla tej nazwy na adres LAN serwera (router, Pi-hole) albo włącz NAT loopback w routerze."
         ]
       },

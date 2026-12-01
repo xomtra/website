@@ -224,19 +224,21 @@
       {
         "h": "Připravte token a adresy Claude",
         "b": [
-          "Caddy potřebuje API token Cloudflare: při vydání certifikátu a při každém obnovení (zhruba po 60 dnech) jím vytvoří záznam <code>_acme-challenge</code>. Vytvořte ho takto:",
+          "Caddy potřebuje API token Cloudflare: při vydání certifikátu a při každém obnovení (vždy s předstihem před vypršením) jím vytvoří záznam <code>_acme-challenge</code>. Vytvořte ho takto:",
           {"ul": [
             "V Cloudflare otevřete <b>My Profile → API Tokens → Create Token</b> a zvolte šablonu <b>Edit zone DNS</b>.",
             "<b>Permissions:</b> ponechte <code>Zone → DNS → Edit</code> a přidejte řádek <code>Zone → Zone → Read</code> (Caddy podle něj hledá zónu).",
             "<b>Zone Resources:</b> <code>Include → Specific zone</code> a jen vaše doména, např. <code>example.org</code>. Ne <i>All zones</i>.",
-            "Volitelně <b>Client IP Address Filtering</b> na vaši veřejnou IP, ale jen při pevné adrese: po změně IP by obnovení certifikátu selhalo.",
-            "Volitelně <b>TTL</b> (datum konce platnosti). Po vypršení selže další obnovení a certifikát do měsíce vyprší, takže si dejte připomínku a token včas vyměňte. Bez TTL ho měňte aspoň jednou ročně.",
+            "Volitelně <b>Client IP Address Filtering</b> na vaši veřejnou IP, ale jen při pevné adrese: po změně IP by obnovení certifikátu selhalo. Má-li server veřejnou IPv6, přidejte i ji (nebo prefix), jinak filtr vynechte.",
+            "Volitelně <b>TTL</b> (datum konce platnosti). Po vypršení selže další obnovení a certifikát během několika týdnů vyprší, takže si dejte připomínku a token včas vyměňte. Bez TTL ho měňte aspoň jednou ročně.",
             "<b>Continue to summary → Create Token</b> a hodnotu zkopírujte. Cloudflare ji ukáže jen jednou."
           ]},
-          "Token je tajemství: kdo ho má, může měnit DNS vaší domény. Nevkládejte ho do chatu, issue ani na snímek obrazovky; patří jen do <code>.env</code>, který může číst jen vlastník (<code>chmod 600</code>, nastavuje ho už instalace). Tento blok se na token zeptá bez zobrazení (nezůstane v historii shellu), ověří ho v Cloudflare, zapíše do <code>.env</code> (starší hodnotu nahradí) a restartuje jen Caddy:",
+          "Token je tajemství: kdo ho má, může měnit DNS vaší domény. Nevkládejte ho do chatu, issue ani na snímek obrazovky; patří jen do <code>.env</code>, který může číst jen vlastník (<code>chmod 600</code>, nastavuje ho už instalace). Tento blok se na token zeptá bez zobrazení (nezůstane v historii shellu), ověří ho v Cloudflare (token, který nevidí žádnou zónu nebo jich vidí víc, odmítne), zapíše do <code>.env</code> (starší hodnotu nahradí) a restartuje jen Caddy (v lokálním režimu token ignoruje):",
           {"code": "net_token"},
           {"note": "Kontrola ukáže jen, že je token aktivní a kolik zón vidí. Jestli smí upravovat DNS, se ukáže až u prvního certifikátu (<code>certificate obtained</code> v logu Caddy)."},
-          "Aktuální odchozí IP rozsahy Claude najdete v dokumentaci Anthropicu (API → IP addresses). Jen z nich smí přijít volání MCP.",
+          "<code>CLAUDE_IP_RANGES</code> jsou adresy, ze kterých se k xomtře připojují servery Anthropicu, když používáte Claude na webu nebo v mobilu. Caddy z nich pustí registraci konektoru, tokeny a volání MCP, všem ostatním odpoví <code>403</code>. Anthropic je zveřejňuje na stránce <a href=\"https://platform.claude.com/docs/en/api/ip-addresses\">IP addresses</a> v části <b>Outbound IP addresses</b> (ne Inbound, ty jsou pro API, a ne Phased out).",
+          "K 1. 12. 2026 tam byly <code>160.79.104.0/21 153.61.208.0/20</code>; ty už jsou v bloku v dalším kroku, před vložením je na stránce zkontrolujte. Anthropic je nemění bez oznámení. Když se změní nebo konektor náhle hlásí <code>403</code>, dejte nové rozsahy na řádek <code>R=</code> tohoto bloku a spusťte ho. Nahradí řádek v <code>.env</code> a restartuje jen Caddy:",
+          {"code": "net_ranges"},
           "Administrace se přesune na <code>https://xomtra.example.org/admin/</code> a zůstane otevřená jen z vaší privátní sítě. Aby na ni počítač doma dosáhl, přidejte lokální DNS záznam pro to jméno na LAN adresu serveru (router, Pi-hole), nebo na routeru zapněte NAT loopback."
         ]
       },
