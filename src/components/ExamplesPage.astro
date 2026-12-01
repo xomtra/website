@@ -58,6 +58,7 @@ const crumbs = {
               <span class="who">{x.you}</span>
               <p class="xbubble big">{e.data.question[lang]}</p>
               {shotLang !== lang && <p class="xorig">{x.orig[shotLang]}: {qo}{e.data.question[shotLang]}{qc}{e.data.question_edited && ` (${x.edited})`}</p>}
+              {shotLang === lang && e.data.question_edited && <p class="xorig">({x.edited})</p>}
               <h3>{x.comment}</h3>
               <p class="xc">{e.data.comment[lang]}</p>
               <dl class="xmeta">
