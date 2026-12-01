@@ -130,7 +130,15 @@
     ],
     [
      "Can xomtra or the AI control my home?",
-     "No. xomtra only reads states, history and statistics from Home Assistant and never calls its services. Your AI assistant talks only to xomtra and gets read-only tools over xomtra's own copy of the data, never direct access to Home Assistant. Home Assistant itself has no read-only tokens, so this is guaranteed by xomtra's open source code, not by Home Assistant. With Docker, sign xomtra in as a separate Home Assistant user without admin rights, so you can revoke its access any time. Outside the add-on, the MCP server the AI talks to holds no Home Assistant token at all."
+     "No. xomtra only reads states, history and statistics from Home Assistant and never calls its services. Your AI assistant talks only to xomtra and gets read-only tools over xomtra's own copy of the data, never direct access to Home Assistant. Home Assistant itself has no read-only tokens, so this is guaranteed by xomtra's open source code, not by Home Assistant. With Docker, sign xomtra in as a separate Home Assistant user without admin rights, so you can revoke its access any time. The MCP server the AI talks to holds no Home Assistant token at all."
+    ],
+    [
+     "Can I use it together with ha-mcp?",
+     "Yes, that is what it is built for. ha-mcp or the built-in MCP server of Home Assistant shows the current state and controls devices; xomtra adds the long history and the analyses, and only reads. Add both to the same AI client. Read only, the Reader role, the answer guidelines and the audit apply only to xomtra's tools, not to the other server. The guide \"xomtra with ha-mcp\" is in the documentation on GitHub."
+    ],
+    [
+     "What can it not do yet?",
+     "It does not control anything, is not real time (values up to a few minutes old, analyses once a night) and makes no forecasts. It does not estimate who is at home. Anomalies cover the last 7 days, not every unusual event is found, and in winter and when the heating season starts or ends more of them are false; this improves with version 1.0. The Docker installation runs on amd64 only, the add-on serves only your home network, and ChatGPT is not supported. The full list is in \"Known limitations\" in the documentation on GitHub."
     ],
     [
      "How much disk does it need?",
@@ -275,7 +283,15 @@
     ],
     [
      "Kann xomtra oder die KI mein Zuhause steuern?",
-     "Nein. xomtra liest aus Home Assistant nur Zustände, Verlauf und Statistiken und ruft nie dessen Dienste auf. Dein KI-Assistent spricht nur mit xomtra und bekommt nur lesende Werkzeuge über xomtras eigene Kopie der Daten, nie direkten Zugriff auf Home Assistant. Home Assistant selbst kennt keine read-only-Tokens, das garantiert also der offene Quellcode von xomtra, nicht Home Assistant. Unter Docker meldest du xomtra als eigenen Home-Assistant-Benutzer ohne Administratorrechte an, damit du den Zugriff jederzeit entziehen kannst. Außerhalb des Add-ons hat der MCP-Server, mit dem die KI spricht, überhaupt keinen Home-Assistant-Token."
+     "Nein. xomtra liest aus Home Assistant nur Zustände, Verlauf und Statistiken und ruft nie dessen Dienste auf. Dein KI-Assistent spricht nur mit xomtra und bekommt nur lesende Werkzeuge über xomtras eigene Kopie der Daten, nie direkten Zugriff auf Home Assistant. Home Assistant selbst kennt keine read-only-Tokens, das garantiert also der offene Quellcode von xomtra, nicht Home Assistant. Unter Docker meldest du xomtra als eigenen Home-Assistant-Benutzer ohne Administratorrechte an, damit du den Zugriff jederzeit entziehen kannst. Der MCP-Server, mit dem die KI spricht, hat überhaupt keinen Home-Assistant-Token."
+    ],
+    [
+     "Kann ich es zusammen mit ha-mcp nutzen?",
+     "Ja, genau dafür ist es gebaut. ha-mcp oder der eingebaute MCP-Server von Home Assistant zeigt den aktuellen Zustand und steuert Geräte; xomtra ergänzt die lange Historie und die Analysen und liest nur. Füge beide demselben KI-Client hinzu. Read only, die Rolle Reader, die Antwortregeln und das Audit gelten nur für die Werkzeuge von xomtra, nicht für den anderen Server. Die Anleitung „xomtra with ha-mcp“ findest du in der Dokumentation auf GitHub."
+    ],
+    [
+     "Was kann es noch nicht?",
+     "Es steuert nichts, arbeitet nicht in Echtzeit (Werte bis zu einigen Minuten alt, Analysen einmal pro Nacht) und macht keine Prognosen. Es schätzt nicht, wer zu Hause ist. Anomalien decken die letzten 7 Tage ab, nicht jedes ungewöhnliche Ereignis wird gefunden, und im Winter sowie zu Beginn oder Ende der Heizperiode sind mehr davon falsch; das verbessert Version 1.0. Die Docker-Installation läuft nur auf amd64, das Add-on dient nur deinem Heimnetz, und ChatGPT wird nicht unterstützt. Die vollständige Liste steht unter „Known limitations“ in der Dokumentation auf GitHub."
     ],
     [
      "Wie viel Speicher braucht es?",
@@ -420,7 +436,15 @@
     ],
     [
      "Může xomtra nebo AI ovládat domácnost?",
-     "Ne. xomtra z Home Assistantu jen čte stavy, historii a statistiky a nikdy nevolá jeho služby. AI asistent komunikuje jen s xomtrou a dostává jen nástroje read only nad její vlastní kopií dat, nikdy přímý přístup k Home Assistantu. Home Assistant sám tokeny read only nemá, takže to zaručuje otevřený kód xomtry, ne Home Assistant. V Dockeru přihlaste xomtru jako samostatného uživatele Home Assistantu bez administrátorských práv, abyste jí mohli přístup kdykoli odebrat. Mimo doplněk nemá MCP server, se kterým AI mluví, vůbec žádný token Home Assistantu."
+     "Ne. xomtra z Home Assistantu jen čte stavy, historii a statistiky a nikdy nevolá jeho služby. AI asistent komunikuje jen s xomtrou a dostává jen nástroje read only nad její vlastní kopií dat, nikdy přímý přístup k Home Assistantu. Home Assistant sám tokeny read only nemá, takže to zaručuje otevřený kód xomtry, ne Home Assistant. V Dockeru přihlaste xomtru jako samostatného uživatele Home Assistantu bez administrátorských práv, abyste jí mohli přístup kdykoli odebrat. MCP server, se kterým AI mluví, nemá vůbec žádný token Home Assistantu."
+    ],
+    [
+     "Můžu ji používat spolu s ha-mcp?",
+     "Ano, právě k tomu je. ha-mcp nebo vestavěný MCP server Home Assistantu ukazuje aktuální stav a ovládá zařízení; xomtra přidává dlouhou historii a analýzy a jen čte. Přidejte oba do stejného AI klienta. Read only, role Reader, zásady odpovědí a audit platí jen pro nástroje xomtry, ne pro druhý server. Návod „xomtra with ha-mcp“ je v dokumentaci na GitHubu."
+    ],
+    [
+     "Co zatím neumí?",
+     "Nic neovládá, nepracuje v reálném čase (hodnoty staré až několik minut, analýzy jednou za noc) a nedělá prognózy. Neodhaduje, kdo je doma. Anomálie pokrývají posledních 7 dní, nenajde se každá neobvyklá událost a v zimě a při začátku nebo konci topné sezóny je víc z nich falešných; to zlepší verze 1.0. Instalace přes Docker běží jen na amd64, doplněk slouží jen domácí síti a ChatGPT není podporován. Úplný seznam je v „Known limitations“ v dokumentaci na GitHubu."
     ],
     [
      "Kolik potřebuje místa na disku?",
@@ -565,7 +589,15 @@
     ],
     [
      "Czy xomtra albo AI może sterować moim domem?",
-     "Nie. xomtra tylko czyta z Home Assistanta stany, historię i statystyki i nigdy nie wywołuje jego usług. Asystent AI rozmawia tylko z xomtrą i dostaje wyłącznie narzędzia do odczytu własnej kopii danych xomtry, nigdy bezpośredni dostęp do Home Assistanta. Sam Home Assistant nie ma tokenów tylko do odczytu, więc gwarantuje to otwarty kod xomtry, a nie Home Assistant. W Dockerze zaloguj xomtrę jako osobnego użytkownika Home Assistanta bez uprawnień administratora, aby w każdej chwili móc odebrać jej dostęp. Poza dodatkiem serwer MCP, z którym rozmawia AI, nie ma w ogóle tokenu Home Assistanta."
+     "Nie. xomtra tylko czyta z Home Assistanta stany, historię i statystyki i nigdy nie wywołuje jego usług. Asystent AI rozmawia tylko z xomtrą i dostaje wyłącznie narzędzia do odczytu własnej kopii danych xomtry, nigdy bezpośredni dostęp do Home Assistanta. Sam Home Assistant nie ma tokenów tylko do odczytu, więc gwarantuje to otwarty kod xomtry, a nie Home Assistant. W Dockerze zaloguj xomtrę jako osobnego użytkownika Home Assistanta bez uprawnień administratora, aby w każdej chwili móc odebrać jej dostęp. Serwer MCP, z którym rozmawia AI, nie ma w ogóle tokenu Home Assistanta."
+    ],
+    [
+     "Czy mogę używać jej razem z ha-mcp?",
+     "Tak, właśnie do tego powstała. ha-mcp lub wbudowany serwer MCP Home Assistanta pokazuje bieżący stan i steruje urządzeniami; xomtra dodaje długą historię i analizy oraz tylko czyta. Dodaj oba do tego samego klienta AI. Read only, rola Reader, zasady odpowiedzi i audyt dotyczą tylko narzędzi xomtry, nie drugiego serwera. Przewodnik „xomtra with ha-mcp” jest w dokumentacji na GitHubie."
+    ],
+    [
+     "Czego jeszcze nie potrafi?",
+     "Niczym nie steruje, nie działa w czasie rzeczywistym (wartości sprzed nawet kilku minut, analizy raz na noc) i nie robi prognoz. Nie szacuje, kto jest w domu. Anomalie obejmują ostatnie 7 dni, nie każde nietypowe zdarzenie zostaje wykryte, a zimą oraz na początku lub końcu sezonu grzewczego więcej z nich jest fałszywych; poprawi to wersja 1.0. Instalacja przez Docker działa tylko na amd64, dodatek obsługuje tylko sieć domową, a ChatGPT nie jest obsługiwany. Pełna lista jest w „Known limitations” w dokumentacji na GitHubie."
     ],
     [
      "Ile miejsca na dysku potrzebuje?",
@@ -710,7 +742,15 @@
     ],
     [
      "Kan xomtra of de AI mijn huis bedienen?",
-     "Nee. xomtra leest uit Home Assistant alleen toestanden, geschiedenis en statistieken en roept nooit diensten aan. Je AI-assistent praat alleen met xomtra en krijgt alleen leestools over xomtra's eigen kopie van de data, nooit directe toegang tot Home Assistant. Home Assistant zelf kent geen alleen-lezen-tokens, dus dit garandeert de open broncode van xomtra, niet Home Assistant. Gebruik je Docker, meld xomtra dan aan als aparte Home Assistant-gebruiker zonder beheerdersrechten, zodat je de toegang altijd kunt intrekken. Buiten de add-on heeft de MCP-server waarmee de AI praat helemaal geen Home Assistant-token."
+     "Nee. xomtra leest uit Home Assistant alleen toestanden, geschiedenis en statistieken en roept nooit diensten aan. Je AI-assistent praat alleen met xomtra en krijgt alleen leestools over xomtra's eigen kopie van de data, nooit directe toegang tot Home Assistant. Home Assistant zelf kent geen alleen-lezen-tokens, dus dit garandeert de open broncode van xomtra, niet Home Assistant. Gebruik je Docker, meld xomtra dan aan als aparte Home Assistant-gebruiker zonder beheerdersrechten, zodat je de toegang altijd kunt intrekken. De MCP-server waarmee de AI praat heeft helemaal geen Home Assistant-token."
+    ],
+    [
+     "Kan ik het samen met ha-mcp gebruiken?",
+     "Ja, daar is het voor gemaakt. ha-mcp of de ingebouwde MCP-server van Home Assistant toont de huidige toestand en bedient apparaten; xomtra voegt de lange geschiedenis en de analyses toe en leest alleen. Voeg beide toe aan dezelfde AI-client. Read only, de rol Reader, de antwoordrichtlijnen en de audit gelden alleen voor de tools van xomtra, niet voor de andere server. De handleiding „xomtra with ha-mcp” staat in de documentatie op GitHub."
+    ],
+    [
+     "Wat kan het nog niet?",
+     "Het bedient niets, werkt niet realtime (waarden tot enkele minuten oud, analyses eenmaal per nacht) en maakt geen voorspellingen. Het schat niet wie er thuis is. Anomalieën beslaan de laatste 7 dagen, niet elke ongewone gebeurtenis wordt gevonden, en in de winter en bij het begin of einde van het stookseizoen is een groter deel ervan vals; dat verbetert versie 1.0. De Docker-installatie draait alleen op amd64, de add-on bedient alleen je thuisnetwerk en ChatGPT wordt niet ondersteund. De volledige lijst staat onder „Known limitations” in de documentatie op GitHub."
     ],
     [
      "Hoeveel schijfruimte is nodig?",
