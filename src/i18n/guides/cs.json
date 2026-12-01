@@ -224,7 +224,7 @@
             "Volitelně <b>TTL</b> (datum konce platnosti). Po vypršení selže další obnovení a certifikát do měsíce vyprší, takže si dejte připomínku a token včas vyměňte. Bez TTL ho měňte aspoň jednou ročně.",
             "<b>Continue to summary → Create Token</b> a hodnotu zkopírujte. Cloudflare ji ukáže jen jednou."
           ]},
-          "Token je tajemství: kdo ho má, může měnit DNS vaší domény. Nevkládejte ho do chatu, issue ani na snímek obrazovky; patří jen do <code>.env</code>, který může číst jen vlastník (<code>chmod 600</code>, nastavuje ho už instalace). Tento blok se na token zeptá bez zobrazení (nezůstane v historii shellu), ověří ho v Cloudflare, zapíše do <code>.env</code> (starší hodnotu nahradí) a restartuje jen Caddy:",
+          "Token je tajemství: kdo ho má, může měnit DNS vaší domény. Nevkládejte ho do chatu, issue ani na snímek obrazovky; patří jen do <code>.env</code>, který může číst jen vlastník (<code>chmod 600</code>, nastavuje ho už instalace). Tento blok se na token zeptá bez zobrazení (nezůstane v historii shellu), ověří ho v Cloudflare (token, který nevidí žádnou zónu nebo jich vidí víc, odmítne), zapíše do <code>.env</code> (starší hodnotu nahradí) a pokud už běží přístup z internetu, restartuje jen Caddy:",
           {"code": "net_token"},
           {"note": "Kontrola ukáže jen, že je token aktivní a kolik zón vidí. Jestli smí upravovat DNS, se ukáže až u prvního certifikátu (<code>certificate obtained</code> v logu Caddy)."},
           "Aktuální odchozí IP rozsahy Claude najdete v dokumentaci Anthropicu (API → IP addresses). Jen z nich smí přijít volání MCP.",

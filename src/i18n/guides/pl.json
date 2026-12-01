@@ -224,7 +224,7 @@
             "Opcjonalnie <b>TTL</b> (data wygaśnięcia). Po niej kolejne odnowienie się nie uda i certyfikat wygaśnie w ciągu miesiąca, więc ustaw przypomnienie i wymień token na czas. Bez TTL wymieniaj go co najmniej raz w roku.",
             "<b>Continue to summary → Create Token</b> i skopiuj wartość. Cloudflare pokazuje ją tylko raz."
           ]},
-          "Token jest tajny: kto go ma, może zmieniać DNS twojej domeny. Nie wklejaj go do czatu, zgłoszenia ani na zrzut ekranu; należy tylko do <code>.env</code>, który może czytać tylko właściciel (<code>chmod 600</code>, ustawia to już instalacja). Ten blok zapyta o token bez wyświetlania (nie zostanie w historii powłoki), sprawdzi go w Cloudflare, zapisze do <code>.env</code> (zastąpi starszą wartość) i zrestartuje tylko Caddy:",
+          "Token jest tajny: kto go ma, może zmieniać DNS twojej domeny. Nie wklejaj go do czatu, zgłoszenia ani na zrzut ekranu; należy tylko do <code>.env</code>, który może czytać tylko właściciel (<code>chmod 600</code>, ustawia to już instalacja). Ten blok zapyta o token bez wyświetlania (nie zostanie w historii powłoki), sprawdzi go w Cloudflare (odrzuci token, który nie widzi żadnej strefy albo widzi więcej niż jedną), zapisze do <code>.env</code> (zastąpi starszą wartość) i, jeśli dostęp z internetu już działa, zrestartuje tylko Caddy:",
           {"code": "net_token"},
           {"note": "Sprawdzenie pokazuje tylko, że token jest aktywny i ile stref widzi. Czy może edytować DNS, okaże się przy pierwszym certyfikacie (<code>certificate obtained</code> w logu Caddy)."},
           "Aktualne wychodzące zakresy IP Claude znajdziesz w dokumentacji Anthropic (API → IP addresses). Tylko z nich można wywołać endpoint MCP.",
