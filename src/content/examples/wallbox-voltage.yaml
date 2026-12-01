@@ -9,6 +9,7 @@ tools: [search_catalog, get_timeseries]
 taken: 2026-12-01
 order: 30
 draft: false
+question_edited: true
 question:
   en: Chart the car wallbox charging power (kW) and grid voltage (V) for last two days. Three aligned panels, charging power, voltage vs the EN 50160 band (207–253 V), and voltage zoomed to 220–242 V. Shade the hours when the car is charging.
   de: Zeichne die Ladeleistung der Wallbox des Autos (kW) und die Netzspannung (V) der letzten zwei Tage. Drei ausgerichtete Diagramme, Ladeleistung, Spannung im Vergleich zum Band nach EN 50160 (207–253 V) und Spannung vergrößert auf 220–242 V. Markiere die Stunden, in denen das Auto lädt.

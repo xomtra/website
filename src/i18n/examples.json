@@ -26,9 +26,10 @@
   },
   "home_kick": "Real answers",
   "home_h": "Questions people ask, and what they get back",
-  "home_s": "Screenshots from an ordinary home: the question and Claude's answer with xomtra, nothing rewritten.",
+  "home_s": "Screenshots from an ordinary home: the question and Claude's answer with xomtra, answers unchanged.",
   "more": "All examples",
-  "show": "Show the answer"
+  "show": "Show the answer",
+  "edited": "brand name replaced"
  },
  "de": {
   "nav": "Beispiele",
@@ -57,9 +58,10 @@
   },
   "home_kick": "Echte Antworten",
   "home_h": "Was Leute fragen und was sie zurückbekommen",
-  "home_s": "Screenshots aus einem ganz normalen Zuhause: die Frage und die Antwort von Claude mit xomtra, nichts umgeschrieben.",
+  "home_s": "Screenshots aus einem ganz normalen Zuhause: die Frage und die Antwort von Claude mit xomtra, Antworten unverändert.",
   "more": "Alle Beispiele",
-  "show": "Antwort ansehen"
+  "show": "Antwort ansehen",
+  "edited": "Markenname ersetzt"
  },
  "cs": {
   "nav": "Ukázky",
@@ -88,9 +90,10 @@
   },
   "home_kick": "Skutečné odpovědi",
   "home_h": "Na co se lidé ptají a co dostanou",
-  "home_s": "Screenshoty z běžné domácnosti: dotaz a odpověď, kterou Claude dal s xomtrou, nic přepsaného.",
+  "home_s": "Screenshoty z běžné domácnosti: dotaz a odpověď, kterou Claude dal s xomtrou, odpovědi beze změny.",
   "more": "Všechny ukázky",
-  "show": "Zobrazit odpověď"
+  "show": "Zobrazit odpověď",
+  "edited": "značka nahrazena"
  },
  "pl": {
   "nav": "Przykłady",
@@ -119,9 +122,10 @@
   },
   "home_kick": "Prawdziwe odpowiedzi",
   "home_h": "O co pytają użytkownicy i co dostają w odpowiedzi",
-  "home_s": "Zrzuty ekranu ze zwykłego domu: pytanie i odpowiedź Claude z xomtrą, bez przeróbek.",
+  "home_s": "Zrzuty ekranu ze zwykłego domu: pytanie i odpowiedź Claude z xomtrą, odpowiedzi bez zmian.",
   "more": "Wszystkie przykłady",
-  "show": "Pokaż odpowiedź"
+  "show": "Pokaż odpowiedź",
+  "edited": "nazwa marki zastąpiona"
  },
  "nl": {
   "nav": "Voorbeelden",
@@ -150,8 +154,9 @@
   },
   "home_kick": "Echte antwoorden",
   "home_h": "Wat mensen vragen en wat ze terugkrijgen",
-  "home_s": "Screenshots uit een gewoon huis: de vraag en het antwoord van Claude met xomtra, niets herschreven.",
+  "home_s": "Screenshots uit een gewoon huis: de vraag en het antwoord van Claude met xomtra, antwoorden ongewijzigd.",
   "more": "Alle voorbeelden",
-  "show": "Bekijk het antwoord"
+  "show": "Bekijk het antwoord",
+  "edited": "merknaam vervangen"
  }
 }

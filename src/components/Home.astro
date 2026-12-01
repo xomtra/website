@@ -44,22 +44,6 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
   </div>
 </div>
 
-<section id={`steps-${lang}`}><div class="wrap">
-  <h2>{t.st_h}</h2><p class="sub">{t.st_s}</p>
-  <div class="steps">{t.steps.map((s, i) => <div class="step"><span class="n">0{i + 1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div>
-</div></section>
-
-<section id={`flow-${lang}`}><div class="wrap">
-  <h2>{FLOW[lang].h}</h2><p class="sub">{FLOW[lang].s}</p>
-  <div class="flows"><Flow lang={lang} vm={false} /><Flow lang={lang} vm={true} /></div>
-</div></section>
-
-<section id={`how-${lang}`}><div class="wrap">
-  <h2>{t.f_h}</h2><p class="sub">{t.f_s}</p>
-  <div class="grid">{t.feats.map((f) => <div class="feat"><span class="k">{f[0]}</span><h3>{f[1]}</h3><p>{f[2]}</p></div>)}</div>
-  <p class="more"><a href={methodPath(lang)}>{M[lang].more} →</a></p>
-</div></section>
-
 {showEx ? (
 <section id={`examples-${lang}`}><div class="wrap">
   <p class="kick">{EX[lang].home_kick}</p>
@@ -74,6 +58,25 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
 </div></section>
 )}
 
+<section id={`how-${lang}`}><div class="wrap">
+  <h2>{t.f_h}</h2><p class="sub">{t.f_s}</p>
+  <div class="grid">{t.feats.map((f) => <div class="feat"><span class="k">{f[0]}</span><h3>{f[1]}</h3><p>{f[2]}</p></div>)}</div>
+  <p class="more"><a href={methodPath(lang)}>{M[lang].more} →</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>{t.c_h}</h2><div style="height:20px"></div>
+  <div class="cmp"><table>
+    <thead><tr>{t.c_cols.map((c) => <th>{c}</th>)}</tr></thead>
+    <tbody>{t.c_rows.map((r) => <tr><td>{r[0]}</td><td class="n">{r[1]}</td>{r.slice(2).map((c) => <td class="y">{c}</td>)}</tr>)}</tbody>
+  </table></div>
+</div></section>
+
+<section id={`steps-${lang}`}><div class="wrap">
+  <h2>{t.st_h}</h2><p class="sub">{t.st_s}</p>
+  <div class="steps">{t.steps.map((s, i) => <div class="step"><span class="n">0{i + 1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div>
+</div></section>
+
 <section id={`install-${lang}`}><div class="wrap">
   <h2>{t.in_h}</h2><p class="sub">{LAUNCHED ? t.in_s : t.pre_inst}</p>
   <div class="install">{t.inst.map((i, n) => GUIDE[n] ? (
@@ -87,12 +90,9 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
 
 <Editions lang={lang} />
 
-<section><div class="wrap">
-  <h2>{t.c_h}</h2><div style="height:20px"></div>
-  <div class="cmp"><table>
-    <thead><tr>{t.c_cols.map((c) => <th>{c}</th>)}</tr></thead>
-    <tbody>{t.c_rows.map((r) => <tr><td>{r[0]}</td><td class="n">{r[1]}</td>{r.slice(2).map((c) => <td class="y">{c}</td>)}</tr>)}</tbody>
-  </table></div>
+<section id={`flow-${lang}`}><div class="wrap">
+  <h2>{FLOW[lang].h}</h2><p class="sub">{FLOW[lang].s}</p>
+  <div class="flows"><Flow lang={lang} vm={false} /><Flow lang={lang} vm={true} /></div>
 </div></section>
 
 <section id={`faq-${lang}`}><div class="wrap faq">

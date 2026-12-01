@@ -9,6 +9,7 @@ tools: [search_catalog, query_sql]
 taken: 2026-12-01
 order: 10
 draft: false
+question_edited: true
 question:
   en: Based on the road type where I drove the car, suggest the ideal speed variants in terms of savings, alongside the actual speeds I drove. For the routes, calculate the cost difference between the actual and the optimal speed. Display it in an interactive way, with a 3D geographic map.
   de: Schlag mir anhand des Straßentyps, auf dem ich mit dem Auto gefahren bin, die idealen Geschwindigkeiten für maximale Ersparnis vor, neben den tatsächlich gefahrenen. Berechne für die Strecken den Kostenunterschied zwischen tatsächlicher und optimaler Geschwindigkeit. Zeig es interaktiv, mit einer geografischen 3D-Karte.
