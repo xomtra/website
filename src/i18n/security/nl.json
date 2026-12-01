@@ -121,13 +121,13 @@
         "Het grootste deel van de code, tests en documentatie van xomtra wordt door AI (Claude) geschreven. De projecteigenaar beslist over het ontwerp, keurt elke wijziging goed, voegt die samen en is de enige die een release publiceert. Daarnaast:",
         {
           "ul": [
-            "elke wijziging in xomtra wordt beoordeeld door een andere AI-sessie dan de sessie die haar schreef,",
+            "de regels schrijven voor dat elke wijziging in xomtra wordt beoordeeld door een andere AI-sessie dan de sessie die haar schreef; uitzonderingen, bijvoorbeeld bij uitval van de review, beschrijft de methodiek,",
             "bij wijzigingen die de beveiliging raken, schrijft nog een andere sessie negatieve tests en loopt de eigenaar vóór het samenvoegen een beveiligingschecklist door."
           ]
         },
         "Deze werkwijze beschrijven we openlijk in de <a href=\"https://github.com/xomtra/prcat\">PRCAT-methodiek ↗</a> (CC BY 4.0). Die noemt ook haar eigen zwakke punten, bijvoorbeeld dat de auteur en de reviewers uit dezelfde modelfamilie komen.",
         {
-          "note": "Onafhankelijke review en tests verkleinen het risico op fouten. Een beveiligingsaudit vervangen ze niet."
+          "note": "Review door een andere sessie en tests verkleinen het risico op fouten. Een beveiligingsaudit vervangen ze niet."
         }
       ]
     },
