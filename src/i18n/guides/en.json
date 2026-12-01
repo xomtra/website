@@ -153,6 +153,15 @@
         ]
       },
       {
+        "h": "Optional: Sign in with Microsoft Entra ID",
+        "b": [
+          "The admin page signs you in with your Home Assistant account. If you would rather use Microsoft Entra ID (Microsoft 365), register an application in your tenant: platform Web with the redirect URI <code>https://&lt;server&gt;/admin/auth/callback</code>, the permissions <code>openid</code>, <code>profile</code> and <code>email</code>, and a client secret. The details are in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra guide</a>. With local access Entra signs in only to the admin page; Claude Desktop and Claude Code keep using personal tokens.",
+          "Sign out of the admin page first and ask the other admins to do the same; an open session keeps working for up to 8 hours. <code>&lt;server&gt;</code> is the address the admin page runs under now, as <code>docker compose exec admin xomtra-admin setup-link</code> prints it. Then copy this block into a terminal on the server. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown), keeps a copy of <code>.env</code>, restarts only the two services concerned and prints a one-time link. Whoever signs in through it becomes the administrator of xomtra.",
+          {"code": "dk_entra"},
+          "Tokens issued before the switch keep working until you revoke them. Issue new ones under your Entra account on <b>MCP tokens</b>, put them into your clients and then revoke the old ones there."
+        ]
+      },
+      {
         "h": "Optional: Choose how xomtra answers",
         "b": [
           "On the admin page <b>MCP Guardrails</b> you choose the guardrails for your assistant's answers. The set <b>Default</b> looks for the relevant data first, gives the answer first and then the evidence as a chart or a table, in a friendly tone. <b>Concise</b> answers as briefly as possible, and you can duplicate any set and write your own. A fixed core always applies on top of every set: only values fetched from xomtra, no conclusions about a person's presence, sleep or health unless you ask, and no jokes about accidents or threats to life and health. A change applies within 30 seconds, without a restart."
@@ -234,7 +243,9 @@
       {
         "h": "Switch to access from the internet",
         "b": [
-          "In <code>~/xomtra/deploy/compose</code> add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the sign-in of the connector needs it here:",
+          "Go to the directory of the running installation. This command asks Docker for it, so it also works when xomtra was installed by another user or moved; do not use another copy of xomtra on the machine:",
+          {"code": "dk_cd"},
+          "Add these lines to <code>.env</code> with your values. <code>XOMTRA_HA_URL</code> is the same Home Assistant URL as on the admin page; the sign-in of the connector needs it here:",
           {"code": "net_env"},
           "Restart everything and wait for the certificate:",
           {"code": "net_up"},

@@ -153,6 +153,15 @@
         ]
       },
       {
+        "h": "Optioneel: Aanmelden met Microsoft Entra ID",
+        "b": [
+          "De beheerpagina meldt je aan met je Home Assistant-account. Wil je liever Microsoft Entra ID (Microsoft 365), registreer dan een toepassing in je tenant: platform Web met de omleidings-URI <code>https://&lt;server&gt;/admin/auth/callback</code>, de machtigingen <code>openid</code>, <code>profile</code> en <code>email</code> en een clientgeheim (client secret). De details staan in de <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra-handleiding</a>. Bij lokale toegang meldt Entra alleen aan op de beheerpagina; Claude Desktop en Claude Code blijven persoonlijke tokens gebruiken.",
+          "Meld je eerst af op de beheerpagina en vraag de andere beheerders hetzelfde te doen; een open sessie blijft tot 8 uur werken. <code>&lt;server&gt;</code> is het adres waaronder de beheerpagina nu draait, zoals <code>docker compose exec admin xomtra-admin setup-link</code> het toont. Kopieer daarna dit blok naar een terminal op de server. Het vindt de installatie zelf, vraagt om de tenant-ID, de client-ID en het geheim (het geheim wordt niet getoond), bewaart een kopie van <code>.env</code>, herstart alleen de twee betrokken services en toont een eenmalige link. Wie zich daarmee aanmeldt, wordt beheerder van xomtra.",
+          {"code": "dk_entra"},
+          "Tokens van vóór de omschakeling blijven werken tot je ze intrekt. Maak onder je Entra-account nieuwe aan op <b>MCP-tokens</b>, zet ze in je clients en trek daar daarna de oude in."
+        ]
+      },
+      {
         "h": "Optioneel: Kies hoe xomtra antwoordt",
         "b": [
           "Op de beheerpagina <b>MCP-guardrails</b> kies je de vangrails voor de antwoorden van je assistent. De set <b>Standaard</b> zoekt eerst de relevante gegevens, geeft eerst het antwoord en daarna het bewijs als grafiek of tabel, op een vriendelijke toon. <b>Beknopt</b> antwoordt zo kort mogelijk, en je kunt elke set dupliceren en een eigen set schrijven. Boven elke set geldt altijd een vaste kern: alleen waarden die uit xomtra zijn opgehaald, geen conclusies over iemands aanwezigheid, slaap of gezondheid tenzij je ernaar vraagt, en geen grappen over ongelukken of gevaar voor leven en gezondheid. Een wijziging geldt binnen 30 seconden, zonder herstart."
@@ -234,7 +243,9 @@
       {
         "h": "Schakel om naar toegang vanaf internet",
         "b": [
-          "Voeg in <code>~/xomtra/deploy/compose</code> deze regels met jouw waarden toe aan <code>.env</code>. <code>XOMTRA_HA_URL</code> is dezelfde Home Assistant-URL als op de beheerpagina; de aanmelding van de connector heeft hem hier nodig:",
+          "Ga naar de map van de draaiende installatie. Deze opdracht vraagt Docker erom, dus het werkt ook als een andere gebruiker xomtra heeft geïnstalleerd of als ze is verplaatst; gebruik geen andere kopie van xomtra op de machine:",
+          {"code": "dk_cd"},
+          "Voeg deze regels met jouw waarden toe aan <code>.env</code>. <code>XOMTRA_HA_URL</code> is dezelfde Home Assistant-URL als op de beheerpagina; de aanmelding van de connector heeft hem hier nodig:",
           {"code": "net_env"},
           "Start alles opnieuw en wacht op het certificaat:",
           {"code": "net_up"},
