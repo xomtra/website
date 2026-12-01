@@ -1,0 +1,29 @@
+image: /media/examples/tesla-speed-savings.webp
+width: 1546
+height: 1828
+shot_lang: en
+topic: energy
+client: Claude Desktop
+xomtra: 0.13.0
+tools: [search_catalog, query_sql]
+taken: 2026-12-01
+order: 10
+draft: false
+question:
+  en: Based on the road type where I drove the Tesla, suggest the ideal speed variants in terms of savings, alongside the actual speeds I drove. For the routes, calculate the cost difference between the actual and the optimal speed. Display it in an interactive way, with a 3D geographic map.
+  de: Schlag mir anhand des Straßentyps, auf dem ich mit dem Tesla gefahren bin, die idealen Geschwindigkeiten für maximale Ersparnis vor, neben den tatsächlich gefahrenen. Berechne für die Strecken den Kostenunterschied zwischen tatsächlicher und optimaler Geschwindigkeit. Zeig es interaktiv, mit einer geografischen 3D-Karte.
+  cs: Podle typu silnice, po které jsem jel Teslou, navrhni ideální varianty rychlosti z hlediska úspor vedle rychlostí, kterými jsem skutečně jel. Pro trasy spočítej rozdíl nákladů mezi skutečnou a optimální rychlostí. Zobraz to interaktivně, s 3D geografickou mapou.
+  pl: Na podstawie typu drogi, po której jechałem Teslą, zaproponuj idealne warianty prędkości pod kątem oszczędności obok prędkości, z jakimi faktycznie jechałem. Dla tras oblicz różnicę kosztów między prędkością faktyczną a optymalną. Pokaż to interaktywnie, z geograficzną mapą 3D.
+  nl: Stel op basis van het wegtype waarop ik met de Tesla reed de ideale snelheden voor wat besparing betreft voor, naast de snelheden die ik echt reed. Bereken voor de ritten het kostenverschil tussen de werkelijke en de optimale snelheid. Laat het interactief zien, met een geografische 3D-kaart.
+comment:
+  en: xomtra supplied a week of the car's driving data from the Home Assistant history (speed, distance, position). Claude assigned the road types, estimated the consumption at other speeds and built the interactive page with the 3D map itself. The savings are Claude's estimate from that data, not a calculation by xomtra.
+  de: xomtra hat eine Woche Fahrdaten des Autos aus der Home-Assistant-Historie geliefert (Geschwindigkeit, Strecke, Position). Die Straßentypen, die Schätzung des Verbrauchs bei anderen Geschwindigkeiten und die interaktive Seite mit der 3D-Karte hat Claude selbst erstellt. Die Ersparnis ist Claudes Schätzung aus diesen Daten, keine Berechnung von xomtra.
+  cs: xomtra dodala týden jízdních dat auta z historie Home Assistantu (rychlost, vzdálenost, poloha). Typy silnic, odhad spotřeby při jiných rychlostech a interaktivní stránku s 3D mapou udělal Claude sám. Úspory jsou odhad Clauda z těchto dat, ne výpočet xomtry.
+  pl: xomtra dostarczyła tydzień danych z jazdy samochodu z historii Home Assistanta (prędkość, dystans, pozycja). Typy dróg, oszacowanie zużycia przy innych prędkościach i interaktywną stronę z mapą 3D Claude przygotował sam. Oszczędności to szacunek Claude na podstawie tych danych, a nie obliczenie xomtry.
+  nl: xomtra leverde een week rijgegevens van de auto uit de Home Assistant-geschiedenis (snelheid, afstand, positie). De wegtypes, de schatting van het verbruik bij andere snelheden en de interactieve pagina met de 3D-kaart maakte Claude zelf. De besparing is een schatting van Claude op basis van die data, geen berekening van xomtra.
+alt:
+  en: Interactive page made by Claude. A table of recommended speed by road type with the driver's average, kilometres over the limit, savings and extra time, and below it a 3D satellite map of one trip coloured by speed.
+  de: Interaktive Seite von Claude. Eine Tabelle mit empfohlener Geschwindigkeit nach Straßentyp mit Durchschnitt, Kilometern über dem Limit, Ersparnis und Mehrzeit, darunter eine 3D-Satellitenkarte einer Fahrt, nach Geschwindigkeit eingefärbt.
+  cs: Interaktivní stránka od Clauda. Tabulka doporučené rychlosti podle typu silnice s průměrem řidiče, kilometry nad limit, úsporou a časem navíc, pod ní 3D satelitní mapa jedné jízdy obarvená podle rychlosti.
+  pl: Interaktywna strona przygotowana przez Claude. Tabela zalecanej prędkości według typu drogi ze średnią kierowcy, kilometrami powyżej limitu, oszczędnością i dodatkowym czasem, a pod nią satelitarna mapa 3D jednej trasy pokolorowana według prędkości.
+  nl: Interactieve pagina gemaakt door Claude. Een tabel met aanbevolen snelheid per wegtype met het gemiddelde van de bestuurder, kilometers boven de limiet, besparing en extra tijd, en daaronder een 3D-satellietkaart van één rit, gekleurd naar snelheid.
