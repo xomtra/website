@@ -10,11 +10,11 @@
     "FAQ"
    ],
    "st_h": "Running in three steps",
-   "st_s": "Usually under 15 minutes from download to your first answer.",
+   "st_s": "Often under 15 minutes from download to your first answer.",
    "steps": [
     [
      "Install",
-     "Add-on or Docker. No domain, no port forwarding, no cloud account."
+     "Add-on or Docker. For your home network: no domain, no port forwarding, no cloud account."
     ],
     [
      "Connect",
@@ -32,7 +32,7 @@
    "cta2": "See how it works",
    "note": "Apache 2.0 · no account needed · data stays at home",
    "q": "Why did the heat pump use more energy in October than last year?",
-   "a": "October used <span class='data'>412 kWh</span> vs <span class='data'>349 kWh</span> (+18 %). Most of the difference follows outside temperature (<span class='data'>r = 0.71</span>, 2 h lag). On 9 days the defrost cycle ran twice as often as usual, starting after the firmware update on 14 Oct.",
+   "a": "October used <span class='data'>412</span>&nbsp;kWh vs <span class='data'>349</span>&nbsp;kWh (+18 %). Most of the difference follows outside temperature (<span class='data'>r = 0.71</span>, 2 h lag). On 9 days the defrost cycle ran twice as often as usual, starting after the firmware update on 14 Oct.",
    "you": "You",
    "hm": "Claude with xomtra",
    "f_h": "What xomtra adds to Home Assistant",
@@ -80,45 +80,38 @@
    "c_cols": [
     "",
     "Built-in HA MCP server",
-    "xomtra add-on",
-    "xomtra on its own server"
+    "xomtra"
    ],
    "c_rows": [
     [
      "History",
      "Recorder window (typically 10 days)",
-     "90 days of states by default, about a year at most",
-     "Years, limited only by the disk"
+     "Months to years, depending on the edition"
     ],
     [
      "Analysis",
      "Raw data only",
-     "Correlations, anomalies, weekly summary",
      "Correlations, anomalies, weekly summary"
     ],
     [
      "Can control devices",
      "Yes, unless set to read-only",
-     "No, xomtra only reads",
      "No, xomtra only reads"
     ],
     [
      "Roles and audit",
      "Admin / non-admin",
-     "Reader / Admin, full audit log",
      "Reader / Admin, full audit log"
     ],
     [
      "Load on Home Assistant",
      "Queries hit the HA database",
-     "Own storage; shares memory, CPU and disk with the HA machine",
-     "Own storage, on a machine of your choice"
+     "Own storage; AI questions never hit the HA database"
     ],
     [
      "AI connects from",
      "Wherever Home Assistant is reachable",
-     "Home network only (or VPN)",
-     "Home network, or claude.ai with your own domain"
+     "Home network; with your own server also claude.ai"
     ]
    ],
    "faq_h": "Questions",
@@ -129,7 +122,7 @@
     ],
     [
      "Do I need Claude?",
-     "No, but it is the best fit. Tested with xomtra: Claude Desktop and Claude Code on a computer in your network (with every installation), and Claude.ai when xomtra runs on its own server with a public https:// address (Docker with access from the internet). Other MCP clients that speak Streamable HTTP and can send a personal token should work too, but we have not tested them yet. ChatGPT and other cloud assistants are not supported yet. Your AI subscription is your own; xomtra never pays or sees it."
+     "No, but it is the best fit. Tested with xomtra: Claude Desktop and Claude Code on a computer in your network (with every installation), and claude.ai when xomtra runs on its own server with a public https:// address (Docker with access from the internet). Other MCP clients that speak Streamable HTTP and can send a personal token should work too, but we have not tested them yet. ChatGPT and other cloud assistants are not supported yet. Your AI subscription is your own; xomtra never pays or sees it."
     ],
     [
      "Does my data leave the house?",
@@ -149,7 +142,8 @@
     ]
    ],
    "foot": "xomtra is an independent open source project, not affiliated with Anthropic, the Open Home Foundation or Nabu Casa. Claude and Home Assistant are trademarks of their owners.",
-   "support": "Support xomtra"
+   "support": "Support xomtra",
+   "illu": "illustration"
   },
   "de": {
    "pre_eyebrow": "Öffentliche Beta bald verfügbar · für Home Assistant",
@@ -161,11 +155,11 @@
     "FAQ"
    ],
    "st_h": "In drei Schritten startklar",
-   "st_s": "Meist unter 15 Minuten vom Download bis zur ersten Antwort.",
+   "st_s": "Oft unter 15 Minuten vom Download bis zur ersten Antwort.",
    "steps": [
     [
      "Installieren",
-     "Add-on oder Docker. Keine Domain, keine Portfreigabe, kein Cloud-Konto."
+     "Add-on oder Docker. Fürs Heimnetz: keine Domain, keine Portfreigabe, kein Cloud-Konto."
     ],
     [
      "Verbinden",
@@ -183,7 +177,7 @@
    "cta2": "So funktioniert es",
    "note": "Apache 2.0 · kein Konto nötig · Daten bleiben zu Hause",
    "q": "Warum hat die Wärmepumpe im Oktober mehr verbraucht als letztes Jahr?",
-   "a": "Im Oktober <span class='data'>412 kWh</span> statt <span class='data'>349 kWh</span> (+18 %). Der größte Teil folgt der Außentemperatur (<span class='data'>r = 0,71</span>, 2 h Verzug). An 9 Tagen lief die Abtauung doppelt so oft wie üblich, seit dem Firmware-Update am 14. Okt.",
+   "a": "Im Oktober <span class='data'>412</span>&nbsp;kWh statt <span class='data'>349</span>&nbsp;kWh (+18 %). Der größte Teil folgt der Außentemperatur (<span class='data'>r = 0,71</span>, 2 h Verzug). An 9 Tagen lief die Abtauung doppelt so oft wie üblich, seit dem Firmware-Update am 14. Okt.",
    "you": "Du",
    "hm": "Claude mit xomtra",
    "f_h": "Was xomtra zu Home Assistant hinzufügt",
@@ -231,45 +225,38 @@
    "c_cols": [
     "",
     "Eingebauter MCP-Server von HA",
-    "xomtra als Add-on",
-    "xomtra auf eigenem Server"
+    "xomtra"
    ],
    "c_rows": [
     [
      "Historie",
      "Recorder-Zeitraum (meist 10 Tage)",
-     "Zustände standardmäßig 90 Tage, höchstens etwa ein Jahr",
-     "Jahre, nur durch die Platte begrenzt"
+     "Monate bis Jahre, je nach Variante"
     ],
     [
      "Analyse",
      "Nur Rohdaten",
-     "Zusammenhänge, Anomalien, Wochenbericht",
      "Zusammenhänge, Anomalien, Wochenbericht"
     ],
     [
      "Kann Geräte schalten",
      "Ja, außer mit Read-only-Option",
-     "Nein, xomtra liest nur",
      "Nein, xomtra liest nur"
     ],
     [
      "Rollen und Audit",
      "Admin / Nicht-Admin",
-     "Reader / Admin, vollständiges Protokoll",
      "Reader / Admin, vollständiges Protokoll"
     ],
     [
      "Last auf Home Assistant",
      "Abfragen gehen an die HA-Datenbank",
-     "Eigener Speicher; teilt Arbeitsspeicher, CPU und Platte mit dem HA-Rechner",
-     "Eigener Speicher, auf einem Rechner deiner Wahl"
+     "Eigener Speicher; KI-Fragen gehen nie an die HA-Datenbank"
     ],
     [
      "KI verbindet sich von",
      "Überall, wo Home Assistant erreichbar ist",
-     "Nur aus deinem Heimnetz (oder per VPN)",
-     "Heimnetz, oder claude.ai mit eigener Domain"
+     "Heimnetz; mit eigenem Server auch claude.ai"
     ]
    ],
    "faq_h": "Fragen",
@@ -280,7 +267,7 @@
     ],
     [
      "Brauche ich Claude?",
-     "Nein, aber es passt am besten. Mit xomtra getestet sind Claude Desktop und Claude Code auf einem Rechner in deinem Netz (mit jeder Installation) sowie Claude.ai, wenn xomtra auf einem eigenen Server mit öffentlicher https://-Adresse läuft (Docker mit Zugriff aus dem Internet). Andere MCP-Clients mit Streamable HTTP und persönlichem Token sollten auch funktionieren, wir haben sie aber noch nicht getestet. ChatGPT und andere Cloud-Assistenten werden noch nicht unterstützt. Dein KI-Abo gehört dir; xomtra bezahlt es nicht und sieht es nicht."
+     "Nein, aber es passt am besten. Mit xomtra getestet sind Claude Desktop und Claude Code auf einem Rechner in deinem Netz (mit jeder Installation) sowie claude.ai, wenn xomtra auf einem eigenen Server mit öffentlicher https://-Adresse läuft (Docker mit Zugriff aus dem Internet). Andere MCP-Clients mit Streamable HTTP und persönlichem Token sollten auch funktionieren, wir haben sie aber noch nicht getestet. ChatGPT und andere Cloud-Assistenten werden noch nicht unterstützt. Dein KI-Abo gehört dir; xomtra bezahlt es nicht und sieht es nicht."
     ],
     [
      "Verlassen meine Daten das Haus?",
@@ -300,7 +287,8 @@
     ]
    ],
    "foot": "xomtra ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu Anthropic, der Open Home Foundation oder Nabu Casa. Claude und Home Assistant sind Marken ihrer Inhaber.",
-   "support": "xomtra unterstützen"
+   "support": "xomtra unterstützen",
+   "illu": "Illustration"
   },
   "cs": {
    "pre_eyebrow": "Veřejná beta již brzy · pro Home Assistant",
@@ -312,11 +300,11 @@
     "Otázky"
    ],
    "st_h": "Spuštění ve třech krocích",
-   "st_s": "Od stažení k první odpovědi obvykle do 15 minut.",
+   "st_s": "Od stažení k první odpovědi často do 15 minut.",
    "steps": [
     [
      "Instalace",
-     "Doplněk nebo Docker. Bez domény, bez přesměrování portů, bez cloudového účtu."
+     "Doplněk nebo Docker. Pro domácí síť bez domény, bez přesměrování portů, bez cloudového účtu."
     ],
     [
      "Připojení",
@@ -334,7 +322,7 @@
    "cta2": "Jak to funguje",
    "note": "Apache 2.0 · bez registrace · data zůstávají doma",
    "q": "Proč tepelné čerpadlo v říjnu spotřebovalo víc než loni?",
-   "a": "V říjnu <span class='data'>412 kWh</span> proti <span class='data'>349 kWh</span> (+18 %). Většina rozdílu odpovídá venkovní teplotě (<span class='data'>r = 0,71</span>, zpoždění 2 h). V 9 dnech běželo odmrazování dvakrát častěji než obvykle, od aktualizace firmwaru 14. 10.",
+   "a": "V říjnu <span class='data'>412</span>&nbsp;kWh proti <span class='data'>349</span>&nbsp;kWh (+18 %). Většina rozdílu odpovídá venkovní teplotě (<span class='data'>r = 0,71</span>, zpoždění 2 h). V 9 dnech běželo odmrazování dvakrát častěji než obvykle, od aktualizace firmwaru 14. 10.",
    "you": "Vy",
    "hm": "Claude s xomtrou",
    "f_h": "Co xomtra přidává k Home Assistantu",
@@ -382,45 +370,38 @@
    "c_cols": [
     "",
     "Vestavěný MCP server HA",
-    "xomtra jako doplněk",
-    "xomtra na vlastním serveru"
+    "xomtra"
    ],
    "c_rows": [
     [
      "Historie",
      "Okno recorderu (typicky 10 dní)",
-     "Stavy standardně 90 dní, nejvýš zhruba rok",
-     "Roky, omezené jen diskem"
+     "Měsíce až roky podle varianty"
     ],
     [
      "Analýzy",
      "Jen surová data",
-     "Souvislosti, anomálie, týdenní shrnutí",
      "Souvislosti, anomálie, týdenní shrnutí"
     ],
     [
      "Může ovládat zařízení",
      "Ano, pokud nezapnete read only",
-     "Ne, xomtra jen čte",
      "Ne, xomtra jen čte"
     ],
     [
      "Role a audit",
      "Admin / ne-admin",
-     "Reader / Admin, úplný záznam",
      "Reader / Admin, úplný záznam"
     ],
     [
      "Zátěž Home Assistantu",
      "Dotazy jdou do databáze HA",
-     "Vlastní úložiště; sdílí paměť, procesor a disk se strojem HA",
-     "Vlastní úložiště na stroji podle vaší volby"
+     "Vlastní úložiště; dotazy AI nejdou do databáze HA"
     ],
     [
      "Odkud se AI připojí",
      "Odkudkoli, kde je Home Assistant dostupný",
-     "Jen z domácí sítě (nebo přes VPN)",
-     "Z domácí sítě, nebo claude.ai s vlastní doménou"
+     "Z domácí sítě; s vlastním serverem i z claude.ai"
     ]
    ],
    "faq_h": "Otázky",
@@ -431,7 +412,7 @@
     ],
     [
      "Potřebuji Claude?",
-     "Ne, ale hodí se k němu nejlépe. S xomtrou jsou vyzkoušené Claude Desktop a Claude Code na počítači ve vaší síti (s každou instalací) a Claude.ai, pokud xomtra běží na vlastním serveru s veřejnou adresou https:// (Docker s přístupem z internetu). Další MCP klienti, kteří umí Streamable HTTP a osobní token, by měli fungovat také, zatím jsme je ale nevyzkoušeli. ChatGPT a další cloudoví asistenti zatím podporovaní nejsou. Předplatné AI je vaše, xomtra ho neplatí ani nevidí."
+     "Ne, ale hodí se k němu nejlépe. S xomtrou jsou vyzkoušené Claude Desktop a Claude Code na počítači ve vaší síti (s každou instalací) a claude.ai, pokud xomtra běží na vlastním serveru s veřejnou adresou https:// (Docker s přístupem z internetu). Další MCP klienti, kteří umí Streamable HTTP a osobní token, by měli fungovat také, zatím jsme je ale nevyzkoušeli. ChatGPT a další cloudoví asistenti zatím podporovaní nejsou. Předplatné AI je vaše, xomtra ho neplatí ani nevidí."
     ],
     [
      "Odcházejí moje data z domu?",
@@ -451,7 +432,8 @@
     ]
    ],
    "foot": "xomtra je nezávislý open source projekt bez vazby na Anthropic, Open Home Foundation nebo Nabu Casa. Claude a Home Assistant jsou ochranné známky svých vlastníků.",
-   "support": "Podpořit xomtru"
+   "support": "Podpořit xomtru",
+   "illu": "ilustrace"
   },
   "pl": {
    "pre_eyebrow": "Publiczna beta już wkrótce · dla Home Assistant",
@@ -463,11 +445,11 @@
     "Pytania"
    ],
    "st_h": "Gotowe w trzech krokach",
-   "st_s": "Zwykle poniżej 15 minut od pobrania do pierwszej odpowiedzi.",
+   "st_s": "Często poniżej 15 minut od pobrania do pierwszej odpowiedzi.",
    "steps": [
     [
      "Instalacja",
-     "Dodatek lub Docker. Bez domeny, bez przekierowania portów, bez konta w chmurze."
+     "Dodatek lub Docker. W sieci domowej bez domeny, bez przekierowania portów, bez konta w chmurze."
     ],
     [
      "Połączenie",
@@ -485,7 +467,7 @@
    "cta2": "Jak to działa",
    "note": "Apache 2.0 · bez zakładania konta · dane zostają w domu",
    "q": "Dlaczego pompa ciepła zużyła w październiku więcej niż rok temu?",
-   "a": "W październiku <span class='data'>412 kWh</span> wobec <span class='data'>349 kWh</span> (+18 %). Większość różnicy wynika z temperatury zewnętrznej (<span class='data'>r = 0,71</span>, opóźnienie 2 h). Przez 9 dni odszranianie włączało się dwa razy częściej niż zwykle, od aktualizacji firmware 14.10.",
+   "a": "W październiku <span class='data'>412</span>&nbsp;kWh wobec <span class='data'>349</span>&nbsp;kWh (+18 %). Większość różnicy wynika z temperatury zewnętrznej (<span class='data'>r = 0,71</span>, opóźnienie 2 h). Przez 9 dni odszranianie włączało się dwa razy częściej niż zwykle, od aktualizacji firmware 14.10.",
    "you": "Ty",
    "hm": "Claude z xomtrą",
    "f_h": "Co xomtra dodaje do Home Assistanta",
@@ -533,45 +515,38 @@
    "c_cols": [
     "",
     "Wbudowany serwer MCP w HA",
-    "xomtra jako dodatek",
-    "xomtra na własnym serwerze"
+    "xomtra"
    ],
    "c_rows": [
     [
      "Historia",
      "Okno recordera (zwykle 10 dni)",
-     "Stany domyślnie 90 dni, najwyżej około roku",
-     "Lata, ograniczone tylko dyskiem"
+     "Od miesięcy do lat, zależnie od wariantu"
     ],
     [
      "Analiza",
      "Tylko surowe dane",
-     "Zależności, anomalie, podsumowanie tygodnia",
      "Zależności, anomalie, podsumowanie tygodnia"
     ],
     [
      "Może sterować urządzeniami",
      "Tak, chyba że włączysz tryb read only",
-     "Nie, xomtra tylko czyta",
      "Nie, xomtra tylko czyta"
     ],
     [
      "Role i audyt",
      "Admin / nie-admin",
-     "Reader / Admin, pełny dziennik",
      "Reader / Admin, pełny dziennik"
     ],
     [
      "Obciążenie Home Assistanta",
      "Zapytania trafiają do bazy HA",
-     "Osobny magazyn danych; dzieli pamięć, procesor i dysk z maszyną HA",
-     "Osobny magazyn danych, na wybranej przez Ciebie maszynie"
+     "Osobny magazyn danych; zapytania AI nie trafiają do bazy HA"
     ],
     [
      "Skąd łączy się AI",
      "Skądkolwiek, gdzie dostępny jest Home Assistant",
-     "Tylko z sieci domowej (lub przez VPN)",
-     "Z sieci domowej lub claude.ai z własną domeną"
+     "Z sieci domowej; z własnym serwerem także claude.ai"
     ]
    ],
    "faq_h": "Pytania",
@@ -582,7 +557,7 @@
     ],
     [
      "Czy potrzebuję Claude?",
-     "Nie, ale pasuje najlepiej. Z xomtrą przetestowaliśmy Claude Desktop i Claude Code na komputerze w Twojej sieci (z każdą instalacją) oraz Claude.ai, gdy xomtra działa na własnym serwerze z publicznym adresem https:// (Docker z dostępem z internetu). Inni klienci MCP obsługujący Streamable HTTP i osobisty token też powinni działać, ale jeszcze ich nie przetestowaliśmy. ChatGPT i inne asystenty w chmurze nie są jeszcze obsługiwane. Subskrypcja AI jest Twoja, xomtra za nią nie płaci i jej nie widzi."
+     "Nie, ale pasuje najlepiej. Z xomtrą przetestowaliśmy Claude Desktop i Claude Code na komputerze w Twojej sieci (z każdą instalacją) oraz claude.ai, gdy xomtra działa na własnym serwerze z publicznym adresem https:// (Docker z dostępem z internetu). Inni klienci MCP obsługujący Streamable HTTP i osobisty token też powinni działać, ale jeszcze ich nie przetestowaliśmy. ChatGPT i inne asystenty w chmurze nie są jeszcze obsługiwane. Subskrypcja AI jest Twoja, xomtra za nią nie płaci i jej nie widzi."
     ],
     [
      "Czy moje dane opuszczają dom?",
@@ -602,7 +577,8 @@
     ]
    ],
    "foot": "xomtra to niezależny projekt open source, niezwiązany z Anthropic, Open Home Foundation ani Nabu Casa. Claude i Home Assistant są znakami towarowymi ich właścicieli.",
-   "support": "Wesprzyj xomtra"
+   "support": "Wesprzyj xomtra",
+   "illu": "ilustracja"
   },
   "nl": {
    "pre_eyebrow": "Publieke bèta binnenkort · voor Home Assistant",
@@ -614,11 +590,11 @@
     "FAQ"
    ],
    "st_h": "Draait in drie stappen",
-   "st_s": "Meestal binnen 15 minuten van download tot je eerste antwoord.",
+   "st_s": "Vaak binnen 15 minuten van download tot je eerste antwoord.",
    "steps": [
     [
      "Installeren",
-     "Add-on of Docker. Geen domein, geen port forwarding, geen cloudaccount."
+     "Add-on of Docker. Voor je thuisnetwerk: geen domein, geen port forwarding, geen cloudaccount."
     ],
     [
      "Verbinden",
@@ -636,7 +612,7 @@
    "cta2": "Zo werkt het",
    "note": "Apache 2.0 · geen account nodig · data blijft thuis",
    "q": "Waarom verbruikte de warmtepomp in oktober meer dan vorig jaar?",
-   "a": "In oktober <span class='data'>412 kWh</span> tegenover <span class='data'>349 kWh</span> (+18 %). Het grootste deel van het verschil volgt de buitentemperatuur (<span class='data'>r = 0,71</span>, 2 u vertraging). Op 9 dagen ontdooide de pomp twee keer zo vaak als normaal, sinds de firmware-update van 14 okt.",
+   "a": "In oktober <span class='data'>412</span>&nbsp;kWh tegenover <span class='data'>349</span>&nbsp;kWh (+18 %). Het grootste deel van het verschil volgt de buitentemperatuur (<span class='data'>r = 0,71</span>, 2 u vertraging). Op 9 dagen ontdooide de pomp twee keer zo vaak als normaal, sinds de firmware-update van 14 okt.",
    "you": "Jij",
    "hm": "Claude met xomtra",
    "f_h": "Wat xomtra toevoegt aan Home Assistant",
@@ -684,45 +660,38 @@
    "c_cols": [
     "",
     "Ingebouwde MCP-server van HA",
-    "xomtra als add-on",
-    "xomtra op een eigen server"
+    "xomtra"
    ],
    "c_rows": [
     [
      "Geschiedenis",
      "Recorder-venster (meestal 10 dagen)",
-     "Statussen standaard 90 dagen, hooguit ongeveer een jaar",
-     "Jaren, alleen beperkt door de schijf"
+     "Maanden tot jaren, afhankelijk van de variant"
     ],
     [
      "Analyse",
      "Alleen ruwe data",
-     "Verbanden, afwijkingen, weekoverzicht",
      "Verbanden, afwijkingen, weekoverzicht"
     ],
     [
      "Kan apparaten bedienen",
      "Ja, tenzij read only aan staat",
-     "Nee, xomtra leest alleen",
      "Nee, xomtra leest alleen"
     ],
     [
      "Rollen en audit",
      "Admin / geen admin",
-     "Reader / Admin, volledig auditlog",
      "Reader / Admin, volledig auditlog"
     ],
     [
      "Belasting van Home Assistant",
      "Vragen gaan naar de HA-database",
-     "Eigen opslag; deelt geheugen, CPU en schijf met de HA-machine",
-     "Eigen opslag, op een machine naar keuze"
+     "Eigen opslag; AI-vragen gaan nooit naar de HA-database"
     ],
     [
      "AI verbindt vanaf",
      "Overal waar Home Assistant bereikbaar is",
-     "Alleen je thuisnetwerk (of via VPN)",
-     "Thuisnetwerk, of claude.ai met je eigen domein"
+     "Thuisnetwerk; met een eigen server ook claude.ai"
     ]
    ],
    "faq_h": "Vragen",
@@ -733,7 +702,7 @@
     ],
     [
      "Heb ik Claude nodig?",
-     "Nee, maar het past het best. Getest met xomtra: Claude Desktop en Claude Code op een computer in je netwerk (met elke installatie) en Claude.ai als xomtra op een eigen server draait met een openbaar https://-adres (Docker met toegang vanaf internet). Andere MCP-clients met Streamable HTTP en een persoonlijk token zouden ook moeten werken, maar die hebben we nog niet getest. ChatGPT en andere cloudassistenten worden nog niet ondersteund. Je AI-abonnement is van jou; xomtra betaalt of ziet het niet."
+     "Nee, maar het past het best. Getest met xomtra: Claude Desktop en Claude Code op een computer in je netwerk (met elke installatie) en claude.ai als xomtra op een eigen server draait met een openbaar https://-adres (Docker met toegang vanaf internet). Andere MCP-clients met Streamable HTTP en een persoonlijk token zouden ook moeten werken, maar die hebben we nog niet getest. ChatGPT en andere cloudassistenten worden nog niet ondersteund. Je AI-abonnement is van jou; xomtra betaalt of ziet het niet."
     ],
     [
      "Verlaat mijn data het huis?",
@@ -753,7 +722,8 @@
     ]
    ],
    "foot": "xomtra is een onafhankelijk open-sourceproject en niet verbonden aan Anthropic, de Open Home Foundation of Nabu Casa. Claude en Home Assistant zijn handelsmerken van hun eigenaren.",
-   "support": "Steun xomtra"
+   "support": "Steun xomtra",
+   "illu": "illustratie"
   }
  },
  "LEG": {
@@ -798,7 +768,10 @@
     "and statistics"
    ],
    "ro": "read only",
-   "g": ["guardrails", "fixed core + set from the admin page"],
+   "g": [
+    "guardrails",
+    "fixed core + set from the admin page"
+   ],
    "a1": [
     "1 request",
     "+ token"
@@ -839,7 +812,10 @@
     "a statistiky"
    ],
    "ro": "read only",
-   "g": ["mantinely", "pevné jádro + sada z administrace"],
+   "g": [
+    "mantinely",
+    "pevné jádro + sada z administrace"
+   ],
    "a1": [
     "1 dotaz",
     "+ token"
@@ -880,7 +856,10 @@
     "und Statistiken"
    ],
    "ro": "nur lesend",
-   "g": ["Leitplanken", "fester Kern + Set aus der Admin-Seite"],
+   "g": [
+    "Leitplanken",
+    "fester Kern + Set aus der Admin-Seite"
+   ],
    "a1": [
     "1 Anfrage",
     "+ Token"
@@ -921,7 +900,10 @@
     "i statystyki"
    ],
    "ro": "tylko odczyt",
-   "g": ["zasady", "stały rdzeń + zestaw z administracji"],
+   "g": [
+    "zasady",
+    "stały rdzeń + zestaw z administracji"
+   ],
    "a1": [
     "1 zapytanie",
     "+ token"
@@ -962,7 +944,10 @@
     "en statistieken"
    ],
    "ro": "alleen lezen",
-   "g": ["vangrails", "vaste kern + set uit de beheerpagina"],
+   "g": [
+    "vangrails",
+    "vaste kern + set uit de beheerpagina"
+   ],
    "a1": [
     "1 vraag",
     "+ token"

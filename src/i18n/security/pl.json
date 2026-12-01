@@ -39,7 +39,7 @@
         "xomtra rozpoznaje użytkowników po wewnętrznym identyfikatorze konta, a nie po nazwie czy adresie e-mail, które mogą się zmienić.",
         "<b>Tokeny MCP.</b> W sieci domowej każde urządzenie dostaje własny token, utworzony na stronie <b>Tokeny MCP</b>. Token jest wyświetlany tylko raz. xomtra przechowuje wyłącznie jego kryptograficzny odcisk, nigdy samą wartość tokenu.",
         "Token przejmuje uprawnienia użytkownika, który go utworzył. Administrator może go ograniczyć, na przykład wyłącznie do roli <code>xomtra.Reader</code>. Zmiana roli lub utrata uprawnień zostaje uwzględniona we wszystkich wydanych tokenach w ciągu 30 sekund. Każdy użytkownik może unieważnić swoje tokeny, a administrator dowolny token.",
-        "<b>Dostęp z internetu.</b> Przy połączeniu, na przykład z Claude.ai, logujesz się kontem Home Assistant. Domyślnie wymagane jest przy tym uwierzytelnianie dwuskładnikowe. Przed przyznaniem dostępu xomtra zawsze wyświetla stronę zgody, która wyraźnie podaje tożsamość aplikacji klienckiej. Obca aplikacja nie może więc uzyskać dostępu bez Twojego świadomego potwierdzenia.",
+        "<b>Dostęp z internetu.</b> Przy połączeniu, na przykład z claude.ai, logujesz się kontem Home Assistant. Domyślnie wymagane jest przy tym uwierzytelnianie dwuskładnikowe. Przed przyznaniem dostępu xomtra zawsze wyświetla stronę zgody, która wyraźnie podaje tożsamość aplikacji klienckiej. Obca aplikacja nie może więc uzyskać dostępu bez Twojego świadomego potwierdzenia.",
         "Po zakończeniu logowania xomtra unieważnia otrzymany token Home Assistant i dalej pracuje wyłącznie z własną sesją, domyślnie ważną 180 dni. Claude dostaje tokeny dostępu ważne najwyżej 60 minut. Każde odnowienie tokenu xomtra sprawdza względem własnej sesji i aktualnej roli użytkownika.",
         "Na stronie <b>Tokeny MCP</b> przycisk <b>Rozłącz</b> kończy sesję konektora w ciągu minuty, a na stronie <b>Użytkownicy</b> przycisk <b>Rozłącz wszędzie</b> kończy wszystkie aktywne sesje danego użytkownika, łącznie z administracją.",
         "<b>Zmiany użytkowników.</b> Jeśli xomtra używa tokenu administratora Home Assistant, co pięć minut synchronizuje listę użytkowników. Usunięty lub dezaktywowany użytkownik traci więc dostęp w ciągu kilku minut.",
@@ -93,7 +93,7 @@
           "ul": [
             "<b>Dodatek do Home Assistant:</b> port MCP jest przeznaczony dla klientów w sieci lokalnej, na przykład Claude Desktop lub Claude Code. Komunikacja odbywa się przez nieszyfrowany HTTP, dlatego jest przeznaczona tylko dla zaufanej sieci lokalnej. Nie jest zaprojektowana do bezpośredniego wystawienia do internetu.",
             "<b>Docker:</b> komunikacja w sieci domowej odbywa się przez HTTPS z własnym lokalnym urzędem certyfikacji xomtry.",
-            "<b>Dostęp z internetu</b> (dla Claude.ai): xomtra działa za reverse proxy Caddy z certyfikatami Let's Encrypt. Z internetu dostępne są tylko strony logowania. Interfejsy danych odpowiadają wyłącznie na opublikowane adresy Claude. Logujesz się kontem Home Assistant albo przez Microsoft Entra ID, jeśli z niego korzystasz."
+            "<b>Dostęp z internetu</b> (dla claude.ai): xomtra działa za reverse proxy Caddy z certyfikatami Let's Encrypt. Z internetu dostępne są tylko strony logowania. Interfejsy danych odpowiadają wyłącznie na opublikowane adresy Claude. Logujesz się kontem Home Assistant albo przez Microsoft Entra ID, jeśli z niego korzystasz."
           ]
         }
       ]
