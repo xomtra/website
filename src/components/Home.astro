@@ -16,23 +16,25 @@ const ui = G[lang].ui;
 // Real examples replace the list of typical questions once there are enough of them.
 const examples = await allExamples();
 const showEx = examples.length >= HOME_MIN;
+// The eyebrow's second part (" · for Home Assistant") hides on phones so the pill stays on one line.
+const eyebrow = (LAUNCHED ? t.eyebrow : t.pre_eyebrow).split(" · ");
 const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 250,20 275,13 300,15";
 ---
 <div class="hero" id="top">
   <svg class="art" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 520 C 380 520, 760 90, 1240 80" stroke="var(--accent)" stroke-opacity=".28"/><path d="M-40 90 C 380 90, 760 520, 1240 520" stroke="var(--ink)" stroke-opacity=".12"/></svg>
   <div class="wrap">
     <div>
-      <span class="eyebrow"><i></i>{LAUNCHED ? t.eyebrow : t.pre_eyebrow}</span>
+      <span class="eyebrow"><i></i>{eyebrow[0]}{eyebrow[1] && <span class="ey2"> · {eyebrow[1]}</span>}</span>
       <h1>{t.h1}</h1>
       <p class="lead">{t.lead}</p>
       <div class="ctas">
         <a class="btn primary" href={LAUNCHED ? `#install-${lang}` : betaPath(lang)}>{LAUNCHED ? t.cta1 : t.pre_cta} →</a>
-        <a class="btn" href={`#how-${lang}`}>{t.cta2}</a>
+        <a class="btn" href={`#flow-${lang}`}>{t.cta2}</a>
       </div>
       <p class="note">{t.note}</p>
     </div>
     <div class="console" aria-label="Example">
-      <div class="bar"><b></b><b></b><b></b><span>xomtra · example</span><em>● read-only</em></div>
+      <div class="bar"><b></b><b></b><b></b><span>xomtra · {t.illu}</span><em>● read-only</em></div>
       <div class="body">
         <div class="msg q"><span class="who">{t.you}</span>{t.q}</div>
         <div class="msg a"><span class="who">{t.hm}</span><Fragment set:html={t.a} />
@@ -72,6 +74,8 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
   </table></div>
 </div></section>
 
+<Editions lang={lang} />
+
 <section id={`steps-${lang}`}><div class="wrap">
   <h2>{t.st_h}</h2><p class="sub">{t.st_s}</p>
   <div class="steps">{t.steps.map((s, i) => <div class="step"><span class="n">0{i + 1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div>
@@ -87,8 +91,6 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
     <div class="inst later"><h3>{i[0]}<span class="soon">{ui.soon}</span></h3><p>{i[1]}</p><code>{i[2]}</code></div>
   ))}</div>
 </div></section>
-
-<Editions lang={lang} />
 
 <section id={`flow-${lang}`}><div class="wrap">
   <h2>{FLOW[lang].h}</h2><p class="sub">{FLOW[lang].s}</p>

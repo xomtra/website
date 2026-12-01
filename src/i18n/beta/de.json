@@ -15,7 +15,7 @@
         {"ul": [
           "<b>Home-Assistant-Add-on:</b> Home Assistant OS oder Supervised auf einer SSD mit mindestens 4 GB RAM.",
           "<b>Docker Compose:</b> ein Linux-Rechner mit Docker, SSD und mindestens 4 GB RAM, empfohlen 8 GB.",
-          "Ein KI-Assistent, den wir getestet haben: Claude Desktop oder Claude Code auf einem Rechner in deinem Netzwerk. Claude.ai nur mit Docker auf einem Server mit öffentlicher https://-Adresse."
+          "Ein KI-Assistent, den wir getestet haben: Claude Desktop oder Claude Code auf einem Rechner in deinem Netzwerk. claude.ai nur mit Docker auf einem Server mit öffentlicher https://-Adresse."
         ]},
         "Die genauen Anforderungen stehen in den Installationsanleitungen. Du musst kein Entwickler sein, solltest aber ein Log lesen und einer Anleitung Schritt für Schritt folgen können."
       ]
