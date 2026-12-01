@@ -121,13 +121,13 @@
         "Většinu kódu, testů a dokumentace xomtry píše AI (Claude). Vlastník projektu rozhoduje o návrhu, schvaluje a začleňuje každou změnu a jako jediný vydává nové verze. Navíc:",
         {
           "ul": [
-            "každou změnu xomtry reviduje jiná relace AI než ta, která ji napsala,",
+            "pravidla vyžadují, aby každou změnu xomtry revidovala jiná relace AI než ta, která ji napsala; výjimky, například při výpadku revize, popisuje metodika,",
             "u změn týkajících se bezpečnosti píše negativní testy další relace a vlastník před začleněním projde bezpečnostní checklist."
           ]
         },
-        "Tento postup otevřeně popisujeme v <a href=\"https://github.com/xomtra/prcat\">metodice PRCAT ↗</a> (CC BY 4.0). Uvádí i své slabiny, například že autor i revidenti pocházejí ze stejné rodiny modelů.",
+        "Tento postup otevřeně popisujeme v <a href=\"https://github.com/xomtra/prcat/blob/main/README.cs.md\">metodice PRCAT ↗</a> (CC BY 4.0). Uvádí i své slabiny, například že autor i revidenti pocházejí ze stejné rodiny modelů.",
         {
-          "note": "Nezávislá revize a testy snižují riziko chyb. Bezpečnostní audit ale nenahrazují."
+          "note": "Revize jinou relací a testy snižují riziko chyb. Bezpečnostní audit ale nenahrazují."
         }
       ]
     },
