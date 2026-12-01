@@ -215,7 +215,18 @@
       {
         "h": "Token und Claudes Adressen vorbereiten",
         "b": [
-          "Erstellen Sie in Cloudflare ein API-Token aus der Vorlage <b>Edit zone DNS</b>, beschränkt auf diese eine Zone. Caddy holt und erneuert damit das Let's-Encrypt-Zertifikat, also behalten Sie es.",
+          "Caddy braucht ein Cloudflare-API-Token: Damit legt es beim Ausstellen des Zertifikats und bei jeder Erneuerung (etwa alle 60 Tage) den Eintrag <code>_acme-challenge</code> an. Erstellen Sie es so:",
+          {"ul": [
+            "Öffnen Sie in Cloudflare <b>My Profile → API Tokens → Create Token</b> und wählen Sie die Vorlage <b>Edit zone DNS</b>.",
+            "<b>Permissions:</b> Behalten Sie <code>Zone → DNS → Edit</code> und fügen Sie eine Zeile <code>Zone → Zone → Read</code> hinzu (Caddy findet damit die Zone).",
+            "<b>Zone Resources:</b> <code>Include → Specific zone</code> und nur Ihre Domain, z. B. <code>example.org</code>. Nicht <i>All zones</i>.",
+            "Optional <b>Client IP Address Filtering</b> auf Ihre öffentliche IP, aber nur bei fester Adresse: Nach einem IP-Wechsel würde die Erneuerung scheitern.",
+            "Optional eine <b>TTL</b> (Ablaufdatum). Danach scheitert die nächste Erneuerung und das Zertifikat läuft innerhalb eines Monats ab. Setzen Sie sich also eine Erinnerung und tauschen Sie das Token rechtzeitig. Ohne TTL tauschen Sie es mindestens einmal im Jahr.",
+            "<b>Continue to summary → Create Token</b> und kopieren Sie den Wert. Cloudflare zeigt ihn nur einmal."
+          ]},
+          "Das Token ist ein Geheimnis: Wer es hat, kann das DNS Ihrer Domain ändern. Fügen Sie es nicht in einen Chat, ein Issue oder einen Screenshot ein; es gehört nur in die <code>.env</code>, die nur ihr Besitzer lesen kann (<code>chmod 600</code>, das setzt schon die Installation). Dieser Block fragt das Token ab, ohne es anzuzeigen (es bleibt nicht in der Shell-History), prüft es bei Cloudflare, schreibt es in die <code>.env</code> (ein älterer Wert wird ersetzt) und startet nur Caddy neu:",
+          {"code": "net_token"},
+          {"note": "Die Prüfung zeigt nur, dass das Token aktiv ist und wie viele Zonen es sieht. Ob es DNS ändern darf, zeigt sich beim ersten Zertifikat (<code>certificate obtained</code> im Caddy-Log)."},
           "Die aktuellen ausgehenden IP-Bereiche von Claude stehen in der Dokumentation von Anthropic (API → IP addresses). Nur sie dürfen den MCP-Endpunkt aufrufen.",
           "Die Admin-Seite zieht nach <code>https://xomtra.example.org/admin/</code> um und bleibt nur aus Ihrem privaten Netz offen. Damit Ihr Rechner zu Hause sie erreicht, legen Sie einen lokalen DNS-Eintrag für den Namen auf die LAN-Adresse des Servers an (Router, Pi-hole) oder schalten Sie NAT-Loopback im Router ein."
         ]
@@ -243,6 +254,17 @@
           "Öffnen Sie auf <a href=\"https://claude.ai\">claude.ai</a> <b>Settings → Connectors → Add custom connector</b>, nennen Sie ihn <code>xomtra</code> und geben Sie <code>https://xomtra.example.org/mcp</code> ein. OAuth Client ID und Secret bleiben leer; Claude registriert sich selbst.",
           "Klicken Sie auf <b>Connect</b>: die Zustimmungsseite von xomtra, dann die Home-Assistant-Anmeldung mit Zwei-Faktor-Authentifizierung, dann zurück zu Claude. Ihr Browser muss Home Assistant in dem Moment erreichen, verbinden Sie also zu Hause oder über VPN; danach funktioniert der Connector überall.",
           "Home-Assistant-Administratoren haben sofort Zugriff, immer mit der Rolle <code>xomtra.Admin</code>. Andere erscheinen nach ihrem ersten Versuch auf der Admin-Seite <b>Benutzer</b>, wo Sie ihnen eine Rolle geben. Hat der Home-Assistant-Token, mit dem xomtra liest, keine Administratorrechte, merkt xomtra nicht, wenn Sie jemanden in Home Assistant entfernen: Klicken Sie dann auch auf <b>Überall trennen</b> und nehmen Sie der Person die Rolle."
+        ]
+      },
+      {
+        "h": "Tauschen Sie das Cloudflare-Token regelmäßig",
+        "b": [
+          "Mindestens einmal im Jahr, vor Ablauf der TTL und sofort, wenn es nach außen gelangt sein könnte (geteilter Screenshot, kopierte <code>.env</code>, verlorenes Backup):",
+          {"ul": [
+            "In Cloudflare <b>My Profile → API Tokens</b>, beim Token das Menü <b>⋯ → Roll</b>. Der alte Wert gilt sofort nicht mehr, der neue wird einmal angezeigt.",
+            "Führen Sie den Block aus dem Schritt „Token und Claudes Adressen vorbereiten“ erneut aus und fügen Sie den neuen Wert ein. Er ersetzt die Zeile in der <code>.env</code> und startet Caddy neu; das Zertifikat bleibt."
+          ]},
+          "Caddy braucht das Token nur zum Ausstellen und Erneuern, eine kurze Pause zwischen beiden Schritten unterbricht den Connector nicht. Bei Verdacht auf ein Leck prüfen Sie in Cloudflare auch die DNS-Einträge und das Audit-Log der Zone."
         ]
       },
       {
