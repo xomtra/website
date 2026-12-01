@@ -2,9 +2,9 @@
 
 One example = one `<id>.yaml` here plus its screenshot in `public/media/examples/`.
 Screenshots never come into this public repository unchecked: personal and network details
-(IP addresses, host names, entity IDs and names, people, tokens, location, other chats) are covered
-with solid blocks (not blur), the window is cropped, metadata is stripped, and the owner approves the
-redacted image before the pull request. The text of Claude's answer is never edited.
+(IP addresses, host names, entity IDs and names, people, tokens, location, other chats) are reviewed
+and, unless the owner decides otherwise, covered with solid blocks (not blur). Metadata is stripped,
+and the owner approves the final image before it is added. The text of Claude's answer is never edited.
 Only examples from a released xomtra version, using tools that exist in that release.
 
 The page /examples/ and the link in the menu appear with the first published example;
