@@ -106,7 +106,7 @@
     [
      "Load on Home Assistant",
      "Queries hit the HA database",
-     "Own storage, queries never hit the HA database"
+     "Own storage; AI questions never hit the HA database"
     ],
     [
      "AI connects from",
@@ -251,7 +251,7 @@
     [
      "Last auf Home Assistant",
      "Abfragen gehen an die HA-Datenbank",
-     "Eigener Speicher, Abfragen gehen nie an die HA-Datenbank"
+     "Eigener Speicher; KI-Fragen gehen nie an die HA-Datenbank"
     ],
     [
      "KI verbindet sich von",
@@ -396,7 +396,7 @@
     [
      "Zátěž Home Assistantu",
      "Dotazy jdou do databáze HA",
-     "Vlastní úložiště, dotazy nejdou do databáze HA"
+     "Vlastní úložiště; dotazy AI nejdou do databáze HA"
     ],
     [
      "Odkud se AI připojí",
@@ -541,7 +541,7 @@
     [
      "Obciążenie Home Assistanta",
      "Zapytania trafiają do bazy HA",
-     "Osobny magazyn danych, zapytania nie trafiają do bazy HA"
+     "Osobny magazyn danych; zapytania AI nie trafiają do bazy HA"
     ],
     [
      "Skąd łączy się AI",
@@ -686,7 +686,7 @@
     [
      "Belasting van Home Assistant",
      "Vragen gaan naar de HA-database",
-     "Eigen opslag, vragen gaan nooit naar de HA-database"
+     "Eigen opslag; AI-vragen gaan nooit naar de HA-database"
     ],
     [
      "AI verbindt vanaf",
