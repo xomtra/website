@@ -1,17 +1,17 @@
 ---
-// One example as a card (home page): the question, then the screenshot that opens enlarged over the page.
-import type { Lang } from "../config";
+// One example as a card (home page): the question and a preview of the answer.
+// The whole card links to the same example on the Examples page (anchor = example id).
+import { examplesPath, type Lang } from "../config";
 import { EX } from "../i18n";
 import { imageFor, type Example } from "../lib/examples";
-import Shot from "./Shot.astro";
 
 interface Props { lang: Lang; ex: Example }
 const { lang, ex } = Astro.props;
 const x = EX[lang];
 const img = imageFor(ex, lang);
 ---
-<article class="xcard">
+<a class="xcard" href={`${examplesPath(lang)}#${ex.id}`}>
   <div class="xq"><span class="who">{x.you}</span><p class="xbubble">{ex.data.question[lang]}</p></div>
-  <Shot lang={lang} id={`home-${ex.id}`} src={img} alt={ex.data.alt[lang]} width={ex.data.width} height={ex.data.height} />
-  <p class="xfoot"><span class="xchip t">{x.topics[ex.data.topic]}</span><span class="xchip">xomtra {ex.data.xomtra}</span></p>
-</article>
+  <div class="xshot"><img src={img} alt={ex.data.alt[lang]} width={ex.data.width} height={ex.data.height} loading="lazy" decoding="async"></div>
+  <p class="xfoot"><span class="xchip t">{x.topics[ex.data.topic]}</span><span class="xgo">{x.show} →</span></p>
+</a>

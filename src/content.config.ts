@@ -35,6 +35,8 @@ const examples = defineCollection({
     taken: z.coerce.date(),
     order: z.number().int().default(100),
     draft: z.boolean().default(false),
+    // true when the question text differs from the screenshot (e.g. a brand name replaced)
+    question_edited: z.boolean().default(false),
     question: perLang,
     comment: perLang,
     alt: perLang,

@@ -1,4 +1,4 @@
-image: /media/examples/tesla-speed-savings.webp
+image: /media/examples/car-speed-savings.webp
 width: 1546
 height: 1828
 shot_lang: en
@@ -9,12 +9,13 @@ tools: [search_catalog, query_sql]
 taken: 2026-12-01
 order: 10
 draft: false
+question_edited: true
 question:
-  en: Based on the road type where I drove the Tesla, suggest the ideal speed variants in terms of savings, alongside the actual speeds I drove. For the routes, calculate the cost difference between the actual and the optimal speed. Display it in an interactive way, with a 3D geographic map.
-  de: Schlag mir anhand des Straßentyps, auf dem ich mit dem Tesla gefahren bin, die idealen Geschwindigkeiten für maximale Ersparnis vor, neben den tatsächlich gefahrenen. Berechne für die Strecken den Kostenunterschied zwischen tatsächlicher und optimaler Geschwindigkeit. Zeig es interaktiv, mit einer geografischen 3D-Karte.
-  cs: Podle typu silnice, po které jsem jel Teslou, navrhni ideální varianty rychlosti z hlediska úspor vedle rychlostí, kterými jsem skutečně jel. Pro trasy spočítej rozdíl nákladů mezi skutečnou a optimální rychlostí. Zobraz to interaktivně, s 3D geografickou mapou.
-  pl: Na podstawie typu drogi, po której jechałem Teslą, zaproponuj idealne warianty prędkości pod kątem oszczędności obok prędkości, z jakimi faktycznie jechałem. Dla tras oblicz różnicę kosztów między prędkością faktyczną a optymalną. Pokaż to interaktywnie, z geograficzną mapą 3D.
-  nl: Stel op basis van het wegtype waarop ik met de Tesla reed de ideale snelheden voor wat besparing betreft voor, naast de snelheden die ik echt reed. Bereken voor de ritten het kostenverschil tussen de werkelijke en de optimale snelheid. Laat het interactief zien, met een geografische 3D-kaart.
+  en: Based on the road type where I drove the car, suggest the ideal speed variants in terms of savings, alongside the actual speeds I drove. For the routes, calculate the cost difference between the actual and the optimal speed. Display it in an interactive way, with a 3D geographic map.
+  de: Schlag mir anhand des Straßentyps, auf dem ich mit dem Auto gefahren bin, die idealen Geschwindigkeiten für maximale Ersparnis vor, neben den tatsächlich gefahrenen. Berechne für die Strecken den Kostenunterschied zwischen tatsächlicher und optimaler Geschwindigkeit. Zeig es interaktiv, mit einer geografischen 3D-Karte.
+  cs: Podle typu silnice, po které jsem jel autem, navrhni ideální varianty rychlosti z hlediska úspor vedle rychlostí, kterými jsem skutečně jel. Pro trasy spočítej rozdíl nákladů mezi skutečnou a optimální rychlostí. Zobraz to interaktivně, s 3D geografickou mapou.
+  pl: Na podstawie typu drogi, po której jechałem samochodem, zaproponuj idealne warianty prędkości pod kątem oszczędności obok prędkości, z jakimi faktycznie jechałem. Dla tras oblicz różnicę kosztów między prędkością faktyczną a optymalną. Pokaż to interaktywnie, z geograficzną mapą 3D.
+  nl: Stel op basis van het wegtype waarop ik met de auto reed de ideale snelheden voor wat besparing betreft voor, naast de snelheden die ik echt reed. Bereken voor de ritten het kostenverschil tussen de werkelijke en de optimale snelheid. Laat het interactief zien, met een geografische 3D-kaart.
 comment:
   en: xomtra supplied a week of the car's driving data from the Home Assistant history (speed, distance, position). Claude assigned the road types, estimated the consumption at other speeds and built the interactive page with the 3D map itself. The savings are Claude's estimate from that data, not a calculation by xomtra.
   de: xomtra hat eine Woche Fahrdaten des Autos aus der Home-Assistant-Historie geliefert (Geschwindigkeit, Strecke, Position). Die Straßentypen, die Schätzung des Verbrauchs bei anderen Geschwindigkeiten und die interaktive Seite mit der 3D-Karte hat Claude selbst erstellt. Die Ersparnis ist Claudes Schätzung aus diesen Daten, keine Berechnung von xomtra.
