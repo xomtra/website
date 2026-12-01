@@ -17,7 +17,6 @@
   "m_client": "Client",
   "m_tools": "xomtra tools",
   "m_taken": "Taken",
-  "zoom": "Full size",
   "orig": {
    "en": "Original question in English",
    "de": "Original question in German",
@@ -29,8 +28,7 @@
   "home_h": "Questions people ask, and what they get back",
   "home_s": "Screenshots from an ordinary home: the question and Claude's answer with xomtra, nothing rewritten.",
   "more": "All examples",
-  "close": "Close",
-  "original": "Open the original image"
+  "show": "Show the answer"
  },
  "de": {
   "nav": "Beispiele",
@@ -50,7 +48,6 @@
   "m_client": "Client",
   "m_tools": "xomtra-Werkzeuge",
   "m_taken": "Aufgenommen",
-  "zoom": "Volle Größe",
   "orig": {
    "en": "Originalfrage auf Englisch",
    "de": "Originalfrage auf Deutsch",
@@ -62,8 +59,7 @@
   "home_h": "Was Leute fragen und was sie zurückbekommen",
   "home_s": "Screenshots aus einem ganz normalen Zuhause: die Frage und die Antwort von Claude mit xomtra, nichts umgeschrieben.",
   "more": "Alle Beispiele",
-  "close": "Schließen",
-  "original": "Originalbild öffnen"
+  "show": "Antwort ansehen"
  },
  "cs": {
   "nav": "Ukázky",
@@ -83,7 +79,6 @@
   "m_client": "Klient",
   "m_tools": "Nástroje xomtry",
   "m_taken": "Pořízeno",
-  "zoom": "Plná velikost",
   "orig": {
    "en": "Původní dotaz v angličtině",
    "de": "Původní dotaz v němčině",
@@ -95,8 +90,7 @@
   "home_h": "Na co se lidé ptají a co dostanou",
   "home_s": "Screenshoty z běžné domácnosti: dotaz a odpověď, kterou Claude dal s xomtrou, nic přepsaného.",
   "more": "Všechny ukázky",
-  "close": "Zavřít",
-  "original": "Otevřít původní obrázek"
+  "show": "Zobrazit odpověď"
  },
  "pl": {
   "nav": "Przykłady",
@@ -116,7 +110,6 @@
   "m_client": "Klient",
   "m_tools": "Narzędzia xomtry",
   "m_taken": "Wykonano",
-  "zoom": "Pełny rozmiar",
   "orig": {
    "en": "Oryginalne pytanie po angielsku",
    "de": "Oryginalne pytanie po niemiecku",
@@ -128,8 +121,7 @@
   "home_h": "O co pytają użytkownicy i co dostają w odpowiedzi",
   "home_s": "Zrzuty ekranu ze zwykłego domu: pytanie i odpowiedź Claude z xomtrą, bez przeróbek.",
   "more": "Wszystkie przykłady",
-  "close": "Zamknij",
-  "original": "Otwórz oryginalny obraz"
+  "show": "Pokaż odpowiedź"
  },
  "nl": {
   "nav": "Voorbeelden",
@@ -149,7 +141,6 @@
   "m_client": "Client",
   "m_tools": "xomtra-tools",
   "m_taken": "Gemaakt",
-  "zoom": "Volledige grootte",
   "orig": {
    "en": "Oorspronkelijke vraag in het Engels",
    "de": "Oorspronkelijke vraag in het Duits",
@@ -161,7 +152,6 @@
   "home_h": "Wat mensen vragen en wat ze terugkrijgen",
   "home_s": "Screenshots uit een gewoon huis: de vraag en het antwoord van Claude met xomtra, niets herschreven.",
   "more": "Alle voorbeelden",
-  "close": "Sluiten",
-  "original": "Originele afbeelding openen"
+  "show": "Bekijk het antwoord"
  }
 }
