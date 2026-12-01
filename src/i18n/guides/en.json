@@ -215,16 +215,16 @@
       {
         "h": "Prepare the token and Claude's addresses",
         "b": [
-          "Caddy needs a Cloudflare API token: it creates the <code>_acme-challenge</code> record with it when it issues the certificate and at every renewal (about every 60 days). Create it like this:",
+          "Caddy needs a Cloudflare API token: it creates the <code>_acme-challenge</code> record with it when it issues the certificate and at every renewal (always well before it expires). Create it like this:",
           {"ul": [
             "In Cloudflare open <b>My Profile → API Tokens → Create Token</b> and pick the template <b>Edit zone DNS</b>.",
             "<b>Permissions:</b> keep <code>Zone → DNS → Edit</code> and add a row <code>Zone → Zone → Read</code> (Caddy uses it to find the zone).",
             "<b>Zone Resources:</b> <code>Include → Specific zone</code> and only your domain, e.g. <code>example.org</code>. Not <i>All zones</i>.",
-            "Optionally <b>Client IP Address Filtering</b> to your public IP, but only with a static address: after an IP change the renewal would fail.",
-            "Optionally a <b>TTL</b> (end date). When it expires the next renewal fails and the certificate runs out within a month, so set a reminder and rotate the token in time. Without a TTL, rotate it at least once a year.",
+            "Optionally <b>Client IP Address Filtering</b> to your public IP, but only with a static address: after an IP change the renewal would fail. If the server has public IPv6, add that address (or prefix) too, or skip the filter.",
+            "Optionally a <b>TTL</b> (end date). When it expires the next renewal fails and the certificate runs out within weeks, so set a reminder and rotate the token in time. Without a TTL, rotate it at least once a year.",
             "<b>Continue to summary → Create Token</b> and copy the value. Cloudflare shows it only once."
           ]},
-          "The token is a secret: whoever has it can change the DNS of your domain. Do not paste it into a chat, an issue or a screenshot; it belongs only in <code>.env</code>, which only its owner can read (<code>chmod 600</code>, the install already sets it). This block asks for the token without showing it (it stays out of the shell history), checks it at Cloudflare (it refuses a token that sees no zone or more than one), writes it to <code>.env</code> (replacing an older value) and, if access from the internet is already on, restarts only Caddy:",
+          "The token is a secret: whoever has it can change the DNS of your domain. Do not paste it into a chat, an issue or a screenshot; it belongs only in <code>.env</code>, which only its owner can read (<code>chmod 600</code>, the install already sets it). This block asks for the token without showing it (it stays out of the shell history), checks it at Cloudflare (it refuses a token that sees no zone or more than one), writes it to <code>.env</code> (replacing an older value) and restarts only Caddy (in local mode it ignores the token):",
           {"code": "net_token"},
           {"note": "The check shows only that the token is active and how many zones it sees. Whether it may edit DNS shows at the first certificate (<code>certificate obtained</code> in the Caddy log)."},
           "Take Claude's current outbound IP ranges from Anthropic's documentation (API → IP addresses). Only these may call the MCP endpoint.",

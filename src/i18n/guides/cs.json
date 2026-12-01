@@ -215,16 +215,16 @@
       {
         "h": "Připravte token a adresy Claude",
         "b": [
-          "Caddy potřebuje API token Cloudflare: při vydání certifikátu a při každém obnovení (zhruba po 60 dnech) jím vytvoří záznam <code>_acme-challenge</code>. Vytvořte ho takto:",
+          "Caddy potřebuje API token Cloudflare: při vydání certifikátu a při každém obnovení (vždy s předstihem před vypršením) jím vytvoří záznam <code>_acme-challenge</code>. Vytvořte ho takto:",
           {"ul": [
             "V Cloudflare otevřete <b>My Profile → API Tokens → Create Token</b> a zvolte šablonu <b>Edit zone DNS</b>.",
             "<b>Permissions:</b> ponechte <code>Zone → DNS → Edit</code> a přidejte řádek <code>Zone → Zone → Read</code> (Caddy podle něj hledá zónu).",
             "<b>Zone Resources:</b> <code>Include → Specific zone</code> a jen vaše doména, např. <code>example.org</code>. Ne <i>All zones</i>.",
-            "Volitelně <b>Client IP Address Filtering</b> na vaši veřejnou IP, ale jen při pevné adrese: po změně IP by obnovení certifikátu selhalo.",
-            "Volitelně <b>TTL</b> (datum konce platnosti). Po vypršení selže další obnovení a certifikát do měsíce vyprší, takže si dejte připomínku a token včas vyměňte. Bez TTL ho měňte aspoň jednou ročně.",
+            "Volitelně <b>Client IP Address Filtering</b> na vaši veřejnou IP, ale jen při pevné adrese: po změně IP by obnovení certifikátu selhalo. Má-li server veřejnou IPv6, přidejte i ji (nebo prefix), jinak filtr vynechte.",
+            "Volitelně <b>TTL</b> (datum konce platnosti). Po vypršení selže další obnovení a certifikát během několika týdnů vyprší, takže si dejte připomínku a token včas vyměňte. Bez TTL ho měňte aspoň jednou ročně.",
             "<b>Continue to summary → Create Token</b> a hodnotu zkopírujte. Cloudflare ji ukáže jen jednou."
           ]},
-          "Token je tajemství: kdo ho má, může měnit DNS vaší domény. Nevkládejte ho do chatu, issue ani na snímek obrazovky; patří jen do <code>.env</code>, který může číst jen vlastník (<code>chmod 600</code>, nastavuje ho už instalace). Tento blok se na token zeptá bez zobrazení (nezůstane v historii shellu), ověří ho v Cloudflare (token, který nevidí žádnou zónu nebo jich vidí víc, odmítne), zapíše do <code>.env</code> (starší hodnotu nahradí) a pokud už běží přístup z internetu, restartuje jen Caddy:",
+          "Token je tajemství: kdo ho má, může měnit DNS vaší domény. Nevkládejte ho do chatu, issue ani na snímek obrazovky; patří jen do <code>.env</code>, který může číst jen vlastník (<code>chmod 600</code>, nastavuje ho už instalace). Tento blok se na token zeptá bez zobrazení (nezůstane v historii shellu), ověří ho v Cloudflare (token, který nevidí žádnou zónu nebo jich vidí víc, odmítne), zapíše do <code>.env</code> (starší hodnotu nahradí) a restartuje jen Caddy (v lokálním režimu token ignoruje):",
           {"code": "net_token"},
           {"note": "Kontrola ukáže jen, že je token aktivní a kolik zón vidí. Jestli smí upravovat DNS, se ukáže až u prvního certifikátu (<code>certificate obtained</code> v logu Caddy)."},
           "Aktuální odchozí IP rozsahy Claude najdete v dokumentaci Anthropicu (API → IP addresses). Jen z nich smí přijít volání MCP.",
