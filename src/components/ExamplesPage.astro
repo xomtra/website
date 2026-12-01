@@ -1,7 +1,7 @@
 ---
 // Examples page: real answers of Claude with xomtra, grouped by topic. No JavaScript:
 // the topic chips are anchors; each example has its id as anchor (home page cards link to it).
-// Screenshots are shown across the full content width, readable without enlarging.
+// Screenshots sit next to the text and do not expand.
 import Base from "../layouts/Base.astro";
 import { SITE, examplesPath, pathFor, type Lang } from "../config";
 import { EX } from "../i18n";
@@ -58,8 +58,6 @@ const crumbs = {
               <span class="who">{x.you}</span>
               <p class="xbubble big">{e.data.question[lang]}</p>
               {shotLang !== lang && <p class="xorig">{x.orig[shotLang]}: {qo}{e.data.question[shotLang]}{qc}</p>}
-            </div>
-            <div class="xside">
               <h3>{x.comment}</h3>
               <p class="xc">{e.data.comment[lang]}</p>
               <dl class="xmeta">

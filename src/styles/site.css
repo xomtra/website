@@ -310,10 +310,8 @@ a.xcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .xtopics a:hover{color:var(--ink);border-color:var(--muted)}
 .xgroup{padding-top:28px;scroll-margin-top:80px}
 .xgroup>h2{font-size:clamp(22px,2.8vw,28px);margin:0 0 4px}
-.xex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start;scroll-margin-top:84px}
-.xex>.xshot{grid-column:1/-1}
+.xex{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start;scroll-margin-top:84px}
 .xex:target{border:1px solid var(--accent);border-radius:14px;padding:24px;margin-block:12px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
-.xside h3:first-child{margin-top:0}
 .xside{min-width:0}
 .xorig{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin:10px 0 0}
 .xside h3{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:22px 0 8px}
