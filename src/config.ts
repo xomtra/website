@@ -2,6 +2,8 @@
 export const LAUNCHED = import.meta.env.PUBLIC_LAUNCHED === "1";
 export const SITE = "https://xomtra.com";
 export const REPO = "https://github.com/xomtra/xomtra";
+// Development methodology (CC BY 4.0), linked from the footer and the Security page.
+export const METHODOLOGY = "https://github.com/xomtra/most";
 // My Home Assistant link: adds the add-on repository in the visitor's Home Assistant.
 export const MYHA = `https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=${encodeURIComponent(REPO)}`;
 // Donations (GitHub Sponsors of the xomtra organization); the link shows after launch.
@@ -32,3 +34,5 @@ export const betaPath = (l: Lang) => `${pathFor(l)}beta/`;
 export const blogPath = (l: Lang) => `${pathFor(l)}blog/`;
 export const postPath = (l: Lang, id: string) => `${blogPath(l)}${id}/`;
 export const LANG_NAMES: Record<Lang, string> = { en: "English", de: "Deutsch", cs: "Čeština", pl: "Polski", nl: "Nederlands" };
+// Examples (real answers of Claude with xomtra): /examples/ in English, /<lang>/examples/ otherwise.
+export const examplesPath = (l: Lang) => `${pathFor(l)}examples/`;

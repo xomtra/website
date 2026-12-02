@@ -17,4 +17,30 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+// Examples: src/content/examples/<id>.yaml, one file with every language (see README.md there).
+const perLang = z.object({ en: z.string().min(1), de: z.string().min(1), cs: z.string().min(1), pl: z.string().min(1), nl: z.string().min(1) });
+const lang = z.enum(["en", "de", "cs", "pl", "nl"]);
+const examples = defineCollection({
+  loader: glob({ pattern: "*.yaml", base: "./src/content/examples" }),
+  schema: z.object({
+    image: z.string().regex(/^\/media\/examples\/[a-z0-9-]+\.webp$/),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    image_by_lang: z.partialRecord(lang, z.string().regex(/^\/media\/examples\/[a-z0-9-]+\.webp$/)).optional(),
+    shot_lang: lang,
+    topic: z.enum(["weekly", "energy", "relations", "anomalies", "history"]),
+    client: z.enum(["Claude Desktop", "Claude Code", "Claude.ai"]),
+    xomtra: z.string().regex(/^\d+\.\d+\.\d+$/),
+    tools: z.array(z.string().regex(/^[a-z_]+$/)).min(1),
+    taken: z.coerce.date(),
+    order: z.number().int().default(100),
+    draft: z.boolean().default(false),
+    // true when the question text differs from the screenshot (e.g. a brand name replaced)
+    question_edited: z.boolean().default(false),
+    question: perLang,
+    comment: perLang,
+    alt: perLang,
+  }),
+});
+
+export const collections = { blog, examples };

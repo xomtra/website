@@ -1,9 +1,18 @@
 ---
+// Fonts are served from xomtra.com itself (SIL OFL 1.1, licence text at /fonts/OFL.txt), so no visitor request goes to a font CDN.
+import "@fontsource/geist/400.css";
+import "@fontsource/geist/500.css";
+import "@fontsource/geist/600.css";
+import "@fontsource/geist/700.css";
+import "@fontsource/geist-mono/400.css";
+import "@fontsource/geist-mono/500.css";
+import "@fontsource/geist-mono/600.css";
 import "../styles/site.css";
 import Mark from "../components/Mark.astro";
-import { LANGS, TITLES, REPO, CONTACT, SITE, SPONSOR, LAUNCHED, pathFor, urlFor, methodPath, securityPath, betaPath, blogPath, type Lang } from "../config";
-import { T, M, S, B, BT, stripTags } from "../i18n";
+import { LANGS, TITLES, REPO, METHODOLOGY, CONTACT, SITE, SPONSOR, LAUNCHED, pathFor, urlFor, methodPath, securityPath, betaPath, blogPath, examplesPath, type Lang } from "../config";
+import { T, M, S, B, BT, EX, stripTags } from "../i18n";
 import { postsIn } from "../lib/blog";
+import { allExamples } from "../lib/examples";
 
 // Home page by default; other pages pass their own title, description, path and JSON-LD.
 // `langs` limits the language versions (hreflang, switcher) when a page does not exist in all of them,
@@ -20,8 +29,11 @@ const langs = Astro.props.langs ?? LANGS;
 const switchTo = (l: Lang) => (langs.includes(l) ? path(l) : (Astro.props.fallback ?? pathFor)(l));
 // The Blog link shows once the language has a published post.
 const hasBlog = (await postsIn(lang)).length > 0;
+// The Examples link shows once there is a published example.
+const hasExamples = (await allExamples()).length > 0;
 const here = Astro.url.pathname;
-const ids = ["how", "install", "faq"];
+// Home page sections behind the menu items in strings.json "nav" ("How it works" = the data path).
+const ids = ["flow", "install", "faq"];
 const LOCALE: Record<Lang, string> = { en: "en_US", de: "de_DE", cs: "cs_CZ", pl: "pl_PL", nl: "nl_NL" };
 const og = `${SITE}/og.png`;
 const ogAlt = "xomtra · Ask your house what really happened.";
@@ -85,8 +97,6 @@ const faq = {
 <meta name="twitter:image" content={og}>
 <meta name="twitter:image:alt" content={ogAlt}>
 <meta name="theme-color" content="#0b0c0f">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 {(Astro.props.ld ?? [app, faq]).map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
 </head>
 <body>
@@ -94,6 +104,7 @@ const faq = {
   <a class="brand" href={pathFor(lang)} aria-label="xomtra"><Mark /><span>xomtra</span></a>
   <nav class="sec" aria-label="Sections">
     {t.nav.map((n, i) => <a href={`${home ? "" : pathFor(lang)}#${ids[i]}-${lang}`}>{n}</a>)}
+    {hasExamples && <a href={examplesPath(lang)} aria-current={here === examplesPath(lang) ? "page" : undefined}>{EX[lang].nav}</a>}
     <a href={methodPath(lang)} aria-current={Astro.url.pathname === methodPath(lang) ? "page" : undefined}>{M[lang].nav}</a>
     <a href={securityPath(lang)} aria-current={Astro.url.pathname === securityPath(lang) ? "page" : undefined}>{S[lang].nav}</a>
     {hasBlog && <a href={blogPath(lang)} aria-current={here.startsWith(blogPath(lang)) ? "page" : undefined}>{B[lang].nav}</a>}
@@ -109,7 +120,16 @@ const faq = {
 <footer><div class="wrap">
   <span class="brand"><Mark /><span>xomtra</span></span>
   <p id="foot">{t.foot}</p>
-  <span style="font-family:var(--mono)"><a href={REPO} style="text-decoration:none">GitHub</a> · <a href={betaPath(lang)} style="text-decoration:none">{BT[lang].nav}</a> · Apache 2.0 · {CONTACT}{LAUNCHED && <> · <a href={SPONSOR} style="text-decoration:none">{t.support} ♥</a></>}</span>
+  <nav class="fnav" aria-label="Pages">
+    {hasExamples && <a href={examplesPath(lang)}>{EX[lang].nav}</a>}
+    <a href={methodPath(lang)}>{M[lang].nav}</a>
+    <a href={securityPath(lang)}>{S[lang].nav}</a>
+    {hasBlog && <a href={blogPath(lang)}>{B[lang].nav}</a>}
+    <a href={betaPath(lang)}>{BT[lang].nav}</a>
+    <a href={REPO}>GitHub ↗</a>
+    <a href={METHODOLOGY}>MOST ↗</a>
+  </nav>
+  <span class="fmeta">Apache 2.0 · {CONTACT}{LAUNCHED && <> · <a href={SPONSOR}>{t.support} ♥</a></>}</span>
 </div></footer>
 </body>
 </html>

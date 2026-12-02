@@ -157,6 +157,15 @@
         ]
       },
       {
+        "h": "Opcjonalnie: Logowanie przez Microsoft Entra ID",
+        "b": [
+          "Strona administracji loguje cię kontem Home Assistant. Jeśli wolisz Microsoft Entra ID (Microsoft 365), zarejestruj aplikację w swoim tenancie: platforma Web z adresem przekierowania <code>https://&lt;server&gt;/admin/auth/callback</code>, uprawnienia <code>openid</code>, <code>profile</code> i <code>email</code> oraz sekret klienta (client secret). Szczegóły są w <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">przewodniku Entra</a>. Przy dostępie lokalnym Entra loguje tylko do strony administracji; Claude Desktop i Claude Code dalej używają tokenów osobistych. Przy dostępie z internetu aplikacja potrzebuje więcej ustawień; postępuj wtedy według kroku Entra w <a href=\"{internet}\">przewodniku dostępu z internetu</a>.",
+          "Najpierw wyloguj się ze strony administracji i poproś pozostałych administratorów o to samo; otwarta sesja działa jeszcze do 8 godzin. <code>&lt;server&gt;</code> to adres, pod którym strona administracji działa teraz, tak jak wypisuje go <code>docker compose exec admin xomtra-admin setup-link</code>. Następnie skopiuj ten blok do terminala na serwerze. Sam znajdzie instalację, zapyta o identyfikator tenanta, identyfikator klienta i sekret (sekret nie jest wyświetlany), zachowa kopię <code>.env</code>, uruchomi ponownie tylko dwie usługi, których to dotyczy, i wypisze jednorazowy link. Kto się przez niego zaloguje, zostanie administratorem xomtry.",
+          {"code": "dk_entra"},
+          "Tokeny wystawione przed zmianą działają dalej, dopóki ich nie unieważnisz. Wystaw nowe na swoim koncie Entra w <b>Tokeny MCP</b>, wpisz je w klientach, a potem unieważnij tam stare."
+        ]
+      },
+      {
         "h": "Opcjonalnie: Wybierz, jak xomtra odpowiada",
         "b": [
           "Na stronie administracji <b>Guardrails MCP</b> wybierasz zasady dla odpowiedzi swojego asystenta. Zestaw <b>Domyślny</b> najpierw szuka istotnych danych, zaczyna od odpowiedzi, a potem pokazuje dowody na wykresie lub w tabeli, przyjaznym tonem. <b>Zwięzły</b> odpowiada możliwie najkrócej, a każdy zestaw możesz skopiować i napisać własny. Ponad każdym zestawem zawsze obowiązuje stały rdzeń: tylko wartości pobrane z xomtry, żadnych wniosków o obecności, śnie czy zdrowiu konkretnej osoby, chyba że zapytasz, i żadnych żartów o awariach i zagrożeniu życia i zdrowia. Zmiana obowiązuje w ciągu 30 sekund, bez restartu."
@@ -194,9 +203,9 @@
   "internet": {
     "name": "Dostęp z internetu",
     "title": "Claude w przeglądarce: xomtra z internetu",
-    "desc": "Zaawansowane i opcjonalne: udostępnienie instalacji xomtry w Dockerze dla Claude w przeglądarce i w telefonie, z własną domeną, certyfikatem Let's Encrypt, zakresami IP Claude i logowaniem kontem Home Assistant.",
+    "desc": "Zaawansowane i opcjonalne: udostępnienie instalacji xomtry w Dockerze dla Claude w przeglądarce i w telefonie, z własną domeną, certyfikatem Let's Encrypt, zakresami IP Claude i logowaniem kontem Home Assistant albo przez Microsoft Entra ID.",
     "lead": "Tylko jeśli chcesz Claude w przeglądarce i w telefonie, także poza domem. Większość domów tego nie potrzebuje: dla Claude Desktop i Claude Code wystarczy instrukcja Docker Compose z dostępem lokalnym. Ta konfiguracja zastępuje dostęp lokalny w tej samej instalacji; oba nie działają obok siebie.",
-    "facts": [["Czas", "około 30 minut"], ["Wymaga", "własnej domeny w Cloudflare, portu 443"], ["Dostęp", "claude.ai, logowanie przez Home Assistant"]],
+    "facts": [["Czas", "około 30 minut"], ["Wymaga", "własnej domeny w Cloudflare, portu 443"], ["Dostęp", "claude.ai, logowanie przez Home Assistant albo Entra ID"]],
     "steps": [
       {
         "h": "Zanim zaczniesz",
@@ -211,7 +220,7 @@
             "Działająca instalacja według instrukcji <a href=\"{docker}\">Docker Compose</a> z podłączonym Home Assistant. Zacznij lokalnie, sprawdź, że działa, i dopiero wtedy przełącz.",
             "<b>Własna domena z DNS w Cloudflare</b> (wystarczy darmowy plan) i rekord A, np. <code>xomtra.example.org</code>, na publiczny adres IPv4 twojego domu, <b>DNS only</b> (szara chmurka). Adres dynamiczny wymaga DDNS; CGNAT nie działa.",
             "<b>Przekierowanie portu</b> na routerze: TCP 443 z internetu na ten serwer. Port 80 zostaje zamknięty.",
-            "<b>Uwierzytelnianie dwuskładnikowe</b> dla użytkowników Home Assistant, którzy będą podłączać Claude.",
+            "<b>Uwierzytelnianie dwuskładnikowe</b> dla użytkowników Home Assistant, którzy będą podłączać Claude. Jeśli zamiast tego logujesz się przez Microsoft Entra ID (opcjonalny krok niżej), decyduje twój tenant, np. dostępem warunkowym (Conditional Access).",
             "Plan Claude z <b>własnymi konektorami</b>."
           ]}
         ]
@@ -219,15 +228,30 @@
       {
         "h": "Przygotuj token i adresy Claude",
         "b": [
-          "W Cloudflare utwórz token API z szablonu <b>Edit zone DNS</b>, ograniczony do tej jednej strefy. Caddy uzyskuje i odnawia nim certyfikat Let's Encrypt, więc go nie usuwaj.",
-          "Aktualne wychodzące zakresy IP Claude znajdziesz w dokumentacji Anthropic (API → IP addresses). Tylko z nich można wywołać endpoint MCP.",
-          "Strona administracji przenosi się na <code>https://xomtra.example.org/admin/</code> i pozostaje otwarta tylko z twojej sieci prywatnej. Żeby komputer w domu do niej docierał, dodaj lokalny rekord DNS dla tej nazwy na adres LAN serwera (router, Pi-hole) albo włącz NAT loopback w routerze."
+          "Caddy potrzebuje tokenu API Cloudflare: tworzy nim rekord <code>_acme-challenge</code> przy wydaniu certyfikatu i przy każdym odnowieniu (zawsze na długo przed wygaśnięciem). Utwórz go tak:",
+          {"ul": [
+            "W Cloudflare otwórz <b>My Profile → API Tokens → Create Token</b> i wybierz szablon <b>Edit zone DNS</b>.",
+            "<b>Permissions:</b> zostaw <code>Zone → DNS → Edit</code> i dodaj wiersz <code>Zone → Zone → Read</code> (Caddy szuka nim strefy).",
+            "<b>Zone Resources:</b> <code>Include → Specific zone</code> i tylko twoja domena, np. <code>example.org</code>. Nie <i>All zones</i>.",
+            "Opcjonalnie <b>Client IP Address Filtering</b> na twój publiczny IP, ale tylko przy stałym adresie: po zmianie IP odnowienie by się nie udało. Jeśli serwer ma publiczny IPv6, dodaj też ten adres (lub prefiks) albo pomiń filtr.",
+            "Opcjonalnie <b>TTL</b> (data wygaśnięcia). Po niej kolejne odnowienie się nie uda i certyfikat wygaśnie w ciągu kilku tygodni, więc ustaw przypomnienie i wymień token na czas. Bez TTL wymieniaj go co najmniej raz w roku.",
+            "<b>Continue to summary → Create Token</b> i skopiuj wartość. Cloudflare pokazuje ją tylko raz."
+          ]},
+          "Token jest tajny: kto go ma, może zmieniać DNS twojej domeny. Nie wklejaj go do czatu, zgłoszenia ani na zrzut ekranu; należy tylko do <code>.env</code>, który może czytać tylko właściciel (<code>chmod 600</code>, ustawia to już instalacja). Ten blok zapyta o token bez wyświetlania (nie zostanie w historii powłoki), sprawdzi go w Cloudflare (odrzuci token, który nie widzi żadnej strefy albo widzi więcej niż jedną), zapisze do <code>.env</code> (zastąpi starszą wartość) i zrestartuje tylko Caddy (w trybie lokalnym ignoruje on token):",
+          {"code": "net_token"},
+          {"note": "Sprawdzenie pokazuje tylko, że token jest aktywny i ile stref widzi. Czy może edytować DNS, okaże się przy pierwszym certyfikacie (<code>certificate obtained</code> w logu Caddy)."},
+          "<code>CLAUDE_IP_RANGES</code> to adresy, z których serwery Anthropic łączą się z xomtrą, gdy używasz Claude w przeglądarce lub na telefonie. Caddy przepuszcza z nich rejestrację konektora, tokeny i wywołania MCP, a wszystkim innym odpowiada <code>403</code>. Anthropic publikuje je na stronie <a href=\"https://platform.claude.com/docs/en/api/ip-addresses\">IP addresses</a> w części <b>Outbound IP addresses</b> (nie Inbound, te są dla API, i nie Phased out).",
+          "1 grudnia 2026 były tam <code>160.79.104.0/21 153.61.208.0/20</code>; te wartości są już w bloku w następnym kroku, przed wklejeniem sprawdź je na stronie. Anthropic nie zmienia ich bez zapowiedzi. Gdy się zmienią albo konektor nagle dostaje <code>403</code>, wpisz nowe zakresy w wiersz <code>R=</code> tego bloku i uruchom go. Zastąpi wiersz w <code>.env</code> i zrestartuje tylko Caddy:",
+          {"code": "net_ranges"},
+          "Strona administracji przenosi się na <code>https://xomtra.example.org/admin/</code> i pozostaje otwarta tylko z sieci w <code>ADMIN_CIDR</code> (następny krok). Żeby komputer w domu do niej docierał, dodaj lokalny rekord DNS dla tej nazwy na adres LAN serwera (router, Pi-hole) albo włącz NAT loopback w routerze."
         ]
       },
       {
         "h": "Przełącz na dostęp z internetu",
         "b": [
-          "W <code>~/xomtra/deploy/compose</code> dopisz do <code>.env</code> te wiersze ze swoimi wartościami. <code>XOMTRA_HA_URL</code> to ten sam adres Home Assistant co na stronie administracji; logowanie konektora potrzebuje go tutaj:",
+          "Przejdź do katalogu działającej instalacji. Polecenie pyta o niego Dockera, więc działa też wtedy, gdy xomtrę zainstalował inny użytkownik albo została przeniesiona; nie używaj innej kopii xomtry na tej maszynie:",
+          {"code": "dk_cd"},
+          "Dopisz do <code>.env</code> te wiersze ze swoimi wartościami. <code>XOMTRA_HA_URL</code> to ten sam adres Home Assistant co na stronie administracji; logowanie konektora kontem Home Assistant potrzebuje go tutaj, a bez niego serwer nie wystartuje, dopóki nie przełączysz na Entra ID. <code>ADMIN_CIDR</code> ogranicza, skąd można otworzyć administrację; bez niego z prywatnych zakresów <code>10.0.0.0/8</code>, <code>192.168.0.0/16</code> i <code>fc00::/7</code>, więc wpisz tylko sieć swojego komputera:",
           {"code": "net_env"},
           "Uruchom wszystko ponownie i poczekaj na certyfikat:",
           {"code": "net_up"},
@@ -237,16 +261,49 @@
       {
         "h": "Sprawdź z zewnątrz",
         "b": [
-          "Z telefonu na danych mobilnych (poza twoją siecią i poza zakresami Claude): endpoint MCP musi cię odrzucić, strona logowania musi odpowiedzieć:",
-          {"code": "net_check"}
+          "Najpierw sprawdź, czy nazwa publicznie wskazuje na publiczny adres IPv4 twojego domu. Zapytaj publiczny resolver, bo lokalny rekord DNS (router, Pi-hole) odpowie adresem LAN:",
+          {"code": "net_dns"},
+          "Potem z telefonu na danych mobilnych (poza twoją siecią i poza zakresami Claude): endpoint MCP musi cię odrzucić, strona logowania musi odpowiedzieć:",
+          {"code": "net_check"},
+          {"note": "Od teraz <code>/mcp</code> odpowiada tylko zakresom Claude, a tokeny osobiste <code>xmt_…</code> w tym trybie w ogóle nie działają: Claude Desktop z rozszerzeniem, Claude Code i inni lokalni klienci dostaną <code>403</code>. Tak ma być."}
+        ]
+      },
+      {
+        "h": "Opcjonalnie: Logowanie przez Microsoft Entra ID",
+        "b": [
+          "Jeśli logujesz się kontem Home Assistant, pomiń ten krok. Z Entra ID konektor loguje kontem Microsoft, z każdego miejsca i bez Home Assistant. Administracja też używa konta Microsoft, ale pozostaje dostępna tylko z <code>ADMIN_CIDR</code>. Przełącz dopiero teraz, gdy dostęp z internetu działa. Potrzebujesz tenanta, w którym możesz rejestrować aplikacje i udzielić zgody administratora; szczegóły są w <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">przewodniku Entra</a>. W Entra admin center w <b>App registrations</b> zarejestruj aplikację tylko dla tego katalogu (single tenant) albo rozszerz tę, której używasz przy dostępie lokalnym:",
+          {"ul": [
+            "<b>Authentication:</b> platforma <b>Web</b> z dwoma redirect URI, <code>https://xomtra.example.org/auth/callback</code> dla konektora i <code>https://xomtra.example.org/admin/auth/callback</code> dla administracji.",
+            "<b>Manifest:</b> <code>\"requestedAccessTokenVersion\": 2</code> w sekcji <code>api</code> (w starym formacie <code>accessTokenAcceptedVersion</code>). xomtra przyjmuje tylko access tokeny v2.",
+            "<b>Expose an API:</b> Application ID URI <code>api://&lt;client-id&gt;</code> i scope <code>mcp.access</code> (Who can consent: Admins only, State: Enabled).",
+            "<b>API permissions:</b> Microsoft Graph, delegowane <code>openid</code>, <code>profile</code>, <code>email</code> i <code>offline_access</code>, do tego <code>mcp.access</code> z własnego API, potem <b>Grant admin consent</b>.",
+            "<b>Certificates &amp; secrets:</b> nowy client secret. Skopiuj jego <b>Value</b>, nie Secret ID, i ustaw przypomnienie przed wygaśnięciem.",
+            "<b>Enterprise applications</b>, ta sama aplikacja, <b>Properties</b>: <b>Assignment required = Yes</b>, a w <b>Users and groups</b> dodaj osoby, które mogą używać xomtry."
+          ]},
+          "Najpierw wyloguj się ze strony administracji; otwarta sesja działa jeszcze do 8 godzin. Potem uruchom ten blok na serwerze. Sam znajdzie instalację, zapyta o tenant id, client id i secret (secret nie jest wyświetlany), zachowa kopię <code>.env</code>, zrestartuje tylko dwie dotknięte usługi i wypisze jednorazowy link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (ważny raz, 24 godziny). Otwórz go na komputerze w <code>ADMIN_CIDR</code>; kto się przez niego zaloguje, zostanie administratorem xomtry.",
+          {"code": "dk_entra"},
+          {"note": "Nie dodawaj do <code>.env</code> <code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code>: klucz xomtra generuje sama, a adres wyprowadza z <code>XOMTRA_PUBLIC_HOST</code>. Zostaw wiersz <code>XOMTRA_HA_URL</code>: bez niego nie wrócisz do logowania kontem Home Assistant."}
         ]
       },
       {
         "h": "Dodaj konektor w Claude",
         "b": [
           "Na <a href=\"https://claude.ai\">claude.ai</a> otwórz <b>Settings → Connectors → Add custom connector</b>, nazwij go <code>xomtra</code> i wpisz <code>https://xomtra.example.org/mcp</code>. OAuth client ID i secret zostaw puste; Claude zarejestruje się sam.",
-          "Kliknij <b>Connect</b>: strona zgody xomtry, potem logowanie do Home Assistant z uwierzytelnianiem dwuskładnikowym i powrót do Claude. Przeglądarka musi w tym momencie docierać do Home Assistant, więc podłącz konektor w domu albo przez VPN; potem działa z każdego miejsca.",
-          "Administratorzy Home Assistant mają dostęp od razu, zawsze z rolą <code>xomtra.Admin</code>. Pozostałe osoby po pierwszej próbie pojawiają się na stronie administracji <b>Użytkownicy</b>, gdzie nadajesz im rolę. Jeśli token Home Assistant, którym czyta xomtra, nie ma uprawnień administratora, xomtra nie zauważy, że kogoś usunąłeś w Home Assistant: kliknij wtedy przy nim także <b>Rozłącz wszędzie</b> i odbierz mu rolę."
+          "Kliknij <b>Connect</b>: strona zgody xomtry, potem logowanie i powrót do Claude. Z Home Assistant jest to logowanie do Home Assistant z uwierzytelnianiem dwuskładnikowym, a przeglądarka musi w tym momencie docierać do Home Assistant, więc podłącz konektor w domu albo przez VPN; potem działa z każdego miejsca. Z Entra ID jest to logowanie Microsoft, które działa z każdego miejsca.",
+          "Z Home Assistant jego administratorzy mają dostęp od razu, zawsze z rolą <code>xomtra.Admin</code>. Pozostałe osoby po pierwszej próbie pojawiają się na stronie administracji <b>Użytkownicy</b>, gdzie nadajesz im rolę. Jeśli token Home Assistant, którym czyta xomtra, nie ma uprawnień administratora, xomtra nie zauważy, że kogoś usunąłeś w Home Assistant: kliknij wtedy przy nim także <b>Rozłącz wszędzie</b> i odbierz mu rolę.",
+          "Z Entra ID administrator z jednorazowego linku ma dostęp od razu. Pozostałe osoby muszą być przypisane do aplikacji w Entra; po pierwszym logowaniu pojawiają się na stronie <b>Użytkownicy</b> i nie widzą żadnych danych, dopóki nie nadasz im tam roli (konektor się połączy, ale odpowie tylko <code>whoami</code>).",
+          {"note": "Jeśli claude.ai zgłasza, że nie może połączyć się z serwerem, zwykle chodzi o DNS albo przekierowanie portu: sprawdź nazwę jak w kroku „Sprawdź z zewnątrz” i TCP 443 na routerze."}
+        ]
+      },
+      {
+        "h": "Co jakiś czas wymień token Cloudflare",
+        "b": [
+          "Co najmniej raz w roku, przed końcem jego TTL i od razu, jeśli mógł wyciec (udostępniony zrzut ekranu, skopiowany <code>.env</code>, zgubiona kopia zapasowa):",
+          {"ul": [
+            "W Cloudflare <b>My Profile → API Tokens</b>, przy tokenie menu <b>⋯ → Roll</b>. Stara wartość od razu przestaje działać, a nowa jest pokazana raz.",
+            "Uruchom ponownie blok z kroku „Przygotuj token i adresy Claude” i wklej nową wartość. Zastąpi wiersz w <code>.env</code> i zrestartuje Caddy; certyfikat zostaje."
+          ]},
+          "Caddy potrzebuje tokenu tylko do wydania i odnowienia, więc krótka przerwa między oboma krokami nie przerwie konektora. Przy podejrzeniu wycieku sprawdź w Cloudflare także rekordy DNS i dziennik audytu strefy."
         ]
       },
       {
@@ -254,7 +311,7 @@
         "b": [
           "Przywróć tryb i uruchom ponownie; pozostałe wartości w <code>.env</code> mogą zostać:",
           {"code": "net_back"},
-          "Następnie usuń konektor w claude.ai, przekierowanie portu i, jeśli już ich nie potrzebujesz, rekord DNS oraz token Cloudflare. Claude Desktop i Claude Code znów łączą się tokenami osobistymi."
+          "Następnie usuń konektor w claude.ai, przekierowanie portu i, jeśli już ich nie potrzebujesz, rekord DNS oraz token Cloudflare. Claude Desktop i Claude Code znów łączą się tokenami osobistymi. Z Entra ID aplikacja potrzebuje do logowania do administracji także redirect URI adresu lokalnego, patrz przewodnik <a href=\"{docker}\">Docker Compose</a>."
         ]
       }
     ]

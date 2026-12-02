@@ -36,8 +36,8 @@
     ]
   },
   "de": {
-    "h": "Was passt zu dir?",
-    "s": "Beide rechnen dieselben Analysen. Sie unterscheiden sich darin, wie viel Historie sie behalten und von wo dein KI-Assistent sie erreicht.",
+    "h": "Was passt zu Ihnen?",
+    "s": "Beide rechnen dieselben Analysen, unterscheiden sich aber darin, wie viel Historie sie behalten und von wo Ihr KI-Assistent sie erreicht.",
     "cards": [
       {"name": "Home-Assistant-Add-on", "tag": "Kleinere Datenmengen, schneller Start", "rows": [
         ["Historie", "Zustandshistorie standardmäßig 90 Tage, höchstens etwa ein Jahr; Stundenstatistiken 5 Jahre. Teilt Platte und Speicher mit Home Assistant."],
@@ -47,9 +47,9 @@
       ]},
       {"name": "Eigener Server (Docker Compose)", "tag": "Große Datenmengen, lange Historie, Zugriff von überall", "rows": [
         ["Historie", "Jahre an Zustandshistorie, nur durch die Platte begrenzt."],
-        ["Hardware", "Eigener Linux-Server oder virtuelle Maschine mit Docker, amd64, mindestens 4 GB RAM (8 GB empfohlen). Nicht für einen kleinen Server gedacht: dort nimmst du das Add-on."],
+        ["Hardware", "Eigener Linux-Server oder virtuelle Maschine mit Docker, amd64, mindestens 4 GB RAM (8 GB empfohlen). Nicht für einen kleinen Server gedacht: dort verwenden Sie das Add-on."],
         ["Im Heimnetz", "Wie das Add-on, mit persönlichen Tokens, aber über HTTPS mit eigenem Zertifikat des Servers."],
-        ["Von überall", "claude.ai im Web, am Rechner und auf dem Handy. Dafür brauchst du: <ul><li>eine eigene Domain mit A-Eintrag auf deinen Anschluss (feste IP oder dynamische per DDNS),</li><li>Port 443 vom Router an den Server weitergeleitet (Port 80 bleibt zu),</li><li>ein Let's-Encrypt-Zertifikat, das der Server selbst über eine DNS-Prüfung ausstellt und erneuert: du lieferst nur ein API-Token für deine DNS-Zone bei Cloudflare,</li><li>Anmeldung mit deinem Home-Assistant-Konto und Zwei-Faktor-Authentifizierung, optional über Microsoft Entra ID.</li></ul>"]
+        ["Von überall", "claude.ai im Web, am Rechner und auf dem Handy. Dafür brauchen Sie: <ul><li>eine eigene Domain mit A-Eintrag auf Ihren Anschluss (feste IP oder dynamische per DDNS),</li><li>Port 443 vom Router an den Server weitergeleitet (Port 80 bleibt zu),</li><li>ein Let's-Encrypt-Zertifikat, das der Server selbst über eine DNS-Prüfung ausstellt und erneuert: Sie liefern nur ein API-Token für Ihre DNS-Zone bei Cloudflare,</li><li>Anmeldung mit Ihrem Home-Assistant-Konto und Zwei-Faktor-Authentifizierung, optional über Microsoft Entra ID.</li></ul>"]
       ]}
     ]
   },

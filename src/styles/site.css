@@ -83,7 +83,6 @@ h2{font:600 clamp(28px,3.6vw,40px)/1.08 var(--sans);letter-spacing:-.035em;margi
 .inst p{margin:0;font-size:14px;color:var(--muted);flex:1}
 .inst code{font:400 12px/1.5 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:8px 10px;border-radius:7px;display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
 .inst code::before{content:"$ ";color:var(--muted)}
-.inst .btn.myha{margin-top:8px;justify-content:center;font-size:14px;padding:10px 14px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
 .cmp{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
@@ -93,7 +92,7 @@ th{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em
 th:nth-child(n+3){color:var(--accent)}
 td.n{color:var(--muted)} td.y{color:var(--ink);font-weight:500}
 
-.faq{max-width:760px}
+.faq>*{max-width:760px}
 details{border-bottom:1px solid var(--line);padding-block:16px}
 summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
@@ -105,6 +104,11 @@ footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center;paddin
 footer .brand span{font-size:17px}
 footer .brand svg{width:24px;height:24px}
 footer p{margin:0;flex:1;min-width:240px}
+footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;flex-basis:100%;order:-1;padding-bottom:16px;border-bottom:1px solid var(--line)}
+footer .fnav a{color:var(--ink);text-decoration:none;font-size:14px}
+footer .fnav a:hover{color:var(--accent)}
+footer .fmeta{font-family:var(--mono)}
+footer .fmeta a{text-decoration:none}
 
 .flows{display:grid;gap:16px}
 figure.flow{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
@@ -144,7 +148,7 @@ figure.flow .tall{display:none;max-width:360px;margin:0 auto}
   figure.flow .wide{display:none} figure.flow .tall{display:block}
   nav.lang{margin-left:auto}
 }
-@media (max-width:520px){.install{grid-template-columns:1fr} section{padding-block:52px}}
+@media (max-width:520px){.install{grid-template-columns:1fr} section{padding-block:52px} .eyebrow .ey2{display:none} .cmp table{min-width:0;font-size:14px}}
 
 /* Install cards: guide links and "coming soon" */
 .inst h3 a{text-decoration:none}
@@ -163,8 +167,9 @@ figure.flow .tall{display:none;max-width:360px;margin:0 auto}
 .crumb{font:400 13px/1.4 var(--mono);color:var(--muted)}
 .crumb a{color:var(--muted);text-decoration:none}
 .crumb a:hover{color:var(--ink)}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0}
-.facts div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.facts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:0}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface);min-width:0;hyphens:auto;overflow-wrap:break-word}
+@media (max-width:640px){.facts{grid-auto-flow:row;grid-template-columns:1fr}}
 .facts dt{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
 .facts dd{margin:0;font-size:14.5px}
 .gsteps{list-style:none;padding:0;margin:0;counter-reset:none}
@@ -182,7 +187,6 @@ figure.flow .tall{display:none;max-width:360px;margin:0 auto}
 pre.cmd{margin:0 0 14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px 14px;overflow-x:auto}
 .gsteps pre.cmd code{font:400 13px/1.6 var(--mono);color:var(--ink);white-space:pre;background:none;border:0;padding:0;border-radius:0;overflow-wrap:normal}
 .gnote{border-left:2px solid var(--signal);padding:10px 14px;background:var(--surface);border-radius:0 8px 8px 0}
-.gsteps .btn.myha{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:14px;padding:10px 14px;text-decoration:none}
 .gfoot{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:15px}
 .gfoot p{margin:0 0 8px}
 .gfoot a{color:var(--ink);text-underline-offset:3px}
@@ -229,11 +233,9 @@ figure.mfig.small{margin:8px 0 18px;max-width:640px}
 .mfig .legend .lf::before{border-top-style:dashed}
 .mfig .legend .lsig::before{border-top:2px solid var(--signal)}
 
-/* My Home Assistant badge (official image from my.home-assistant.io) */
-.myha-badge{display:inline-block;line-height:0;border-radius:6px;max-width:100%}
-.myha-badge img{height:40px;width:auto;max-width:100%;object-fit:contain;object-position:left center;display:block}
-.myha-badge:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.inst .myha-badge{margin-top:10px;align-self:flex-start}
+/* "Add to Home Assistant" button (My Home Assistant redirect) */
+.btn.myha{justify-content:center;font-size:14px;padding:10px 14px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.inst .btn.myha{margin-top:10px;align-self:flex-start}
 .gsteps>li{scroll-margin-top:72px}
 
 /* Add-on or own server */
@@ -282,3 +284,49 @@ figure.mfig.small{margin:8px 0 18px;max-width:640px}
 .prose hr{border:0;border-top:1px solid var(--line);margin:32px 0}
 .prose table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 16px;font-size:14.5px}
 .prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+
+/* Examples: real answers of Claude with xomtra (home cards and /examples/) */
+.xcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+a.xcard{text-decoration:none;color:inherit;transition:border-color .15s}
+a.xcard:hover{border-color:var(--muted)}
+a.xcard:hover .xgo{color:var(--ink)}
+a.xcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.xgo{margin-left:auto;font-size:14px;font-weight:500;color:var(--accent)}
+.xcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.xq{padding:16px 16px 14px;flex:1}
+.xcard .who,.xside .who{display:block;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.xbubble{background:var(--raise);border-radius:10px;padding:11px 13px;font-size:15px;line-height:1.45;margin:0}
+.xbubble.big{font-size:18px;padding:16px 18px;line-height:1.4}
+.xshot{display:block;position:relative;background:var(--bg);margin:0}
+.xcard .xshot{border-top:1px solid var(--line)}
+.xcard .xshot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.xshot.framed{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.xshot.framed img{display:block;width:100%;height:auto}
+.xfoot{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:12px 16px 14px;border-top:1px solid var(--line)}
+.xchip{font:500 11px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 8px}
+.xchip.t{color:var(--signal);border-color:color-mix(in srgb,var(--signal) 40%,transparent)}
+.xdisc{border-left:2px solid var(--signal);padding:12px 16px;background:var(--surface);border-radius:0 8px 8px 0;color:var(--muted);font-size:15px;max-width:52em;margin:0 0 28px}
+.xdisc b{color:var(--ink);font-weight:500}
+.xtopics{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.xtopics a{font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--muted);text-decoration:none}
+.xtopics a:hover{color:var(--ink);border-color:var(--muted)}
+.xgroup{padding-top:28px;scroll-margin-top:80px}
+.xgroup>h2{font-size:clamp(22px,2.8vw,28px);margin:0 0 4px}
+/* Every example keeps the same border and padding, so framing one (anchor from the home page,
+   or the pointer over it) never moves the layout. Pointer frame only on devices that hover;
+   while the pointer is over another example, the anchored one gives up its frame. */
+.xex{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px;padding:24px;margin-block:12px;border:1px solid transparent;border-bottom-color:var(--line);align-items:start;scroll-margin-top:84px;transition:border-color .15s,box-shadow .15s}
+.xex:target{border-color:var(--accent);border-radius:14px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+@media (hover:hover){
+  .xex:hover{border-color:var(--accent);border-radius:14px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .msec:has(.xex:hover) .xex:target:not(:hover){border-color:transparent;border-bottom-color:var(--line);border-radius:0;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){.xex{transition:none}}
+.xside{min-width:0}
+.xorig{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin:10px 0 0}
+.xside h3{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:22px 0 8px}
+.xc{margin:0;color:var(--muted);font-size:15.5px}
+.xmeta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:18px 0 0}
+.xmeta dt{font:500 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.xmeta dd{margin:0;font:400 13px/1.9 var(--mono);overflow-wrap:anywhere}
+@media (max-width:900px){.xcards{grid-template-columns:1fr}.xex{grid-template-columns:1fr;gap:18px;padding:16px}}

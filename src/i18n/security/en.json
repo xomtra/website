@@ -39,7 +39,7 @@
         "xomtra identifies users by the internal ID of their account, not by a name or an e-mail address, since those can change.",
         "<b>MCP tokens.</b> On your home network, each device gets its own token, created on the <b>MCP tokens</b> page. The token is shown only once. xomtra stores only its cryptographic fingerprint, never the token value itself.",
         "A token takes over the permissions of the user who created it. An administrator can limit it, for example to the <code>xomtra.Reader</code> role only. A change of role or a loss of access is applied to all issued tokens within 30 seconds. Every user can revoke their own tokens, and an administrator can revoke any token.",
-        "<b>Access from the internet.</b> When you connect, for example from Claude.ai, you sign in with your Home Assistant account. Two-factor authentication is required by default. Before granting access, xomtra always shows a consent page that clearly states the identity of the client application. A third-party application therefore cannot gain access without your deliberate confirmation.",
+        "<b>Access from the internet.</b> When you connect, for example from claude.ai, you sign in with your Home Assistant account. Two-factor authentication is required by default. Before granting access, xomtra always shows a consent page that clearly states the identity of the client application. A third-party application therefore cannot gain access without your deliberate confirmation.",
         "Once sign-in is complete, xomtra revokes the Home Assistant token it received and from then on works only with its own session, valid for 180 days by default. Claude gets access tokens valid for at most 60 minutes. xomtra checks every token renewal against its own session and the user's current role.",
         "On the <b>MCP tokens</b> page, the <b>Disconnect</b> button ends a connector session within one minute, and on the <b>Users</b> page the <b>Disconnect everywhere</b> button ends all active sessions of that user, including the admin page.",
         "<b>Changes to users.</b> If xomtra uses a Home Assistant administrator token, it synchronises the list of users every five minutes. A removed or deactivated user therefore loses access within a few minutes.",
@@ -93,7 +93,7 @@
           "ul": [
             "<b>Home Assistant add-on:</b> the MCP port is meant for clients in your local network, for example Claude Desktop or Claude Code. It communicates over unencrypted HTTP, so it is intended only for a trusted local network. It is not designed to be exposed directly to the internet.",
             "<b>Docker:</b> communication in your home network runs over HTTPS with xomtra's own local certificate authority.",
-            "<b>Access from the internet</b> (for Claude.ai): xomtra runs behind the Caddy reverse proxy with Let's Encrypt certificates. Only the sign-in pages are reachable from the internet. The data endpoints answer only to Claude's published addresses. You sign in with your Home Assistant account, or with Microsoft Entra ID if you use it."
+            "<b>Access from the internet</b> (for claude.ai): xomtra runs behind the Caddy reverse proxy with Let's Encrypt certificates. Only the sign-in pages are reachable from the internet. The data endpoints answer only to Claude's published addresses. You sign in with your Home Assistant account, or with Microsoft Entra ID if you use it."
           ]
         }
       ]
@@ -112,6 +112,23 @@
         },
         "This makes it possible to verify both their origin and their integrity. Only images that have passed every check make it into a release. Commits and release tags are signed.",
         "Keys and passwords are generated only during installation on your own machine. The source code contains no default secrets. Services do not run with root privileges by default; in the Docker installation they also use a read only file system."
+      ]
+    },
+    {
+      "id": "process",
+      "h": "Developed with AI, decided by people",
+      "b": [
+        "Most of xomtra's code, tests and documentation is written by AI (Claude). The project owner decides on the design, approves and merges every change and is the only one who publishes a release. In addition:",
+        {
+          "ul": [
+            "the rules require every change to xomtra to be reviewed by a different AI session from the one that wrote it; the methodology describes the exceptions, for example when the review is down,",
+            "for changes that touch security, negative tests are written by yet another session, and the owner goes through a security checklist before merging."
+          ]
+        },
+        "We describe this way of working openly in the methodology <a href=\"https://github.com/xomtra/most\">MOST ↗</a> (CC BY 4.0). It also lists its own weaknesses, for example that the author and the reviewers come from the same model family.",
+        {
+          "note": "Review by another session and tests reduce the risk of errors. They do not replace a security audit."
+        }
       ]
     },
     {

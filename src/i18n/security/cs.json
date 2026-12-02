@@ -39,7 +39,7 @@
         "xomtra identifikuje uživatele podle jejich interního identifikátoru účtu, nikoli podle jména nebo e-mailové adresy, které se mohou změnit.",
         "<b>MCP tokeny.</b> V domácí síti získává každé zařízení vlastní token vytvořený na stránce <b>MCP Tokeny</b>. Token se zobrazí pouze jednou. xomtra ukládá pouze jeho kryptografický otisk, nikoli samotnou hodnotu tokenu.",
         "Token přebírá oprávnění uživatele, který jej vytvořil. Administrátor jej může omezit například pouze na roli <code>xomtra.Reader</code>. Změna role nebo ztráta oprávnění se do všech vydaných tokenů promítne do 30 sekund. Každý uživatel může své tokeny zrušit, administrátor může zrušit kterýkoli token.",
-        "<b>Přístup z internetu.</b> Při připojení například z Claude.ai probíhá přihlášení přes váš účet Home Assistantu. Ve výchozím nastavení vyžaduje dvoufázové ověření. Před udělením přístupu xomtra vždy zobrazí stránku se souhlasem, která jasně uvádí identitu klientské aplikace. Cizí aplikace tak nemůže získat přístup bez vašeho vědomého potvrzení.",
+        "<b>Přístup z internetu.</b> Při připojení například z claude.ai probíhá přihlášení přes váš účet Home Assistantu. Ve výchozím nastavení vyžaduje dvoufázové ověření. Před udělením přístupu xomtra vždy zobrazí stránku se souhlasem, která jasně uvádí identitu klientské aplikace. Cizí aplikace tak nemůže získat přístup bez vašeho vědomého potvrzení.",
         "Po dokončení přihlášení xomtra zneplatní přidělený token Home Assistantu a dále pracuje pouze s vlastní relací, která je ve výchozím nastavení platná 180 dní. Claude dostává přístupové tokeny s maximální platností 60 minut. Každé obnovení tokenu xomtra ověřuje vůči své vlastní relaci a aktuální roli uživatele.",
         "Na stránce <b>MCP Tokeny</b> tlačítko <b>Odpojit</b> ukončí relaci konektoru do jedné minuty a na stránce <b>Uživatelé</b> tlačítko <b>Odpojit všude</b> ukončí všechny aktivní relace daného uživatele včetně administrace.",
         "<b>Změny uživatelů.</b> Pokud xomtra používá administrátorský token Home Assistantu, každých pět minut synchronizuje seznam uživatelů. Odebraný nebo deaktivovaný uživatel tak ztratí přístup během několika minut.",
@@ -93,7 +93,7 @@
           "ul": [
             "<b>Doplněk Home Assistantu:</b> MCP port je určen pro klienty v místní síti, například Claude Desktop nebo Claude Code. Komunikace probíhá přes nešifrované HTTP, proto je určena pouze pro důvěryhodnou místní síť. Není navržena pro přímé vystavení do internetu.",
             "<b>Docker:</b> komunikace v domácí síti probíhá přes HTTPS s vlastní lokální certifikační autoritou xomtry.",
-            "<b>Přístup z internetu</b> (pro Claude.ai): xomtra je provozována za reverzní proxy Caddy s certifikáty Let's Encrypt. Z internetu jsou dostupné pouze přihlašovací stránky. Datová rozhraní odpovídají pouze na zveřejněné adresy Claude. Přihlášení probíhá pomocí účtu Home Assistantu nebo přes Microsoft Entra ID, pokud jej používáte."
+            "<b>Přístup z internetu</b> (pro claude.ai): xomtra je provozována za reverzní proxy Caddy s certifikáty Let's Encrypt. Z internetu jsou dostupné pouze přihlašovací stránky. Datová rozhraní odpovídají pouze na zveřejněné adresy Claude. Přihlášení probíhá pomocí účtu Home Assistantu nebo přes Microsoft Entra ID, pokud jej používáte."
           ]
         }
       ]
@@ -112,6 +112,23 @@
         },
         "Je tak možné ověřit jejich původ i integritu. Do vydání se dostávají pouze obrazy, které úspěšně prošly všemi kontrolami. Commity i vydané tagy jsou podepsané.",
         "Klíče a hesla se generují až při instalaci na vašem vlastním stroji. Zdrojový kód neobsahuje žádná výchozí tajemství. Služby standardně neběží s oprávněními uživatele root; v instalaci přes Docker navíc používají souborový systém v režimu read only."
+      ]
+    },
+    {
+      "id": "process",
+      "h": "Vyvíjí AI, rozhodují lidé",
+      "b": [
+        "Většinu kódu, testů a dokumentace xomtry píše AI (Claude). Vlastník projektu rozhoduje o návrhu, schvaluje a začleňuje každou změnu a jako jediný vydává nové verze. Navíc:",
+        {
+          "ul": [
+            "pravidla vyžadují, aby každou změnu xomtry revidovala jiná relace AI než ta, která ji napsala; výjimky, například při výpadku revize, popisuje metodika,",
+            "u změn týkajících se bezpečnosti píše negativní testy další relace a vlastník před začleněním projde bezpečnostní checklist."
+          ]
+        },
+        "Tento postup otevřeně popisujeme v metodice <a href=\"https://github.com/xomtra/most/blob/main/README.cs.md\">MOST ↗</a> (CC BY 4.0). Uvádí i své slabiny, například že autor i revidenti pocházejí ze stejné rodiny modelů.",
+        {
+          "note": "Revize jinou relací a testy snižují riziko chyb. Bezpečnostní audit ale nenahrazují."
+        }
       ]
     },
     {

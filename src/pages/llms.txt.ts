@@ -1,12 +1,14 @@
 // llms.txt (https://llmstxt.org): plain Markdown summary for AI assistants.
 import type { APIRoute } from "astro";
-import { LAUNCHED, SITE, REPO, CONTACT, guidePath, methodPath, securityPath, betaPath, blogPath, postPath } from "../config";
-import { T, G, M, S, BT, GUIDES, stripTags } from "../i18n";
+import { LAUNCHED, SITE, REPO, CONTACT, guidePath, methodPath, securityPath, betaPath, blogPath, postPath, examplesPath } from "../config";
+import { T, G, M, S, BT, EX, GUIDES, stripTags } from "../i18n";
 import { postsIn, isoDate } from "../lib/blog";
+import { allExamples } from "../lib/examples";
 
 export const GET: APIRoute = async () => {
   const en = T.en;
   const posts = await postsIn("en");
+  const examples = await allExamples();
   const L: string[] = [
     "# xomtra", "", "> " + en.lead, "",
     "xomtra is an independent open source project (Apache 2.0) for Home Assistant. It is not affiliated with the Open Home Foundation or Nabu Casa.", "",
@@ -26,6 +28,7 @@ export const GET: APIRoute = async () => {
     ...en.steps.map((s, i) => `${i + 1}. **${s[0]}:** ${s[1]}`),
     "", "## Example questions", "",
     ...en.qs.map((q) => `- ${q}`),
+    ...(examples.length ? ["", `Real answers with screenshots: [${EX.en.title}](${SITE}${examplesPath("en")})`, "", ...examples.map((e) => `- ${e.data.question.en} (${e.data.comment.en})`)] : []),
     "", "## FAQ", "",
     ...en.faq.flatMap(([q, a]) => [`### ${q}`, "", stripTags(a), ""]),
     ...(posts.length ? ["## Blog", "", ...posts.map((p) => `- [${p.data.title}](${SITE}${postPath("en", p.slug)}) (${isoDate(p.data.date)}): ${p.data.description}`), "", `All posts: ${SITE}${blogPath("en")}`, ""] : []),

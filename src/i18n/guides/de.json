@@ -5,77 +5,77 @@
     "guide": "Installationsanleitung",
     "steps": "Schritte",
     "docs": "Vollständige Dokumentation auf GitHub",
-    "help": "Hängst du fest? Schreib an support@xomtra.com oder eröffne ein Issue auf GitHub.",
+    "help": "Kommen Sie nicht weiter? Schreiben Sie an support@xomtra.com oder eröffnen Sie ein Issue auf GitHub.",
     "other": "Weitere Installationswege"
   },
   "home-assistant": {
     "name": "Home Assistant Add-on",
     "title": "xomtra als Home Assistant Add-on installieren",
     "desc": "Schritt-für-Schritt-Installation des xomtra Add-ons für Home Assistant OS: Voraussetzungen, Add-on-Repository, erster Token, Claude verbinden und Backups.",
-    "lead": "Das Add-on betreibt xomtra neben Home Assistant in einem Container. Keine Domain, keine Portweiterleitung, kein Cloud-Konto; Claude Desktop und Claude Code verbinden sich über dein Heimnetz.",
+    "lead": "Das Add-on betreibt xomtra neben Home Assistant in einem Container. Keine Domain, keine Portweiterleitung, kein Cloud-Konto; Claude Desktop und Claude Code verbinden sich über Ihr Heimnetz.",
     "facts": [["Dauer", "etwa 10 Minuten"], ["Voraussetzung", "Home Assistant OS oder Supervised"], ["Zugriff", "LAN, persönliche Tokens"]],
     "steps": [
       {
         "h": "Voraussetzungen prüfen",
         "b": [
           {"ul": [
-            "<b>Home Assistant OS oder Supervised.</b> Nur Installationen mit Supervisor haben Add-ons. Mit Home Assistant Container oder Core nimm <a href=\"{docker}\">Docker Compose</a>.",
+            "<b>Home Assistant OS oder Supervised.</b> Nur Installationen mit Supervisor haben Add-ons. Mit Home Assistant Container oder Core nehmen Sie <a href=\"{docker}\">Docker Compose</a>.",
             "<b>SSD, mindestens 4 GB RAM und 20 GB freier Speicher.</b> Home Assistant Green (32 GB eMMC) und SD-Karten werden nicht unterstützt.",
             "<b>64-Bit-System:</b> amd64 (Intel, AMD) oder aarch64 (zum Beispiel Raspberry Pi 5 mit SSD)."
           ]},
-          {"note": "Willst du den Zustandsverlauf länger als ein Jahr behalten oder den ganzen Verlauf sichern? Betreibe xomtra auf einer eigenen Maschine mit <a href=\"{docker}\">Docker Compose</a>."}
+          {"note": "Möchten Sie den Zustandsverlauf länger als ein Jahr behalten oder den ganzen Verlauf sichern? Betreiben Sie xomtra auf einer eigenen Maschine mit <a href=\"{docker}\">Docker Compose</a>."}
         ]
       },
       {
         "h": "xomtra-Repository hinzufügen",
         "b": [
           {"myha": 1},
-          "Öffne in Home Assistant <b>Einstellungen → Add-ons → Add-on Store</b>, dann das Drei-Punkte-Menü → <b>Repositories</b>. Füge diese Adresse ein und wähle <b>Hinzufügen</b>:",
+          "Öffnen Sie in Home Assistant <b>Einstellungen → Add-ons → Add-on Store</b>, dann das Drei-Punkte-Menü → <b>Repositories</b>. Fügen Sie diese Adresse ein und wählen Sie <b>Hinzufügen</b>:",
           {"code": "ha_repo"}
         ]
       },
       {
         "h": "Add-on installieren und starten",
         "b": [
-          "Lade den Store neu, öffne <b>xomtra</b> und wähle <b>Installieren</b>. Der Supervisor lädt das signierte Image für dein System. Lass <b>Beim Booten starten</b> und <b>Watchdog</b> an.",
-          "Vor dem Start kannst du im Tab <b>Konfiguration</b> <code>mcp_url</code> setzen: die Adresse, unter der MCP-Clients xomtra erreichen (Port 8000 deines Home Assistant Hosts). Sie steht bei jedem neuen Token, zum Beispiel:",
+          "Laden Sie den Store neu, öffnen Sie <b>xomtra</b> und wählen Sie <b>Installieren</b>. Der Supervisor lädt das signierte Image für Ihr System. Lassen Sie <b>Beim Booten starten</b> und <b>Watchdog</b> an.",
+          "Vor dem Start können Sie im Tab <b>Konfiguration</b> <code>mcp_url</code> setzen: die Adresse, unter der MCP-Clients xomtra erreichen (Port 8000 Ihres Home Assistant Hosts). Diese Adresse steht bei jedem neuen Token, zum Beispiel:",
           {"code": "ha_mcpurl"},
-          "Die Einstellung ist optional: Ohne sie nimmt die Admin-Seite den Host, unter dem du Home Assistant geöffnet hast. Wähle dann <b>Starten</b>.",
+          "Die Einstellung ist optional: Ohne sie nimmt die Admin-Seite den Host, unter dem Sie Home Assistant geöffnet haben. Wählen Sie dann <b>Starten</b>.",
           "Der erste Start legt die Datenbank und alle internen Schlüssel im Datenordner des Add-ons an; das dauert etwa eine Minute. Niemand muss ein Passwort eintippen. Danach lädt xomtra im Hintergrund den Verlauf, den Home Assistant noch hat."
         ]
       },
       {
         "h": "Ersten Token ausstellen",
         "b": [
-          "Öffne <b>xomtra</b> in der Seitenleiste (nur Home Assistant Administratoren sehen es) und gehe zu <b>MCP-Tokens</b>. Gib Gerät oder App und Ablauf an und wähle die Rolle:",
+          "Öffnen Sie <b>xomtra</b> in der Seitenleiste (nur Home Assistant Administratoren sehen es) und gehen Sie zu <b>MCP-Tokens</b>. Geben Sie Gerät oder App und Ablauf an und wählen Sie die Rolle:",
           {"ul": [
-            "<code>xomtra.Reader</code> liest Verlauf und Befunde, ohne Anwesenheit, Standorte, Kameras und Schlösser. Richtig für die meisten Geräte und vorausgewählt. Was genau verborgen bleibt, legst du auf der Seite <b>Für Reader verborgen</b> fest.",
-            "<code>xomtra.Admin</code> ist deine eigene Rolle: Sie sieht alle Entitäten, auch diese, und die Änderungen des Katalogs. Nutze sie nur auf deinem eigenen Gerät."
+            "<code>xomtra.Reader</code> liest Verlauf und Befunde, ohne Anwesenheit, Standorte, Kameras und Schlösser. Richtig für die meisten Geräte und vorausgewählt. Was genau verborgen bleibt, legen Sie auf der Seite <b>Für Reader verborgen</b> fest.",
+            "<code>xomtra.Admin</code> ist Ihre eigene Rolle. Diese Rolle sieht alle Entitäten, auch diese, und die Änderungen des Katalogs. Nutzen Sie sie nur auf Ihrem eigenen Gerät."
           ]},
-          "Der Token (<code>xmt_…</code>) wird <b>nur einmal</b> angezeigt. Er gehört dir: Wie ein langlebiger Token in Home Assistant hat er deine Rolle in xomtra und funktioniert nicht mehr, wenn du den Zugriff verlierst. Stelle einen pro Gerät aus: So kannst du einen widerrufen, ohne die anderen, und das Audit zeigt, welches Gerät was gefragt hat."
+          "Der Token (<code>xmt_…</code>) wird <b>nur einmal</b> angezeigt. Er gehört Ihnen: Wie ein langlebiger Token in Home Assistant hat er Ihre Rolle in xomtra und funktioniert nicht mehr, wenn Sie den Zugriff verlieren. Stellen Sie einen pro Gerät aus: So können Sie einen widerrufen, ohne die anderen, und das Audit zeigt, welches Gerät was gefragt hat."
         ]
       },
       {
         "h": "Claude verbinden",
         "b": [
-          "<b>Claude Desktop:</b> Lade auf <b>Clients verbinden</b> die Erweiterung <code>xomtra.mcpb</code> herunter (die Adresse ist schon eingetragen), öffne sie und füge den Token ein.",
+          "<b>Claude Desktop:</b> Laden Sie auf <b>Clients verbinden</b> die Erweiterung <code>xomtra.mcpb</code> herunter (die Adresse ist schon eingetragen), öffnen Sie sie und fügen Sie den Token ein.",
           "<b>Claude Code:</b>",
           {"code": "ha_claude_code"},
-          "Jeder andere MCP-Client mit Streamable HTTP und <code>Authorization</code>-Header sollte genauso funktionieren (noch nicht getestet). Dann stell deine erste Frage, zum Beispiel „Welche Sensoren melden sich diese Woche nicht mehr?“",
-          {"note": "Claude im Web und in den Handy-Apps verbindet sich von den Servern von Anthropic und erreicht dein Heimnetz nicht. Nimm Claude Desktop oder Claude Code auf einem Computer zu Hause oder per VPN verbunden."}
+          "Jeder andere MCP-Client mit Streamable HTTP und <code>Authorization</code>-Header sollte genauso funktionieren (noch nicht getestet). Dann stellen Sie Ihre erste Frage, zum Beispiel „Welche Sensoren melden sich diese Woche nicht mehr?“",
+          {"note": "Claude im Web und in den Handy-Apps verbindet sich von den Servern von Anthropic und erreicht Ihr Heimnetz nicht. Verwenden Sie Claude Desktop oder Claude Code auf einem Computer zu Hause oder per VPN verbunden."}
         ]
       },
       {
         "h": "Optional: Wählen, wie xomtra antwortet",
         "b": [
-          "Auf der Admin-Seite <b>MCP-Guardrails</b> wählst du die Leitplanken für die Antworten deines Assistenten. Das Set <b>Standard</b> sucht zuerst die relevanten Daten, gibt zuerst die Antwort und dann die Belege als Diagramm oder Tabelle, in freundlichem Ton. <b>Knapp</b> antwortet so knapp wie möglich, und du kannst jedes Set duplizieren und ein eigenes schreiben. Über jedem Set gilt immer ein fester Kern: nur Werte, die aus xomtra abgerufen wurden, keine Schlüsse über Anwesenheit, Schlaf oder Gesundheit einer Person, wenn du nicht danach fragst, und keine Witze über Unfälle oder Gefahren für Leben und Gesundheit. Eine Änderung gilt innerhalb von 30 Sekunden, ohne Neustart."
+          "Auf der Admin-Seite <b>MCP-Guardrails</b> wählen Sie die Leitplanken für die Antworten Ihres Assistenten. Das Set <b>Standard</b> sucht zuerst die relevanten Daten, gibt zuerst die Antwort und dann die Belege als Diagramm oder Tabelle, in freundlichem Ton. <b>Knapp</b> antwortet so knapp wie möglich, und Sie können jedes Set duplizieren und ein eigenes schreiben. Über jedem Set gilt immer ein fester Kern: nur Werte, die aus xomtra abgerufen wurden, keine Schlüsse über Anwesenheit, Schlaf oder Gesundheit einer Person, wenn Sie nicht danach fragen, und keine Witze über Unfälle oder Gefahren für Leben und Gesundheit. Eine Änderung gilt innerhalb von 30 Sekunden, ohne Neustart."
         ]
       },
       {
         "h": "Backups und Updates",
         "b": [
           "Home-Assistant-Backups enthalten Tokens, Einstellungen, Antwort-Sets und verworfene Befunde von xomtra, aber nicht den Lake mit dem Verlauf (zig GB). Nach einer Wiederherstellung legt xomtra einen neuen Lake an, lädt den Verlauf so weit zurück, wie Home Assistant ihn noch hat, und berechnet die Befunde neu.",
-          "Neue Versionen erscheinen in Home Assistant als Add-on-Updates. Lies vor dem Update die Release Notes und lass im Update-Dialog das Backup an: Eine neue Version kann die Datenbank auf ein neues Schema bringen, das eine ältere Version nicht mehr liest; zurück geht es dann nur über dieses Backup."
+          "Neue Versionen erscheinen in Home Assistant als Add-on-Updates. Lesen Sie vor dem Update die Release Notes und lassen Sie im Update-Dialog das Backup an: Eine neue Version kann die Datenbank auf ein neues Schema bringen, das eine ältere Version nicht mehr liest; zurück geht es dann nur über dieses Backup."
         ]
       }
     ]
@@ -83,16 +83,16 @@
   "docker": {
     "name": "Docker Compose",
     "title": "xomtra mit Docker Compose installieren",
-    "desc": "Schritt-für-Schritt-Installation von xomtra auf deinem Linux-Server mit Docker Compose: geprüftes Release, Start mit einem Befehl, Home Assistant im Browser verbinden, erster Token, Claude verbinden, Upgrades und Deinstallation.",
-    "lead": "Für Home Assistant Container oder Core, oder wenn du xomtra auf einem eigenen Linux-Server willst. xomtra liest Home Assistant über dein Netz; Claude Desktop und Claude Code verbinden sich mit persönlichen Tokens, nur aus deinem LAN.",
+    "desc": "Schritt-für-Schritt-Installation von xomtra auf Ihrem Linux-Server mit Docker Compose: geprüftes Release, Start mit einem Befehl, Home Assistant im Browser verbinden, erster Token, Claude verbinden, Upgrades und Deinstallation.",
+    "lead": "Für Home Assistant Container oder Core, oder wenn Sie xomtra auf einem eigenen Linux-Server möchten. xomtra liest Home Assistant über Ihr Netz; Claude Desktop und Claude Code verbinden sich mit persönlichen Tokens, nur aus Ihrem LAN.",
     "facts": [["Dauer", "etwa 15 Minuten"], ["Voraussetzung", "Linux, Docker mit Compose v2"], ["Zugriff", "LAN, persönliche Tokens"]],
     "steps": [
       {
         "h": "Voraussetzungen prüfen",
         "b": [
           {"ul": [
-            "<b>Linux mit Docker Engine und Compose v2</b>, amd64 (Intel, AMD; für arm64 werden die Images noch nicht gebaut). Installiere es nach der <a href=\"https://docs.docker.com/engine/install/\">offiziellen Anleitung</a> und prüfe es mit <code>docker compose version</code>.",
-            "<b>SSD, mindestens 4 GB RAM (8 GB empfohlen) und 20 GB freier Speicher</b> für einen typischen Haushalt; mehr für Jahre an Zustandsverlauf. Die Docker-Installation startet xomtra komplett und ist für einen Rechner mit genug Arbeitsspeicher gedacht, nicht für einen kleinen Server; auf einem kleinen Rechner nimmst du das Home-Assistant-Add-on.",
+            "<b>Linux mit Docker Engine und Compose v2</b>, amd64 (Intel, AMD; für arm64 werden die Images noch nicht gebaut). Installieren Sie es nach der <a href=\"https://docs.docker.com/engine/install/\">offiziellen Anleitung</a> und prüfen Sie es mit <code>docker compose version</code>.",
+            "<b>SSD, mindestens 4 GB RAM (8 GB empfohlen) und 20 GB freier Speicher</b> für einen typischen Haushalt; mehr für Jahre an Zustandsverlauf. Die Docker-Installation startet xomtra komplett und ist für einen Rechner mit genug Arbeitsspeicher gedacht, nicht für einen kleinen Server; auf einem kleinen Rechner verwenden Sie das Home-Assistant-Add-on.",
             "<b>curl</b> (git wird nicht gebraucht).",
             "<b>Home Assistant von dieser Maschine erreichbar</b>, meist auf Port 8123 (URL wie <code>http://&lt;adresse&gt;:8123</code>)."
           ]},
@@ -103,24 +103,24 @@
       {
         "h": "xomtra installieren",
         "b": [
-          "Kopiere den ganzen Block in ein Terminal auf dem Server (als Benutzer, der <code>docker</code> ausführen darf) und drücke Enter. Du musst nichts ausfüllen: Der Block ermittelt die neueste Version, lädt sie herunter, prüft sie gegen <code>SHA256SUMS</code>, entpackt sie nach <code>~/xomtra</code>, pinnt die Images des Releases, startet xomtra und gibt den einmaligen Einrichtungslink aus:",
+          "Kopieren Sie den ganzen Block in ein Terminal auf dem Server (als Benutzer, der <code>docker</code> ausführen darf) und drücken Sie Enter. Sie müssen nichts ausfüllen: Der Block ermittelt die neueste Version, lädt sie herunter, prüft sie gegen <code>SHA256SUMS</code>, entpackt sie nach <code>~/xomtra</code>, pinnt die Images des Releases, startet xomtra und gibt den einmaligen Einrichtungslink aus:",
           {"code": "dk_install"},
-          "Schlägt ein Download oder die Prüfsummenkontrolle fehl, bricht der Block ab, bevor er etwas ändert. Beim ersten Start erzeugt der einmalige Dienst <code>secrets-init</code> alle internen Passwörter und Schlüssel im Docker Volume <code>secrets</code> und ermittelt die Adresse dieses Servers in deinem LAN; das dauert ein bis zwei Minuten. Die Admin-Seite läuft dann unter <code>https://&lt;server&gt;/admin/</code> (das bloße <code>https://&lt;server&gt;/</code> ist keine Seite); zum ersten Mal öffnest du sie mit dem ausgegebenen Link im Schritt <b>Home Assistant verbinden</b>. Die weiteren Blöcke dieser Anleitung finden die Installation selbst; du musst nie in ein Verzeichnis wechseln.",
-          {"note": "Optional kannst du auch prüfen, dass jedes Image vom Release-Workflow dieser Version signiert wurde, mit cosign im Container; siehe <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">Dokumentation</a>."}
+          "Schlägt ein Download oder die Prüfsummenkontrolle fehl, bricht der Block ab, bevor er etwas ändert. Beim ersten Start erzeugt der einmalige Dienst <code>secrets-init</code> alle internen Passwörter und Schlüssel im Docker Volume <code>secrets</code> und ermittelt die Adresse dieses Servers in Ihrem LAN; das dauert ein bis zwei Minuten. Die Admin-Seite läuft dann unter <code>https://&lt;server&gt;/admin/</code> (das bloße <code>https://&lt;server&gt;/</code> ist keine Seite); zum ersten Mal öffnen Sie sie mit dem ausgegebenen Link im Schritt <b>Home Assistant verbinden</b>. Die weiteren Blöcke dieser Anleitung finden die Installation selbst; Sie müssen nie in ein Verzeichnis wechseln.",
+          {"note": "Optional können Sie auch prüfen, dass jedes Image vom Release-Workflow dieser Version signiert wurde, mit cosign im Container; siehe <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/releasing.md#installing-a-release\">Dokumentation</a>."}
         ]
       },
       {
         "h": "Optional: Ein Name statt der Adresse",
         "b": [
-          "Ohne Einstellung nimmt xomtra die LAN-Adresse des Servers; reserviere sie im Router, damit DHCP sie nicht ändert. Willst du xomtra unter einem Namen öffnen, mach das jetzt, bevor du den Einrichtungslink öffnest und Clients verbindest. Ersetze im Block <code>xomtra.home.arpa</code> durch deinen Namen (die einzige Stelle dieser Anleitung, an der du etwas änderst) und führe ihn aus; er startet xomtra neu und gibt einen neuen Einrichtungslink aus. Der Name muss nur auf deinen eigenen Rechnern zu diesem Server auflösen (zum Beispiel ein DNS-Eintrag im Router); öffentliches DNS ist nicht nötig.",
+          "Ohne Einstellung nimmt xomtra die LAN-Adresse des Servers; reservieren Sie sie im Router, damit DHCP sie nicht ändert. Möchten Sie xomtra unter einem Namen öffnen, erledigen Sie das jetzt, bevor Sie den Einrichtungslink öffnen und Clients verbinden. Ersetzen Sie im Block <code>xomtra.home.arpa</code> durch Ihren Namen (die einzige Stelle dieser Anleitung, an der Sie etwas ändern) und führen Sie ihn aus; er startet xomtra neu und gibt einen neuen Einrichtungslink aus. Der Name muss nur auf Ihren eigenen Rechnern zu diesem Server auflösen (zum Beispiel ein DNS-Eintrag im Router); öffentliches DNS ist nicht nötig.",
           {"code": "dk_host"}
         ]
       },
       {
         "h": "Home Assistant Benutzer für xomtra anlegen",
         "b": [
-          "Lege in Home Assistant einen eigenen Benutzer <b>ohne</b> Administratorrechte an, melde dich als dieser an und erstelle unter <b>Profil → Sicherheit</b> einen langlebigen Zugriffstoken. Home Assistant kennt keine read-only-Tokens, dieser Benutzer könnte also Geräte steuern; xomtra liest aber nur Registries, Verlauf und Statistiken und ruft nie Dienste auf. Mit einem eigenen Benutzer kannst du xomtra den Zugriff jederzeit entziehen, ohne dein eigenes Konto anzufassen.",
-          "Schalte bevorzugt auch für diesen Benutzer die <b>Zwei-Faktor-Authentifizierung</b> ein (<b>Profil → Sicherheit → Multi-Faktor-Authentifizierungsmodule</b>): Der Token funktioniert weiter, und das Passwort allein reicht dann nicht, um sich bei Home Assistant anzumelden und Geräte zu steuern. Es geht auch ohne 2FA: xomtra nutzt nur den Token dieses Benutzers und meldet sich nie als er an, deshalb betrifft ihn <code>XOMTRA_HA_REQUIRE_MFA</code> nicht; diese Einstellung gilt für Personen, die sich auf der Admin-Seite anmelden (Schritt <b>Token ausstellen und Claude verbinden</b>)."
+          "Legen Sie in Home Assistant einen eigenen Benutzer <b>ohne</b> Administratorrechte an, melden Sie sich als dieser an und erstellen Sie unter <b>Profil → Sicherheit</b> einen langlebigen Zugriffstoken. Home Assistant kennt keine read-only-Tokens, dieser Benutzer könnte also Geräte steuern; xomtra liest aber nur Registries, Verlauf und Statistiken und ruft nie Dienste auf. Mit einem eigenen Benutzer können Sie xomtra den Zugriff jederzeit entziehen, ohne Ihr eigenes Konto anzufassen.",
+          "Schalten Sie bevorzugt auch für diesen Benutzer die <b>Zwei-Faktor-Authentifizierung</b> ein (<b>Profil → Sicherheit → Multi-Faktor-Authentifizierungsmodule</b>): Der Token funktioniert weiter, und das Passwort allein reicht dann nicht, um sich bei Home Assistant anzumelden und Geräte zu steuern. Es geht auch ohne 2FA: xomtra nutzt nur den Token dieses Benutzers und meldet sich nie als er an, deshalb betrifft ihn <code>XOMTRA_HA_REQUIRE_MFA</code> nicht; diese Einstellung gilt für Personen, die sich auf der Admin-Seite anmelden (Schritt <b>Token ausstellen und Claude verbinden</b>)."
         ]
       },
       {
@@ -128,65 +128,74 @@
         "b": [
           "Solange Home Assistant nicht verbunden ist, gibt dieser Befehl einen einmaligen Einrichtungslink aus (er steht auch im Log des Admin-Dienstes):",
           {"code": "dk_setup"},
-          "Öffne den Link in einem Browser in deinem LAN (der Browser warnt wegen des Zertifikats, das ist erwartet). Gib die Home Assistant URL ein, wie dieser Server sie erreicht, zum Beispiel <code>http://192.168.1.10:8123</code>, und den Token aus dem vorigen Schritt.",
-          "xomtra prüft die Verbindung vor dem Speichern und legt den Token verschlüsselt in seiner Datenbank ab, nicht in einer Datei. Der Link gilt nur einmal und höchstens 24 Stunden (derselbe Befehl gibt einen neuen aus); danach lädt der Verlauf aus Home Assistant im Hintergrund. URL oder Token kannst du später auf der Admin-Seite unter <b>Home Assistant › Verbindung</b> ändern."
+          "Öffnen Sie den Link in einem Browser in Ihrem LAN (der Browser warnt wegen des Zertifikats, das ist erwartet). Geben Sie die Home Assistant URL ein, wie dieser Server sie erreicht, zum Beispiel <code>http://192.168.1.10:8123</code>, und den Token aus dem vorigen Schritt.",
+          "xomtra prüft die Verbindung vor dem Speichern und legt den Token verschlüsselt in seiner Datenbank ab, nicht in einer Datei. Der Link gilt nur einmal und höchstens 24 Stunden (derselbe Befehl gibt einen neuen aus); danach lädt der Verlauf aus Home Assistant im Hintergrund. URL oder Token können Sie später auf der Admin-Seite unter <b>Home Assistant › Verbindung</b> ändern."
         ]
       },
       {
         "h": "Token ausstellen und Claude verbinden",
         "b": [
-          "Öffne <code>https://&lt;server&gt;/admin/</code>, melde dich als Home Assistant Administrator an und gehe zu <b>MCP-Tokens</b>. Stelle einen Token pro Gerät aus (<code>xomtra.Reader</code> für die meisten, einen Token mit deiner Rolle <code>xomtra.Admin</code> nur auf deinem eigenen Gerät); er wird <b>nur einmal</b> angezeigt. Andere Personen im Haushalt können sich mit ihrem eigenen Home-Assistant-Konto anmelden, sobald du ihnen auf der Seite <b>Benutzer</b> eine Rolle gibst, und auf der Seite <b>Mein Token</b> eigene Tokens ausstellen.",
-          "Die Anmeldung braucht <b>Zwei-Faktor-Authentifizierung</b> für dein Home-Assistant-Konto (<b>Profil → Sicherheit → Multi-Faktor-Authentifizierungsmodule</b>, zum Beispiel eine Authenticator-App); ohne sie lehnt xomtra die Anmeldung mit einem Hinweis ab.",
-          {"note": "<b>Sicherheitsrisiko.</b> Nur wenn du keine Zwei-Faktor-Authentifizierung nutzen kannst: Der Block unten lässt jedes Home-Assistant-Konto mit Zugang zu xomtra nur mit Passwort in die Admin-Seite und den Claude-Connector. Wer das Passwort eines Home-Assistant-Administrators kennt, steuert dann xomtra, ihre Verbindung zu Home Assistant und ihre Tokens. Schalte besser 2FA ein. Um sie wieder zu verlangen, führe den Block mit <code>true</code> statt <code>false</code> aus."},
+          "Öffnen Sie <code>https://&lt;server&gt;/admin/</code>, melden Sie sich als Home Assistant Administrator an und gehen Sie zu <b>MCP-Tokens</b>. Stellen Sie einen Token pro Gerät aus (<code>xomtra.Reader</code> für die meisten, einen Token mit Ihrer Rolle <code>xomtra.Admin</code> nur auf Ihrem eigenen Gerät); er wird <b>nur einmal</b> angezeigt. Andere Personen im Haushalt können sich mit ihrem eigenen Home-Assistant-Konto anmelden, sobald Sie ihnen auf der Seite <b>Benutzer</b> eine Rolle geben, und auf der Seite <b>Mein Token</b> eigene Tokens ausstellen.",
+          "Die Anmeldung braucht <b>Zwei-Faktor-Authentifizierung</b> für Ihr Home-Assistant-Konto (<b>Profil → Sicherheit → Multi-Faktor-Authentifizierungsmodule</b>, zum Beispiel eine Authenticator-App); ohne sie lehnt xomtra die Anmeldung mit einem Hinweis ab.",
+          {"note": "<b>Sicherheitsrisiko.</b> Nur wenn Sie keine Zwei-Faktor-Authentifizierung nutzen können: Der Block unten lässt jedes Home-Assistant-Konto mit Zugang zu xomtra nur mit Passwort in die Admin-Seite und den Claude-Connector. Wer das Passwort eines Home-Assistant-Administrators kennt, steuert dann xomtra, ihre Verbindung zu Home Assistant und ihre Tokens. Schalten Sie besser 2FA ein. Um sie wieder zu verlangen, führen Sie den Block mit <code>true</code> statt <code>false</code> aus."},
           {"code": "dk_nomfa"},
-          "<b>Claude Desktop:</b> Klicke nach dem Ausstellen des Tokens auf <b>Für Claude Desktop herunterladen</b> (auch auf <b>Clients verbinden</b>), öffne <code>xomtra.mcpb</code>, füge den Token ein und installiere. Die Datei ist für deinen Server gemacht: Adresse und Zertifikat sind eingetragen und die Erweiterung vertraut nur diesem Zertifikat, daher muss nichts in den Computer importiert werden. Der Token ist nicht in der Datei, Claude Desktop speichert ihn als Geheimnis.",
-          "<b>Claude Code</b> muss dem Zertifikat des Servers vertrauen: Anders als der Browser kann es die Warnung nicht übergehen und bricht mit <code>unable to get local issuer certificate</code> ab. Caddy stellt das Zertifikat aus einer eigenen lokalen Zertifizierungsstelle aus. Lade ihr Zertifikat einmal von <code>https://&lt;server&gt;/xomtra-ca.crt</code> und vergleiche den Fingerabdruck mit dem Server:",
+          "<b>Claude Desktop:</b> Klicken Sie nach dem Ausstellen des Tokens auf <b>Für Claude Desktop herunterladen</b> (auch auf <b>Clients verbinden</b>), öffnen Sie <code>xomtra.mcpb</code>, fügen Sie den Token ein und installieren Sie die Erweiterung. Die Datei ist für Ihren Server gemacht: Adresse und Zertifikat sind eingetragen und die Erweiterung vertraut nur diesem Zertifikat, daher muss nichts in den Computer importiert werden. Der Token ist nicht in der Datei, Claude Desktop speichert ihn als Geheimnis.",
+          "<b>Claude Code</b> muss dem Zertifikat des Servers vertrauen: Anders als der Browser kann es die Warnung nicht übergehen und bricht mit <code>unable to get local issuer certificate</code> ab. Caddy stellt das Zertifikat aus einer eigenen lokalen Zertifizierungsstelle aus. Laden Sie deren Zertifikat einmal von <code>https://&lt;server&gt;/xomtra-ca.crt</code> und vergleichen Sie den Fingerabdruck mit dem Server:",
           {"code": "dk_ca"},
-          "Auf deinem Computer muss die heruntergeladene Datei denselben Fingerabdruck zeigen:",
+          "Auf Ihrem Computer muss die heruntergeladene Datei denselben Fingerabdruck zeigen:",
           {"code": "dk_ca_local"},
-          "Starte Claude Code dann mit <code>NODE_EXTRA_CA_CERTS=/pfad/zu/xomtra-ca.crt</code> (empfohlen, ohne Änderung am System) oder vertraue dem Zertifikat auf dem ganzen Computer (das gilt auch für Claude Desktop mit einer Erweiterung, die nicht von der Admin-Seite stammt):",
+          "Starten Sie Claude Code dann mit <code>NODE_EXTRA_CA_CERTS=/pfad/zu/xomtra-ca.crt</code> (empfohlen, ohne Änderung am System) oder vertrauen Sie dem Zertifikat auf dem ganzen Computer (das gilt auch für Claude Desktop mit einer Erweiterung, die nicht von der Admin-Seite stammt):",
           {"code": "dk_trust"},
-          "Zum Schluss fügst du den Server hinzu:",
+          "Zum Schluss fügen Sie den Server hinzu:",
           {"code": "dk_claude_code"}
         ]
       },
       {
         "h": "Optional: Zugriff aus dem Internet",
         "b": [
-          "Claude im Web und in den Handy-Apps verbindet sich von den Servern von Anthropic und erreicht dein LAN nicht. Dafür stellst du die Installation auf <a href=\"{internet}\">Zugriff aus dem Internet</a> um: eine fortgeschrittene Einrichtung mit eigener Domain und Portweiterleitung, die die persönlichen Tokens ersetzt."
+          "Claude im Web und in den Handy-Apps verbindet sich von den Servern von Anthropic und erreicht Ihr LAN nicht. Dafür stellen Sie die Installation auf <a href=\"{internet}\">Zugriff aus dem Internet</a> um: eine fortgeschrittene Einrichtung mit eigener Domain und Portweiterleitung, die die persönlichen Tokens ersetzt."
+        ]
+      },
+      {
+        "h": "Optional: Mit Microsoft Entra ID anmelden",
+        "b": [
+          "Die Admin-Seite meldet Sie mit Ihrem Home-Assistant-Konto an. Möchten Sie stattdessen Microsoft Entra ID (Microsoft 365) nutzen, registrieren Sie in Ihrem Tenant eine Anwendung: Plattform Web mit der Umleitungs-URI <code>https://&lt;server&gt;/admin/auth/callback</code>, den Berechtigungen <code>openid</code>, <code>profile</code> und <code>email</code> sowie einem Client-Geheimnis (client secret). Die Einzelheiten stehen in der <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra-Anleitung</a>. Beim lokalen Zugriff meldet Entra nur an der Admin-Seite an; Claude Desktop und Claude Code nutzen weiter persönliche Tokens. Für den Zugriff aus dem Internet braucht die App mehr Einstellungen; folgen Sie dann dem Entra-Schritt der <a href=\"{internet}\">Anleitung für den Zugriff aus dem Internet</a>.",
+          "Melden Sie sich zuerst von der Admin-Seite ab und bitten Sie die anderen Administratoren, dasselbe zu tun; eine offene Sitzung gilt bis zu 8 Stunden weiter. <code>&lt;server&gt;</code> ist die Adresse, unter der die Admin-Seite jetzt läuft, so wie <code>docker compose exec admin xomtra-admin setup-link</code> sie ausgibt. Kopieren Sie dann diesen Block in ein Terminal auf dem Server. Er findet die Installation selbst, fragt nach der Tenant-ID, der Client-ID und dem Geheimnis (das nicht angezeigt wird), behält eine Kopie der <code>.env</code>, startet nur die zwei betroffenen Dienste neu und gibt einen Einmal-Link aus. Wer sich darüber anmeldet, wird Administrator von xomtra.",
+          {"code": "dk_entra"},
+          "Vor der Umstellung ausgestellte Tokens funktionieren weiter, bis Sie sie widerrufen. Stellen Sie unter Ihrem Entra-Konto auf <b>MCP-Tokens</b> neue aus, tragen Sie sie in Ihren Clients ein und widerrufen Sie dort danach die alten."
         ]
       },
       {
         "h": "Optional: Wählen, wie xomtra antwortet",
         "b": [
-          "Auf der Admin-Seite <b>MCP-Guardrails</b> wählst du die Leitplanken für die Antworten deines Assistenten. Das Set <b>Standard</b> sucht zuerst die relevanten Daten, gibt zuerst die Antwort und dann die Belege als Diagramm oder Tabelle, in freundlichem Ton. <b>Knapp</b> antwortet so knapp wie möglich, und du kannst jedes Set duplizieren und ein eigenes schreiben. Über jedem Set gilt immer ein fester Kern: nur Werte, die aus xomtra abgerufen wurden, keine Schlüsse über Anwesenheit, Schlaf oder Gesundheit einer Person, wenn du nicht danach fragst, und keine Witze über Unfälle oder Gefahren für Leben und Gesundheit. Eine Änderung gilt innerhalb von 30 Sekunden, ohne Neustart."
+          "Auf der Admin-Seite <b>MCP-Guardrails</b> wählen Sie die Leitplanken für die Antworten Ihres Assistenten. Das Set <b>Standard</b> sucht zuerst die relevanten Daten, gibt zuerst die Antwort und dann die Belege als Diagramm oder Tabelle, in freundlichem Ton. <b>Knapp</b> antwortet so knapp wie möglich, und Sie können jedes Set duplizieren und ein eigenes schreiben. Über jedem Set gilt immer ein fester Kern: nur Werte, die aus xomtra abgerufen wurden, keine Schlüsse über Anwesenheit, Schlaf oder Gesundheit einer Person, wenn Sie nicht danach fragen, und keine Witze über Unfälle oder Gefahren für Leben und Gesundheit. Eine Änderung gilt innerhalb von 30 Sekunden, ohne Neustart."
         ]
       },
       {
         "h": "Upgrade",
         "b": [
-          "Lies die Release Notes zwischen deiner und der neuen Version. Sichere xomtra dann: Dieser Block findet die Installation, stoppt sie für ein paar Minuten, packt Daten, Schlüssel und <code>.env</code> nach <code>~/xomtra-backup/&lt;Datum&gt;</code> und startet sie wieder. Das Backup enthält alle Schlüssel, bewahre es wie ein Passwort auf:",
+          "Lesen Sie die Release Notes zwischen Ihrer und der neuen Version. Sichern Sie xomtra dann: Dieser Block findet die Installation, stoppt sie für ein paar Minuten, packt Daten, Schlüssel und <code>.env</code> nach <code>~/xomtra-backup/&lt;Datum&gt;</code> und startet sie wieder. Das Backup enthält alle Schlüssel, bewahren Sie es wie ein Passwort auf:",
           {"code": "dk_backup"},
-          "Kopiere dann diesen Block in ein Terminal, aus einem beliebigen Verzeichnis. Er findet die Installation und die neueste Version, lädt und prüft sie, behält eine Kopie der <code>.env</code> (<code>.env.bak-&lt;Datum&gt;</code>), entpackt das neue Release über das alte (deine <code>.env</code> und die Daten bleiben), ersetzt die Image-Pins und startet die neue Version:",
+          "Kopieren Sie dann diesen Block in ein Terminal, aus einem beliebigen Verzeichnis. Er findet die Installation und die neueste Version, lädt und prüft sie, behält eine Kopie der <code>.env</code> (<code>.env.bak-&lt;Datum&gt;</code>), entpackt das neue Release über das alte (Ihre <code>.env</code> und die Daten bleiben), ersetzt die Image-Pins und startet die neue Version:",
           {"code": "dk_upgrade"},
-          "Am Ende listet er die Dienste mit ihren Images auf und prüft selbst, dass jeder xomtra-Dienst (<code>ghcr.io/xomtra/…</code>) das Image der neuen Version hat und jeder Dienst läuft (außer einmaligen Diensten, die ohne Fehler beendet sind); <code>postgres</code> und <code>seaweedfs</code> haben eigene Images. Er endet mit <code>OK: xomtra &lt;Version&gt; runs in …</code> oder mit <code>ERROR</code> und den Diensten, die noch auf einer alten Version sind. Zurück: Eine neue Version kann die Datenbanken auf ein neues Schema bringen, und eine ältere Version lehnt sie dann ab. Für den Weg zurück stellst du das Backup von vor dem Upgrade wieder her (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">Wiederherstellung</a>)."
+          "Am Ende listet er die Dienste mit ihren Images auf und prüft selbst, dass jeder xomtra-Dienst (<code>ghcr.io/xomtra/…</code>) das Image der neuen Version hat und jeder Dienst läuft (außer einmaligen Diensten, die ohne Fehler beendet sind); <code>postgres</code> und <code>seaweedfs</code> haben eigene Images. Er endet mit <code>OK: xomtra &lt;Version&gt; runs in …</code> oder mit <code>ERROR</code> und den Diensten, die noch auf einer alten Version sind. Zurück: Eine neue Version kann die Datenbanken auf ein neues Schema bringen, und eine ältere Version lehnt sie dann ab. Für den Weg zurück stellen Sie das Backup von vor dem Upgrade wieder her (<a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/backup.md\">Wiederherstellung</a>)."
         ]
       },
       {
         "h": "Deinstallieren",
         "b": [
           {"note": "<b>Löschen lässt sich nicht rückgängig machen.</b> Es löscht die ganze Kopie des Verlaufs in xomtra, die Einstellungen und ausgestellten Tokens, die internen Passwörter und Schlüssel (Volume <code>secrets</code>) und die Zertifizierungsstelle des Servers. Home Assistant behält seinen eigenen Verlauf."},
-          "Wenn du vielleicht zurückkommst, sichere xomtra zuerst mit demselben Block wie vor einem Upgrade:",
+          "Wenn Sie vielleicht zurückkommen, sichern Sie xomtra zuerst mit demselben Block wie vor einem Upgrade:",
           {"code": "dk_backup"},
           "<b>Nur stoppen, Daten behalten:</b> xomtra läuft nicht mehr (auch nicht nach einem Neustart des Servers), und die Daten bleiben in den Docker Volumes. Der Upgrade-Block oder <code>docker compose up -d</code> im ausgegebenen Verzeichnis startet es wieder:",
           {"code": "dk_stop"},
-          "<b>Alles löschen:</b> Der Block listet die Volumes auf, die er löscht, und fragt nach. Er macht nur weiter, wenn du <code>DELETE</code> eintippst; alles andere beendet ihn ohne Änderung. Dann löscht er Container, Netzwerke, Volumes, Images, das Installationsverzeichnis samt <code>.env</code> und ungenutzte Image-Layer und endet mit <code>Volumes left: 0</code>. Ein Backup in <code>~/xomtra-backup</code> bleibt; lösche es selbst, wenn du es nicht mehr brauchst:",
+          "<b>Alles löschen:</b> Der Block listet die Volumes auf, die er löscht, und fragt nach. Er macht nur weiter, wenn Sie <code>DELETE</code> eintippen; alles andere beendet ihn ohne Änderung. Dann löscht er Container, Netzwerke, Volumes, Images, das Installationsverzeichnis samt <code>.env</code> und ungenutzte Image-Layer und endet mit <code>Volumes left: 0</code>. Ein Backup in <code>~/xomtra-backup</code> bleibt; löschen Sie es selbst, wenn Sie es nicht mehr brauchen:",
           {"code": "dk_down"},
-          "<b>Auf deinen Computern:</b> Deinstalliere in Claude Desktop die Erweiterung unter <b>Settings → Extensions → xomtra → Uninstall</b> und lösche <code>xomtra.mcpb</code>. Entferne <code>NODE_EXTRA_CA_CERTS</code> aus deinem Shell-Profil, falls du es gesetzt hast. Suche in Claude Code den Server anhand seiner Adresse (vielleicht hast du ihn anders benannt) und entferne ihn unter seinem Namen:",
+          "<b>Auf Ihren Computern:</b> Deinstallieren Sie in Claude Desktop die Erweiterung unter <b>Settings → Extensions → xomtra → Uninstall</b> und löschen Sie <code>xomtra.mcpb</code>. Entfernen Sie <code>NODE_EXTRA_CA_CERTS</code> aus Ihrem Shell-Profil, falls Sie es gesetzt haben. Suchen Sie in Claude Code den Server anhand seiner Adresse (vielleicht haben Sie ihn anders benannt) und entfernen Sie ihn unter seinem Namen:",
           {"code": "dk_mcp_remove"},
-          "Wenn du dem Zertifikat für den ganzen Computer vertraut hast, entferne es (es heißt <code>xomtra local CA - &lt;Jahr&gt; ECC Root</code>; lösche nur dieses) und lösche <code>xomtra-ca.crt</code>. Unter Debian oder Ubuntu löschst du die Datei in <code>/usr/local/share/ca-certificates/</code> und führst <code>sudo update-ca-certificates --fresh</code> aus.",
+          "Wenn Sie dem Zertifikat für den ganzen Computer vertraut haben, entfernen Sie es (es heißt <code>xomtra local CA - &lt;Jahr&gt; ECC Root</code>; löschen Sie nur dieses) und löschen Sie <code>xomtra-ca.crt</code>. Unter Debian oder Ubuntu löschen Sie die Datei in <code>/usr/local/share/ca-certificates/</code> und führen <code>sudo update-ca-certificates --fresh</code> aus.",
           {"code": "dk_untrust"},
-          "<b>In Home Assistant:</b> Melde dich als Benutzer für xomtra an und lösche unter <b>Profil → Sicherheit</b> seinen langlebigen Zugriffstoken; bis dahin bleibt er gültig. Lösche danach diesen Benutzer unter <b>Einstellungen → Personen</b>. Die Anmeldung mit deinem eigenen Home Assistant Konto hinterlässt nichts. Wenn du die öffentliche Adresse für Claude im Web eingerichtet hast, entferne auch den Connector in claude.ai, die Portweiterleitung und den DNS-Eintrag."
+          "<b>In Home Assistant:</b> Melden Sie sich als Benutzer für xomtra an und löschen Sie unter <b>Profil → Sicherheit</b> seinen langlebigen Zugriffstoken; bis dahin bleibt er gültig. Löschen Sie danach diesen Benutzer unter <b>Einstellungen → Personen</b>. Die Anmeldung mit Ihrem eigenen Home Assistant Konto hinterlässt nichts. Wenn Sie die öffentliche Adresse für Claude im Web eingerichtet haben, entfernen Sie auch den Connector in claude.ai, die Portweiterleitung und den DNS-Eintrag."
         ]
       }
     ]
@@ -194,67 +203,115 @@
   "internet": {
     "name": "Zugriff aus dem Internet",
     "title": "Claude im Web: xomtra aus dem Internet",
-    "desc": "Fortgeschritten und optional: eine Docker-Installation von xomtra für Claude im Web und auf dem Handy erreichbar machen, mit eigener Domain, Let's-Encrypt-Zertifikat, den IP-Bereichen von Claude und Anmeldung mit deinem Home-Assistant-Konto.",
-    "lead": "Nur wenn du Claude im Web und auf dem Handy willst, auch unterwegs. Die meisten Haushalte brauchen das nicht: Für Claude Desktop und Claude Code reicht die Anleitung Docker Compose mit lokalem Zugriff. Diese Einrichtung ersetzt den lokalen Zugriff auf derselben Installation; beide laufen nicht nebeneinander.",
-    "facts": [["Dauer", "etwa 30 Minuten"], ["Voraussetzung", "eigene Domain bei Cloudflare, Port 443"], ["Zugriff", "claude.ai, Anmeldung mit Home Assistant"]],
+    "desc": "Fortgeschritten und optional: eine Docker-Installation von xomtra für Claude im Web und auf dem Handy erreichbar machen, mit eigener Domain, Let's-Encrypt-Zertifikat, den IP-Bereichen von Claude und Anmeldung mit Ihrem Home-Assistant-Konto oder mit Microsoft Entra ID.",
+    "lead": "Nur wenn Sie Claude im Web und auf dem Handy möchten, auch unterwegs. Die meisten Haushalte brauchen das nicht: Für Claude Desktop und Claude Code reicht die Anleitung Docker Compose mit lokalem Zugriff. Diese Einrichtung ersetzt den lokalen Zugriff auf derselben Installation; beide laufen nicht nebeneinander.",
+    "facts": [["Dauer", "etwa 30 Minuten"], ["Voraussetzung", "eigene Domain bei Cloudflare, Port 443"], ["Zugriff", "claude.ai, Anmeldung mit Home Assistant oder Entra ID"]],
     "steps": [
       {
-        "h": "Bevor du anfängst",
+        "h": "Bevor Sie anfangen",
         "b": [
           {"ul": [
             "<b>Immer nur ein Zugriffsmodus.</b> xomtra läuft entweder mit lokalem Zugriff (persönliche Tokens, nur LAN) oder mit Zugriff aus dem Internet (claude.ai, OAuth-Anmeldung). Der MCP-Server prüft Aufrufer auf eine Art und Caddy hat eine Konfiguration, persönliche Tokens werden also nie aus dem Internet angenommen.",
-            "<b>Persönliche Tokens funktionieren nicht mehr.</b> Claude Desktop mit der Erweiterung und Claude Code verlieren die Verbindung; in Claude Desktop nimmst du dann den Connector von claude.ai. Ausgestellte Tokens bleiben gespeichert und gelten nach dem Zurückschalten wieder.",
+            "<b>Persönliche Tokens funktionieren nicht mehr.</b> Claude Desktop mit der Erweiterung und Claude Code verlieren die Verbindung; in Claude Desktop verwenden Sie dann den Connector von claude.ai. Ausgestellte Tokens bleiben gespeichert und gelten nach dem Zurückschalten wieder.",
             "<b>Umgeschaltet wird in <code>.env</code></b>, nicht auf der Admin-Seite, danach <code>docker compose up -d --force-recreate</code>. Daten, Einstellungen und die Verbindung zu Home Assistant bleiben."
           ]},
-          "Du brauchst:",
+          "Sie brauchen:",
           {"ul": [
-            "Eine funktionierende Installation nach der Anleitung <a href=\"{docker}\">Docker Compose</a> mit verbundenem Home Assistant. Starte lokal, prüfe, dass es läuft, und schalte dann um.",
-            "<b>Eine eigene Domain mit DNS bei Cloudflare</b> (der kostenlose Tarif reicht) und ein A-Record, z. B. <code>xomtra.example.org</code>, auf die öffentliche IPv4-Adresse deines Zuhauses, <b>DNS only</b> (graue Wolke). Eine dynamische Adresse braucht DDNS; CGNAT funktioniert nicht.",
+            "Eine funktionierende Installation nach der Anleitung <a href=\"{docker}\">Docker Compose</a> mit verbundenem Home Assistant. Starten Sie lokal, prüfen Sie, dass es läuft, und schalten Sie dann um.",
+            "<b>Eine eigene Domain mit DNS bei Cloudflare</b> (der kostenlose Tarif reicht) und ein A-Record, z. B. <code>xomtra.example.org</code>, auf die öffentliche IPv4-Adresse Ihres Zuhauses, <b>DNS only</b> (graue Wolke). Eine dynamische Adresse braucht DDNS; CGNAT funktioniert nicht.",
             "<b>Portweiterleitung</b> am Router: TCP 443 aus dem Internet auf diesen Server. Port 80 bleibt zu.",
-            "<b>Zwei-Faktor-Authentifizierung</b> für die Home-Assistant-Benutzer, die Claude verbinden.",
+            "<b>Zwei-Faktor-Authentifizierung</b> für die Home-Assistant-Benutzer, die Claude verbinden. Melden Sie sich stattdessen mit Microsoft Entra ID an (optionaler Schritt unten), entscheidet Ihr Tenant, z. B. per bedingtem Zugriff (Conditional Access).",
             "Ein Claude-Tarif mit <b>eigenen Connectors</b>."
           ]}
         ]
       },
       {
-        "h": "Bereite Token und Claudes Adressen vor",
+        "h": "Token und Claudes Adressen vorbereiten",
         "b": [
-          "Erstelle in Cloudflare ein API-Token aus der Vorlage <b>Edit zone DNS</b>, beschränkt auf diese eine Zone. Caddy holt und erneuert damit das Let's-Encrypt-Zertifikat, also behalte es.",
-          "Die aktuellen ausgehenden IP-Bereiche von Claude stehen in der Dokumentation von Anthropic (API → IP addresses). Nur sie dürfen den MCP-Endpunkt aufrufen.",
-          "Die Admin-Seite zieht nach <code>https://xomtra.example.org/admin/</code> um und bleibt nur aus deinem privaten Netz offen. Damit dein Rechner zu Hause sie erreicht, lege einen lokalen DNS-Eintrag für den Namen auf die LAN-Adresse des Servers an (Router, Pi-hole) oder schalte NAT-Loopback im Router ein."
+          "Caddy braucht ein Cloudflare-API-Token: Damit legt es beim Ausstellen des Zertifikats und bei jeder Erneuerung (immer deutlich vor dem Ablauf) den Eintrag <code>_acme-challenge</code> an. Erstellen Sie es so:",
+          {"ul": [
+            "Öffnen Sie in Cloudflare <b>My Profile → API Tokens → Create Token</b> und wählen Sie die Vorlage <b>Edit zone DNS</b>.",
+            "<b>Permissions:</b> Behalten Sie <code>Zone → DNS → Edit</code> und fügen Sie eine Zeile <code>Zone → Zone → Read</code> hinzu (Caddy findet damit die Zone).",
+            "<b>Zone Resources:</b> <code>Include → Specific zone</code> und nur Ihre Domain, z. B. <code>example.org</code>. Nicht <i>All zones</i>.",
+            "Optional <b>Client IP Address Filtering</b> auf Ihre öffentliche IP, aber nur bei fester Adresse: Nach einem IP-Wechsel würde die Erneuerung scheitern. Hat der Server eine öffentliche IPv6-Adresse, tragen Sie auch diese (oder das Präfix) ein oder verzichten Sie auf den Filter.",
+            "Optional eine <b>TTL</b> (Ablaufdatum). Danach scheitert die nächste Erneuerung und das Zertifikat läuft innerhalb weniger Wochen ab. Setzen Sie sich also eine Erinnerung und tauschen Sie das Token rechtzeitig. Ohne TTL tauschen Sie es mindestens einmal im Jahr.",
+            "<b>Continue to summary → Create Token</b> und kopieren Sie den Wert. Cloudflare zeigt ihn nur einmal."
+          ]},
+          "Das Token ist ein Geheimnis: Wer es hat, kann das DNS Ihrer Domain ändern. Fügen Sie es nicht in einen Chat, ein Issue oder einen Screenshot ein; es gehört nur in die <code>.env</code>, die nur ihr Besitzer lesen kann (<code>chmod 600</code>, das setzt schon die Installation). Dieser Block fragt das Token ab, ohne es anzuzeigen (es bleibt nicht in der Shell-History), prüft es bei Cloudflare (ein Token, das keine oder mehr als eine Zone sieht, wird abgelehnt), schreibt es in die <code>.env</code> (ein älterer Wert wird ersetzt) und startet nur Caddy neu (im lokalen Modus ignoriert es das Token):",
+          {"code": "net_token"},
+          {"note": "Die Prüfung zeigt nur, dass das Token aktiv ist und wie viele Zonen es sieht. Ob es DNS ändern darf, zeigt sich beim ersten Zertifikat (<code>certificate obtained</code> im Caddy-Log)."},
+          "<code>CLAUDE_IP_RANGES</code> sind die Adressen, von denen sich die Server von Anthropic mit xomtra verbinden, wenn Sie Claude im Web oder auf dem Handy nutzen. Caddy lässt die Registrierung des Connectors, die Tokens und die MCP-Aufrufe nur von dort durch und antwortet allen anderen mit <code>403</code>. Anthropic veröffentlicht sie auf der Seite <a href=\"https://platform.claude.com/docs/en/api/ip-addresses\">IP addresses</a> unter <b>Outbound IP addresses</b> (nicht Inbound, die sind für die API, und nicht Phased out).",
+          "Am 1. Dezember 2026 standen dort <code>160.79.104.0/21 153.61.208.0/20</code>; diese Werte stehen schon im Block des nächsten Schritts. Prüfen Sie sie vor dem Einfügen auf der Seite. Anthropic ändert sie nicht ohne Ankündigung. Wenn sie sich ändern oder der Connector plötzlich <code>403</code> meldet, tragen Sie die neuen Bereiche in die Zeile <code>R=</code> dieses Blocks ein und führen Sie ihn aus. Er ersetzt die Zeile in der <code>.env</code> und startet nur Caddy neu:",
+          {"code": "net_ranges"},
+          "Die Admin-Seite zieht nach <code>https://xomtra.example.org/admin/</code> um und bleibt nur aus den Netzen in <code>ADMIN_CIDR</code> (nächster Schritt) offen. Damit Ihr Rechner zu Hause sie erreicht, legen Sie einen lokalen DNS-Eintrag für den Namen auf die LAN-Adresse des Servers an (Router, Pi-hole) oder schalten Sie NAT-Loopback im Router ein."
         ]
       },
       {
-        "h": "Schalte auf Zugriff aus dem Internet um",
+        "h": "Auf Zugriff aus dem Internet umschalten",
         "b": [
-          "Ergänze in <code>~/xomtra/deploy/compose</code> diese Zeilen mit deinen Werten in <code>.env</code>. <code>XOMTRA_HA_URL</code> ist dieselbe Home-Assistant-URL wie auf der Admin-Seite; die Anmeldung des Connectors braucht sie hier:",
+          "Wechseln Sie in das Verzeichnis der laufenden Installation. Der Befehl fragt Docker danach, er funktioniert also auch, wenn ein anderer Benutzer xomtra installiert hat oder sie verschoben wurde; verwenden Sie keine andere Kopie von xomtra auf dem Rechner:",
+          {"code": "dk_cd"},
+          "Ergänzen Sie diese Zeilen mit Ihren Werten in <code>.env</code>. <code>XOMTRA_HA_URL</code> ist dieselbe Home-Assistant-URL wie auf der Admin-Seite; die Home-Assistant-Anmeldung des Connectors braucht sie hier, und ohne sie startet der Server nicht, bis Sie auf Entra ID umstellen. <code>ADMIN_CIDR</code> legt fest, von wo die Admin-Seite erreichbar ist; ohne den Wert aus den privaten Bereichen <code>10.0.0.0/8</code>, <code>192.168.0.0/16</code> und <code>fc00::/7</code>, tragen Sie also nur das Netz Ihres eigenen Rechners ein:",
           {"code": "net_env"},
-          "Starte alles neu und warte auf das Zertifikat:",
+          "Starten Sie alles neu und warten Sie auf das Zertifikat:",
           {"code": "net_up"},
           {"note": "Fehlt ein Wert, stoppt Caddy mit <code>XOMTRA_ACCESS_MODE=public requires …</code> in <code>docker compose logs caddy</code>."}
         ]
       },
       {
-        "h": "Prüfe von außen",
+        "h": "Von außen prüfen",
         "b": [
-          "Vom Handy über mobile Daten (außerhalb deines Netzes und außerhalb von Claudes Bereichen): Der MCP-Endpunkt muss dich abweisen, die Anmeldeseite muss antworten:",
-          {"code": "net_check"}
+          "Prüfen Sie zuerst, dass der Name öffentlich auf die öffentliche IPv4-Adresse Ihres Zuhauses zeigt. Fragen Sie einen öffentlichen Resolver, denn ein lokaler DNS-Eintrag (Router, Pi-hole) antwortet mit der LAN-Adresse:",
+          {"code": "net_dns"},
+          "Dann vom Handy über mobile Daten (außerhalb Ihres Netzes und außerhalb von Claudes Bereichen): Der MCP-Endpunkt muss Sie abweisen, die Anmeldeseite muss antworten:",
+          {"code": "net_check"},
+          {"note": "Ab jetzt antwortet <code>/mcp</code> nur Claudes Bereichen, und persönliche Tokens <code>xmt_…</code> funktionieren in diesem Modus gar nicht: Claude Desktop mit der Erweiterung, Claude Code und andere lokale Clients bekommen ein <code>403</code>. Das ist so gewollt."}
         ]
       },
       {
-        "h": "Füge den Connector in Claude hinzu",
+        "h": "Optional: Mit Microsoft Entra ID anmelden",
         "b": [
-          "Öffne auf <a href=\"https://claude.ai\">claude.ai</a> <b>Settings → Connectors → Add custom connector</b>, nenne ihn <code>xomtra</code> und gib <code>https://xomtra.example.org/mcp</code> ein. OAuth Client ID und Secret bleiben leer; Claude registriert sich selbst.",
-          "Klicke auf <b>Connect</b>: die Zustimmungsseite von xomtra, dann die Home-Assistant-Anmeldung mit Zwei-Faktor-Authentifizierung, dann zurück zu Claude. Dein Browser muss Home Assistant in dem Moment erreichen, verbinde also zu Hause oder über VPN; danach funktioniert der Connector überall.",
-          "Home-Assistant-Administratoren haben sofort Zugriff, immer mit der Rolle <code>xomtra.Admin</code>. Andere erscheinen nach ihrem ersten Versuch auf der Admin-Seite <b>Benutzer</b>, wo du ihnen eine Rolle gibst. Hat der Home-Assistant-Token, mit dem xomtra liest, keine Administratorrechte, merkt xomtra nicht, wenn du jemanden in Home Assistant entfernst: Klicke dann auch auf <b>Überall trennen</b> und nimm der Person die Rolle."
+          "Wenn Sie sich mit Home Assistant anmelden, überspringen Sie diesen Schritt. Mit Entra ID meldet sich der Connector mit einem Microsoft-Konto an, von überall und ohne Home Assistant. Die Admin-Seite nutzt ebenfalls das Microsoft-Konto, bleibt aber nur aus <code>ADMIN_CIDR</code> erreichbar. Stellen Sie erst jetzt um, wenn der Zugriff aus dem Internet funktioniert. Sie brauchen einen Tenant, in dem Sie Anwendungen registrieren und die Administratorzustimmung erteilen dürfen; Einzelheiten stehen in der <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra-Anleitung</a>. Registrieren Sie im Entra Admin Center unter <b>App registrations</b> eine Anwendung nur für dieses Verzeichnis (Single Tenant) oder erweitern Sie die, die Sie mit lokalem Zugriff nutzen:",
+          {"ul": [
+            "<b>Authentication:</b> Plattform <b>Web</b> mit zwei Redirect-URIs, <code>https://xomtra.example.org/auth/callback</code> für den Connector und <code>https://xomtra.example.org/admin/auth/callback</code> für die Admin-Seite.",
+            "<b>Manifest:</b> <code>\"requestedAccessTokenVersion\": 2</code> im Abschnitt <code>api</code> (im alten Format <code>accessTokenAcceptedVersion</code>). xomtra akzeptiert nur Access Tokens v2.",
+            "<b>Expose an API:</b> die Application ID URI <code>api://&lt;client-id&gt;</code> und einen Scope <code>mcp.access</code> (Who can consent: Admins only, State: Enabled).",
+            "<b>API permissions:</b> Microsoft Graph, delegiert <code>openid</code>, <code>profile</code>, <code>email</code> und <code>offline_access</code>, dazu <code>mcp.access</code> aus Ihrer eigenen API, dann <b>Grant admin consent</b>.",
+            "<b>Certificates &amp; secrets:</b> ein neues Client Secret. Kopieren Sie dessen <b>Value</b>, nicht die Secret ID, und setzen Sie sich eine Erinnerung vor dem Ablauf.",
+            "<b>Enterprise applications</b>, dieselbe App, <b>Properties</b>: <b>Assignment required = Yes</b>, und fügen Sie unter <b>Users and groups</b> die Personen hinzu, die xomtra nutzen dürfen."
+          ]},
+          "Melden Sie sich zuerst von der Admin-Seite ab; eine offene Sitzung gilt bis zu 8 Stunden weiter. Führen Sie dann diesen Block auf dem Server aus. Er findet die Installation selbst, fragt nach Tenant-ID, Client-ID und Secret (das Secret wird nicht angezeigt), legt eine Kopie der <code>.env</code> an, startet nur die zwei betroffenen Dienste neu und gibt einen einmaligen Link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> aus (einmal gültig, 24 Stunden). Öffnen Sie ihn auf einem Rechner in <code>ADMIN_CIDR</code>; wer sich darüber anmeldet, wird Administrator von xomtra.",
+          {"code": "dk_entra"},
+          {"note": "Tragen Sie <code>XOMTRA_JWT_SIGNING_KEY</code> und <code>XOMTRA_BASE_URL</code> nicht in die <code>.env</code> ein: Den Schlüssel erzeugt xomtra selbst, die Adresse leitet es aus <code>XOMTRA_PUBLIC_HOST</code> ab. Lassen Sie die Zeile <code>XOMTRA_HA_URL</code> stehen: Die Rückkehr zur Home-Assistant-Anmeldung braucht sie wieder."}
+        ]
+      },
+      {
+        "h": "Connector in Claude hinzufügen",
+        "b": [
+          "Öffnen Sie auf <a href=\"https://claude.ai\">claude.ai</a> <b>Settings → Connectors → Add custom connector</b>, nennen Sie ihn <code>xomtra</code> und geben Sie <code>https://xomtra.example.org/mcp</code> ein. OAuth Client ID und Secret bleiben leer; Claude registriert sich selbst.",
+          "Klicken Sie auf <b>Connect</b>: die Zustimmungsseite von xomtra, dann die Anmeldung, dann zurück zu Claude. Mit Home Assistant ist es die Home-Assistant-Anmeldung mit Zwei-Faktor-Authentifizierung, und Ihr Browser muss Home Assistant in dem Moment erreichen, verbinden Sie also zu Hause oder über VPN; danach funktioniert der Connector überall. Mit Entra ID ist es die Microsoft-Anmeldung, die von überall funktioniert.",
+          "Mit Home Assistant haben dessen Administratoren sofort Zugriff, immer mit der Rolle <code>xomtra.Admin</code>. Andere erscheinen nach ihrem ersten Versuch auf der Admin-Seite <b>Benutzer</b>, wo Sie ihnen eine Rolle geben. Hat der Home-Assistant-Token, mit dem xomtra liest, keine Administratorrechte, merkt xomtra nicht, wenn Sie jemanden in Home Assistant entfernen: Klicken Sie dann auch auf <b>Überall trennen</b> und nehmen Sie der Person die Rolle.",
+          "Mit Entra ID hat der Administrator aus dem einmaligen Link sofort Zugriff. Andere müssen der App in Entra zugewiesen sein; sie erscheinen nach der ersten Anmeldung auf der Seite <b>Benutzer</b> und sehen keine Daten, bis Sie ihnen dort eine Rolle geben (der Connector verbindet sich, aber nur <code>whoami</code> antwortet).",
+          {"note": "Meldet claude.ai, dass es den Server nicht erreicht, liegt es meist am DNS oder an der Portweiterleitung: Prüfen Sie den Namen wie im Schritt „Von außen prüfen“ und TCP 443 am Router."}
+        ]
+      },
+      {
+        "h": "Tauschen Sie das Cloudflare-Token regelmäßig",
+        "b": [
+          "Mindestens einmal im Jahr, vor Ablauf der TTL und sofort, wenn es nach außen gelangt sein könnte (geteilter Screenshot, kopierte <code>.env</code>, verlorenes Backup):",
+          {"ul": [
+            "In Cloudflare <b>My Profile → API Tokens</b>, beim Token das Menü <b>⋯ → Roll</b>. Der alte Wert gilt sofort nicht mehr, der neue wird einmal angezeigt.",
+            "Führen Sie den Block aus dem Schritt „Token und Claudes Adressen vorbereiten“ erneut aus und fügen Sie den neuen Wert ein. Er ersetzt die Zeile in der <code>.env</code> und startet Caddy neu; das Zertifikat bleibt."
+          ]},
+          "Caddy braucht das Token nur zum Ausstellen und Erneuern, eine kurze Pause zwischen beiden Schritten unterbricht den Connector nicht. Bei Verdacht auf ein Leck prüfen Sie in Cloudflare auch die DNS-Einträge und das Audit-Log der Zone."
         ]
       },
       {
         "h": "Zurück zum lokalen Zugriff",
         "b": [
-          "Stelle den Modus zurück und starte neu; die übrigen Werte in <code>.env</code> können bleiben:",
+          "Stellen Sie den Modus zurück und starten Sie neu; die übrigen Werte in <code>.env</code> können bleiben:",
           {"code": "net_back"},
-          "Entferne dann den Connector in claude.ai, die Portweiterleitung und, wenn du sie nicht mehr brauchst, den DNS-Eintrag und das Cloudflare-Token. Claude Desktop und Claude Code verbinden sich wieder mit persönlichen Tokens."
+          "Entfernen Sie dann den Connector in claude.ai, die Portweiterleitung und, wenn Sie sie nicht mehr brauchen, den DNS-Eintrag und das Cloudflare-Token. Claude Desktop und Claude Code verbinden sich wieder mit persönlichen Tokens. Mit Entra ID braucht die App für die Anmeldung an der Admin-Seite auch die Redirect-URI der lokalen Adresse, siehe die Anleitung <a href=\"{docker}\">Docker Compose</a>."
         ]
       }
     ]

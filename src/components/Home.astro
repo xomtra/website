@@ -1,6 +1,8 @@
 ---
-import { LAUNCHED, betaPath, guidePath, methodPath, type Lang } from "../config";
-import { T, LEG, FLOW, G, M } from "../i18n";
+import { LAUNCHED, betaPath, examplesPath, guidePath, methodPath, type Lang } from "../config";
+import { T, LEG, FLOW, G, M, EX } from "../i18n";
+import ExampleCard from "./ExampleCard.astro";
+import { allExamples, HOME_MIN } from "../lib/examples";
 import Flow from "./Flow.astro";
 import MyHaBadge from "./MyHaBadge.astro";
 import Editions from "./Editions.astro";
@@ -11,23 +13,28 @@ const t = T[lang];
 // Install cards in the order of strings.json "inst": guide page, or null = coming soon.
 const GUIDE = ["home-assistant", "docker"];
 const ui = G[lang].ui;
+// Real examples replace the list of typical questions once there are enough of them.
+const examples = await allExamples();
+const showEx = examples.length >= HOME_MIN;
+// The eyebrow's second part (" · for Home Assistant") hides on phones so the pill stays on one line.
+const eyebrow = (LAUNCHED ? t.eyebrow : t.pre_eyebrow).split(" · ");
 const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 250,20 275,13 300,15";
 ---
 <div class="hero" id="top">
   <svg class="art" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 520 C 380 520, 760 90, 1240 80" stroke="var(--accent)" stroke-opacity=".28"/><path d="M-40 90 C 380 90, 760 520, 1240 520" stroke="var(--ink)" stroke-opacity=".12"/></svg>
   <div class="wrap">
     <div>
-      <span class="eyebrow"><i></i>{LAUNCHED ? t.eyebrow : t.pre_eyebrow}</span>
+      <span class="eyebrow"><i></i>{eyebrow[0]}{eyebrow[1] && <span class="ey2"> · {eyebrow[1]}</span>}</span>
       <h1>{t.h1}</h1>
       <p class="lead">{t.lead}</p>
       <div class="ctas">
         <a class="btn primary" href={LAUNCHED ? `#install-${lang}` : betaPath(lang)}>{LAUNCHED ? t.cta1 : t.pre_cta} →</a>
-        <a class="btn" href={`#how-${lang}`}>{t.cta2}</a>
+        <a class="btn" href={`#flow-${lang}`}>{t.cta2}</a>
       </div>
       <p class="note">{t.note}</p>
     </div>
     <div class="console" aria-label="Example">
-      <div class="bar"><b></b><b></b><b></b><span>xomtra · example</span><em>● read-only</em></div>
+      <div class="bar"><b></b><b></b><b></b><span>xomtra · {t.illu}</span><em>● read-only</em></div>
       <div class="body">
         <div class="msg q"><span class="who">{t.you}</span>{t.q}</div>
         <div class="msg a"><span class="who">{t.hm}</span><Fragment set:html={t.a} />
@@ -39,15 +46,19 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
   </div>
 </div>
 
-<section id={`steps-${lang}`}><div class="wrap">
-  <h2>{t.st_h}</h2><p class="sub">{t.st_s}</p>
-  <div class="steps">{t.steps.map((s, i) => <div class="step"><span class="n">0{i + 1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div>
+{showEx ? (
+<section id={`examples-${lang}`}><div class="wrap">
+  <p class="kick">{EX[lang].home_kick}</p>
+  <h2>{EX[lang].home_h}</h2><p class="sub">{EX[lang].home_s}</p>
+  <div class="xcards">{examples.slice(0, 3).map((ex) => <ExampleCard lang={lang} ex={ex} />)}</div>
+  <p class="more"><a href={examplesPath(lang)}>{EX[lang].more} →</a></p>
 </div></section>
-
-<section id={`flow-${lang}`}><div class="wrap">
-  <h2>{FLOW[lang].h}</h2><p class="sub">{FLOW[lang].s}</p>
-  <div class="flows"><Flow lang={lang} vm={false} /><Flow lang={lang} vm={true} /></div>
+) : (
+<section><div class="wrap">
+  <h2>{t.qs_h}</h2><div style="height:20px"></div>
+  <ul class="qs">{t.qs.map((q) => <li>{q}</li>)}</ul>
 </div></section>
+)}
 
 <section id={`how-${lang}`}><div class="wrap">
   <h2>{t.f_h}</h2><p class="sub">{t.f_s}</p>
@@ -56,8 +67,18 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
 </div></section>
 
 <section><div class="wrap">
-  <h2>{t.qs_h}</h2><div style="height:20px"></div>
-  <ul class="qs">{t.qs.map((q) => <li>{q}</li>)}</ul>
+  <h2>{t.c_h}</h2><div style="height:20px"></div>
+  <div class="cmp"><table>
+    <thead><tr>{t.c_cols.map((c) => <th>{c}</th>)}</tr></thead>
+    <tbody>{t.c_rows.map((r) => <tr><td>{r[0]}</td><td class="n">{r[1]}</td>{r.slice(2).map((c) => <td class="y">{c}</td>)}</tr>)}</tbody>
+  </table></div>
+</div></section>
+
+<Editions lang={lang} />
+
+<section id={`steps-${lang}`}><div class="wrap">
+  <h2>{t.st_h}</h2><p class="sub">{t.st_s}</p>
+  <div class="steps">{t.steps.map((s, i) => <div class="step"><span class="n">0{i + 1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div>
 </div></section>
 
 <section id={`install-${lang}`}><div class="wrap">
@@ -71,14 +92,9 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
   ))}</div>
 </div></section>
 
-<Editions lang={lang} />
-
-<section><div class="wrap">
-  <h2>{t.c_h}</h2><div style="height:20px"></div>
-  <div class="cmp"><table>
-    <thead><tr>{t.c_cols.map((c) => <th>{c}</th>)}</tr></thead>
-    <tbody>{t.c_rows.map((r) => <tr><td>{r[0]}</td><td class="n">{r[1]}</td>{r.slice(2).map((c) => <td class="y">{c}</td>)}</tr>)}</tbody>
-  </table></div>
+<section id={`flow-${lang}`}><div class="wrap">
+  <h2>{FLOW[lang].h}</h2><p class="sub">{FLOW[lang].s}</p>
+  <div class="flows"><Flow lang={lang} vm={false} /><Flow lang={lang} vm={true} /></div>
 </div></section>
 
 <section id={`faq-${lang}`}><div class="wrap faq">
