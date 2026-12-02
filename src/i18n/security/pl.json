@@ -125,7 +125,7 @@
             "przy zmianach dotyczących bezpieczeństwa testy negatywne pisze kolejna sesja, a właściciel przed scaleniem przechodzi listę kontrolną bezpieczeństwa."
           ]
         },
-        "Ten sposób pracy opisujemy otwarcie w <a href=\"https://github.com/xomtra/prcat\">metodyce PRCAT ↗</a> (CC BY 4.0). Wymienia ona również własne słabości, na przykład to, że autor i recenzenci pochodzą z tej samej rodziny modeli.",
+        "Ten sposób pracy opisujemy otwarcie w metodyce <a href=\"https://github.com/xomtra/most\">MOST ↗</a> (CC BY 4.0). Wymienia ona również własne słabości, na przykład to, że autor i recenzenci pochodzą z tej samej rodziny modeli.",
         {
           "note": "Przegląd przez inną sesję i testy zmniejszają ryzyko błędów. Nie zastępują jednak audytu bezpieczeństwa."
         }
