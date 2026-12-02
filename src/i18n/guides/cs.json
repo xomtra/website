@@ -278,7 +278,7 @@
           ]},
           "Nejdřív se z administrace odhlaste; otevřená relace platí až 8 hodin. Pak na serveru spusťte tento blok. Sám najde instalaci, zeptá se na tenant id, client id a secret (secret se nezobrazí), uloží kopii <code>.env</code>, restartuje jen obě dotčené služby a vypíše jednorázový odkaz <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (platí jednou, 24 hodin). Otevřete ho z počítače v <code>ADMIN_CIDR</code>; kdo se přes něj přihlásí, stane se administrátorem xomtry.",
           {"code": "dk_entra"},
-          {"note": "<code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code> do <code>.env</code> nepřidávejte: klíč si xomtra vygeneruje sama a adresu odvodí z <code>XOMTRA_PUBLIC_HOST</code>. Řádek <code>XOMTRA_HA_URL</code> po přepnutí už není potřeba a můžete ho smazat."}
+          {"note": "<code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code> do <code>.env</code> nepřidávejte: klíč si xomtra vygeneruje sama a adresu odvodí z <code>XOMTRA_PUBLIC_HOST</code>. Řádek <code>XOMTRA_HA_URL</code> ponechte: návrat k přihlášení účtem Home Assistantu ho zase potřebuje."}
         ]
       },
       {

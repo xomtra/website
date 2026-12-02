@@ -278,7 +278,7 @@
           ]},
           "Melden Sie sich zuerst von der Admin-Seite ab; eine offene Sitzung gilt bis zu 8 Stunden weiter. Führen Sie dann diesen Block auf dem Server aus. Er findet die Installation selbst, fragt nach Tenant-ID, Client-ID und Secret (das Secret wird nicht angezeigt), legt eine Kopie der <code>.env</code> an, startet nur die zwei betroffenen Dienste neu und gibt einen einmaligen Link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> aus (einmal gültig, 24 Stunden). Öffnen Sie ihn auf einem Rechner in <code>ADMIN_CIDR</code>; wer sich darüber anmeldet, wird Administrator von xomtra.",
           {"code": "dk_entra"},
-          {"note": "Tragen Sie <code>XOMTRA_JWT_SIGNING_KEY</code> und <code>XOMTRA_BASE_URL</code> nicht in die <code>.env</code> ein: Den Schlüssel erzeugt xomtra selbst, die Adresse leitet es aus <code>XOMTRA_PUBLIC_HOST</code> ab. Die Zeile <code>XOMTRA_HA_URL</code> wird nach der Umstellung nicht mehr gebraucht und kann weg."}
+          {"note": "Tragen Sie <code>XOMTRA_JWT_SIGNING_KEY</code> und <code>XOMTRA_BASE_URL</code> nicht in die <code>.env</code> ein: Den Schlüssel erzeugt xomtra selbst, die Adresse leitet es aus <code>XOMTRA_PUBLIC_HOST</code> ab. Lassen Sie die Zeile <code>XOMTRA_HA_URL</code> stehen: Die Rückkehr zur Home-Assistant-Anmeldung braucht sie wieder."}
         ]
       },
       {

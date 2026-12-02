@@ -278,7 +278,7 @@
           ]},
           "Sign out of the admin page first; an open session keeps working for up to 8 hours. Then run this block on the server. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown), keeps a copy of <code>.env</code>, restarts only the two services concerned and prints a one-time link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (valid once, for 24 hours). Open it from a computer in <code>ADMIN_CIDR</code>; whoever signs in through it becomes the administrator of xomtra.",
           {"code": "dk_entra"},
-          {"note": "Do not add <code>XOMTRA_JWT_SIGNING_KEY</code> or <code>XOMTRA_BASE_URL</code> to <code>.env</code>: xomtra generates the key itself and derives the address from <code>XOMTRA_PUBLIC_HOST</code>. The line <code>XOMTRA_HA_URL</code> is no longer needed after the switch and may go."}
+          {"note": "Do not add <code>XOMTRA_JWT_SIGNING_KEY</code> or <code>XOMTRA_BASE_URL</code> to <code>.env</code>: xomtra generates the key itself and derives the address from <code>XOMTRA_PUBLIC_HOST</code>. Leave the line <code>XOMTRA_HA_URL</code> in place: going back to the Home Assistant sign-in needs it again."}
         ]
       },
       {
