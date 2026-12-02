@@ -125,7 +125,7 @@
             "bij wijzigingen die de beveiliging raken, schrijft nog een andere sessie negatieve tests en loopt de eigenaar vóór het samenvoegen een beveiligingschecklist door."
           ]
         },
-        "Deze werkwijze beschrijven we openlijk in de <a href=\"https://github.com/xomtra/most\">MOST-methodiek ↗</a> (CC BY 4.0). Die noemt ook haar eigen zwakke punten, bijvoorbeeld dat de auteur en de reviewers uit dezelfde modelfamilie komen.",
+        "Deze werkwijze beschrijven we openlijk in de methodiek <a href=\"https://github.com/xomtra/most\">MOST ↗</a> (CC BY 4.0). Die noemt ook haar eigen zwakke punten, bijvoorbeeld dat de auteur en de reviewers uit dezelfde modelfamilie komen.",
         {
           "note": "Review door een andere sessie en tests verkleinen het risico op fouten. Een beveiligingsaudit vervangen ze niet."
         }

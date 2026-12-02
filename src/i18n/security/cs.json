@@ -125,7 +125,7 @@
             "u změn týkajících se bezpečnosti píše negativní testy další relace a vlastník před začleněním projde bezpečnostní checklist."
           ]
         },
-        "Tento postup otevřeně popisujeme v <a href=\"https://github.com/xomtra/most/blob/main/README.cs.md\">metodice MOST ↗</a> (CC BY 4.0). Uvádí i své slabiny, například že autor i revidenti pocházejí ze stejné rodiny modelů.",
+        "Tento postup otevřeně popisujeme v metodice <a href=\"https://github.com/xomtra/most/blob/main/README.cs.md\">MOST ↗</a> (CC BY 4.0). Uvádí i své slabiny, například že autor i revidenti pocházejí ze stejné rodiny modelů.",
         {
           "note": "Revize jinou relací a testy snižují riziko chyb. Bezpečnostní audit ale nenahrazují."
         }
