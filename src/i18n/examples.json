@@ -12,7 +12,7 @@
    "anomalies": "Anomalies",
    "history": "Data history"
   },
-  "you": "Question",
+  "you": "LLM prompt",
   "comment": "What happened",
   "m_client": "Client",
   "m_tools": "xomtra tools",
@@ -44,7 +44,7 @@
    "anomalies": "Anomalien",
    "history": "Datenhistorie"
   },
-  "you": "Frage",
+  "you": "LLM-Prompt",
   "comment": "Was passiert ist",
   "m_client": "Client",
   "m_tools": "xomtra-Werkzeuge",
@@ -76,7 +76,7 @@
    "anomalies": "Anomálie",
    "history": "Historie dat"
   },
-  "you": "Dotaz",
+  "you": "Prompt pro LLM",
   "comment": "Jak odpověď vznikla",
   "m_client": "Klient",
   "m_tools": "Nástroje xomtry",
@@ -108,7 +108,7 @@
    "anomalies": "Anomalie",
    "history": "Historia danych"
   },
-  "you": "Pytanie",
+  "you": "Prompt dla LLM",
   "comment": "Co się stało",
   "m_client": "Klient",
   "m_tools": "Narzędzia xomtry",
@@ -140,7 +140,7 @@
    "anomalies": "Afwijkingen",
    "history": "Datageschiedenis"
   },
-  "you": "Vraag",
+  "you": "LLM-prompt",
   "comment": "Wat er gebeurde",
   "m_client": "Client",
   "m_tools": "xomtra-tools",
