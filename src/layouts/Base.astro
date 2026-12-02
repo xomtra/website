@@ -9,7 +9,7 @@ import "@fontsource/geist-mono/500.css";
 import "@fontsource/geist-mono/600.css";
 import "../styles/site.css";
 import Mark from "../components/Mark.astro";
-import { LANGS, TITLES, REPO, METHODOLOGY, CONTACT, SITE, SPONSOR, LAUNCHED, pathFor, urlFor, methodPath, securityPath, betaPath, blogPath, examplesPath, type Lang } from "../config";
+import { LANGS, TITLES, REPO, METHODOLOGY, METHODOLOGY_DOI, METHODOLOGY_DOI_URL, CONTACT, SITE, SPONSOR, LAUNCHED, pathFor, urlFor, methodPath, securityPath, betaPath, blogPath, examplesPath, type Lang } from "../config";
 import { T, M, S, B, BT, EX, stripTags } from "../i18n";
 import { postsIn } from "../lib/blog";
 import { allExamples } from "../lib/examples";
@@ -127,7 +127,7 @@ const faq = {
     {hasBlog && <a href={blogPath(lang)}>{B[lang].nav}</a>}
     <a href={betaPath(lang)}>{BT[lang].nav}</a>
     <a href={REPO}>GitHub ↗</a>
-    <a href={METHODOLOGY}>MOST ↗</a>
+    <span class="most"><a href={METHODOLOGY}>MOST ↗</a> <a class="doib" href={METHODOLOGY_DOI_URL}><img src="/badges/most-doi.svg" width="186" height="20" alt={`DOI ${METHODOLOGY_DOI}`} /></a></span>
   </nav>
   <span class="fmeta">Apache 2.0 · {CONTACT}{LAUNCHED && <> · <a href={SPONSOR}>{t.support} ♥</a></>}</span>
 </div></footer>

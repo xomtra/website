@@ -4,6 +4,9 @@ export const SITE = "https://xomtra.com";
 export const REPO = "https://github.com/xomtra/xomtra";
 // Development methodology (CC BY 4.0), linked from the footer and the Security page.
 export const METHODOLOGY = "https://github.com/xomtra/most";
+// Zenodo concept DOI of the methodology: always resolves to the latest archived release.
+export const METHODOLOGY_DOI = "10.5281/zenodo.24760661";
+export const METHODOLOGY_DOI_URL = `https://doi.org/${METHODOLOGY_DOI}`;
 // My Home Assistant link: adds the add-on repository in the visitor's Home Assistant.
 export const MYHA = `https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=${encodeURIComponent(REPO)}`;
 // Donations (GitHub Sponsors of the xomtra organization); the link shows after launch.

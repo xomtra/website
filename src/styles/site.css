@@ -107,6 +107,9 @@ footer p{margin:0;flex:1;min-width:240px}
 footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;flex-basis:100%;order:-1;padding-bottom:16px;border-bottom:1px solid var(--line)}
 footer .fnav a{color:var(--ink);text-decoration:none;font-size:14px}
 footer .fnav a:hover{color:var(--accent)}
+footer .most{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+a.doib{display:inline-block;line-height:0;vertical-align:middle}
+a.doib img{display:block}
 footer .fmeta{font-family:var(--mono)}
 footer .fmeta a{text-decoration:none}
 
