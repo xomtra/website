@@ -125,7 +125,7 @@
             "for changes that touch security, negative tests are written by yet another session, and the owner goes through a security checklist before merging."
           ]
         },
-        "We describe this way of working openly in the methodology <a href=\"https://github.com/xomtra/most\">MOST ↗</a> (CC BY 4.0, <a href=\"https://doi.org/10.5281/zenodo.24760661\">DOI 10.5281/zenodo.24760661</a>). It also lists its own weaknesses, for example that the author and the reviewers come from the same model family.",
+        "We describe this way of working openly in the methodology <a href=\"https://github.com/xomtra/most\">MOST ↗</a> <a class=\"doib\" href=\"https://doi.org/10.5281/zenodo.24760661\"><img src=\"/badges/most-doi.svg\" width=\"186\" height=\"20\" alt=\"DOI 10.5281/zenodo.24760661\"></a> (CC BY 4.0). It also lists its own weaknesses, for example that the author and the reviewers come from the same model family.",
         {
           "note": "Review by another session and tests reduce the risk of errors. They do not replace a security audit."
         }

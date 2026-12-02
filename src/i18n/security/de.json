@@ -125,7 +125,7 @@
             "Bei sicherheitsrelevanten Änderungen schreibt eine weitere Sitzung Negativtests, und der Inhaber arbeitet vor der Übernahme eine Sicherheits-Checkliste durch."
           ]
         },
-        "Diese Arbeitsweise beschreiben wir offen in der Methodik <a href=\"https://github.com/xomtra/most\">MOST ↗</a> (CC BY 4.0, <a href=\"https://doi.org/10.5281/zenodo.24760661\">DOI 10.5281/zenodo.24760661</a>). Sie nennt auch ihre eigenen Schwächen, zum Beispiel dass Autor und Prüfer aus derselben Modellfamilie stammen.",
+        "Diese Arbeitsweise beschreiben wir offen in der Methodik <a href=\"https://github.com/xomtra/most\">MOST ↗</a> <a class=\"doib\" href=\"https://doi.org/10.5281/zenodo.24760661\"><img src=\"/badges/most-doi.svg\" width=\"186\" height=\"20\" alt=\"DOI 10.5281/zenodo.24760661\"></a> (CC BY 4.0). Sie nennt auch ihre eigenen Schwächen, zum Beispiel dass Autor und Prüfer aus derselben Modellfamilie stammen.",
         {
           "note": "Prüfungen durch eine andere Sitzung und Tests verringern das Fehlerrisiko. Ein Sicherheitsaudit ersetzen sie nicht."
         }

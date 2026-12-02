@@ -127,7 +127,7 @@ const faq = {
     {hasBlog && <a href={blogPath(lang)}>{B[lang].nav}</a>}
     <a href={betaPath(lang)}>{BT[lang].nav}</a>
     <a href={REPO}>GitHub ↗</a>
-    <span class="most"><a href={METHODOLOGY}>MOST ↗</a> <a class="doi" href={METHODOLOGY_DOI_URL}>DOI {METHODOLOGY_DOI}</a></span>
+    <span class="most"><a href={METHODOLOGY}>MOST ↗</a> <a class="doib" href={METHODOLOGY_DOI_URL}><img src="/badges/most-doi.svg" width="186" height="20" alt={`DOI ${METHODOLOGY_DOI}`} /></a></span>
   </nav>
   <span class="fmeta">Apache 2.0 · {CONTACT}{LAUNCHED && <> · <a href={SPONSOR}>{t.support} ♥</a></>}</span>
 </div></footer>

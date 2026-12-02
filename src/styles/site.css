@@ -108,8 +108,8 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;flex-basis:100%;order:-1;p
 footer .fnav a{color:var(--ink);text-decoration:none;font-size:14px}
 footer .fnav a:hover{color:var(--accent)}
 footer .most{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
-footer .fnav a.doi,a.doi{font:400 12px/1.5 var(--mono);color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:0 6px;white-space:nowrap}
-footer .fnav a.doi:hover,a.doi:hover{color:var(--accent);border-color:var(--accent)}
+a.doib{display:inline-block;line-height:0;vertical-align:middle}
+a.doib img{display:block}
 footer .fmeta{font-family:var(--mono)}
 footer .fmeta a{text-decoration:none}
 

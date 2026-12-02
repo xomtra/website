@@ -125,7 +125,7 @@
             "przy zmianach dotyczących bezpieczeństwa testy negatywne pisze kolejna sesja, a właściciel przed scaleniem przechodzi listę kontrolną bezpieczeństwa."
           ]
         },
-        "Ten sposób pracy opisujemy otwarcie w metodyce <a href=\"https://github.com/xomtra/most\">MOST ↗</a> (CC BY 4.0, <a href=\"https://doi.org/10.5281/zenodo.24760661\">DOI 10.5281/zenodo.24760661</a>). Wymienia ona również własne słabości, na przykład to, że autor i recenzenci pochodzą z tej samej rodziny modeli.",
+        "Ten sposób pracy opisujemy otwarcie w metodyce <a href=\"https://github.com/xomtra/most\">MOST ↗</a> <a class=\"doib\" href=\"https://doi.org/10.5281/zenodo.24760661\"><img src=\"/badges/most-doi.svg\" width=\"186\" height=\"20\" alt=\"DOI 10.5281/zenodo.24760661\"></a> (CC BY 4.0). Wymienia ona również własne słabości, na przykład to, że autor i recenzenci pochodzą z tej samej rodziny modeli.",
         {
           "note": "Przegląd przez inną sesję i testy zmniejszają ryzyko błędów. Nie zastępują jednak audytu bezpieczeństwa."
         }
