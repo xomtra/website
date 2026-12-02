@@ -278,7 +278,7 @@
           ]},
           "Najpierw wyloguj się ze strony administracji; otwarta sesja działa jeszcze do 8 godzin. Potem uruchom ten blok na serwerze. Sam znajdzie instalację, zapyta o tenant id, client id i secret (secret nie jest wyświetlany), zachowa kopię <code>.env</code>, zrestartuje tylko dwie dotknięte usługi i wypisze jednorazowy link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (ważny raz, 24 godziny). Otwórz go na komputerze w <code>ADMIN_CIDR</code>; kto się przez niego zaloguje, zostanie administratorem xomtry.",
           {"code": "dk_entra"},
-          {"note": "Nie dodawaj do <code>.env</code> <code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code>: klucz xomtra generuje sama, a adres wyprowadza z <code>XOMTRA_PUBLIC_HOST</code>. Wiersz <code>XOMTRA_HA_URL</code> po przełączeniu nie jest już potrzebny i można go usunąć."}
+          {"note": "Nie dodawaj do <code>.env</code> <code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code>: klucz xomtra generuje sama, a adres wyprowadza z <code>XOMTRA_PUBLIC_HOST</code>. Zostaw wiersz <code>XOMTRA_HA_URL</code>: bez niego nie wrócisz do logowania kontem Home Assistant."}
         ]
       },
       {

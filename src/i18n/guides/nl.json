@@ -278,7 +278,7 @@
           ]},
           "Meld je eerst af op de beheerpagina; een open sessie blijft tot 8 uur werken. Voer dan dit blok uit op de server. Het vindt de installatie zelf, vraagt om de tenant-id, de client-id en het secret (het secret wordt niet getoond), bewaart een kopie van <code>.env</code>, herstart alleen de twee betrokken services en toont een eenmalige link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (één keer geldig, 24 uur). Open hem op een computer in <code>ADMIN_CIDR</code>; wie zich daarmee aanmeldt, wordt beheerder van xomtra.",
           {"code": "dk_entra"},
-          {"note": "Zet <code>XOMTRA_JWT_SIGNING_KEY</code> en <code>XOMTRA_BASE_URL</code> niet in <code>.env</code>: xomtra maakt de sleutel zelf en leidt het adres af uit <code>XOMTRA_PUBLIC_HOST</code>. De regel <code>XOMTRA_HA_URL</code> is na de omschakeling niet meer nodig en mag weg."}
+          {"note": "Zet <code>XOMTRA_JWT_SIGNING_KEY</code> en <code>XOMTRA_BASE_URL</code> niet in <code>.env</code>: xomtra maakt de sleutel zelf en leidt het adres af uit <code>XOMTRA_PUBLIC_HOST</code>. Laat de regel <code>XOMTRA_HA_URL</code> staan: wie terugschakelt naar de Home Assistant-aanmelding, heeft hem weer nodig."}
         ]
       },
       {
