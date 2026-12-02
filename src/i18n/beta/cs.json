@@ -3,8 +3,9 @@
   "crumb": "Beta",
   "title": "Zapojte se do bety xomtry",
   "desc": "Hledáme 5 až 10 uživatelů Home Assistantu, kteří si xomtru na pár týdnů vyzkoušejí doma a upřímně nám řeknou, co funguje a co ne.",
-  "lead": "xomtra už běží jako doplněk Home Assistantu i v Docker Compose. Veřejná beta začne, jakmile xomtra projde kontrolami před vydáním, a už teď hledáme jejích prvních 5 až 10 testerů: chceme ve skutečných domácnostech zjistit, jestli jsou její nálezy užitečné a jestli je instalace rychlá na různém hardwaru. Historie zůstává na vašem počítači a nikdy ji neuvidíme; váš AI asistent dostane jen odpovědi, na které se zeptá.",
+  "lead": "Veřejná beta je připravená. xomtra běží jako doplněk Home Assistantu i v Docker Compose; nainstalujete ji podle návodů na tomto webu. Hledáme také 5 až 10 testerů, kteří ji budou několik týdnů používat: chceme ve skutečných domácnostech zjistit, jestli jsou její nálezy užitečné a jestli je instalace rychlá na různém hardwaru. Historie zůstává na vašem počítači a nikdy ji neuvidíme; váš AI asistent dostane jen odpovědi, na které se zeptá.",
   "facts": [["Testeři", "5 až 10"], ["Délka", "4 až 6 týdnů"], ["Cena", "zdarma, open source"]],
+  "install": "Návody k instalaci",
   "cta": "Přihlásit se e-mailem",
   "sections": [
     {

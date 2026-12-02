@@ -3,8 +3,9 @@
   "crumb": "Bèta",
   "title": "Doe mee aan de bèta van xomtra",
   "desc": "We zoeken 5 tot 10 Home Assistant-gebruikers die xomtra een paar weken thuis uitproberen en ons eerlijk vertellen wat werkt en wat niet.",
-  "lead": "xomtra draait al als Home Assistant add-on en met Docker Compose. De publieke bèta begint zodra xomtra de controles voor de release doorstaat, en we zoeken nu al de eerste 5 tot 10 testers: we willen in echte huishoudens leren of de bevindingen nuttig zijn en of de installatie snel gaat op verschillende hardware. De geschiedenis blijft op je eigen machine en wij zien die nooit; je AI-assistent krijgt alleen de antwoorden waar hij om vraagt.",
+  "lead": "De publieke bèta is klaar. xomtra draait als Home Assistant add-on en met Docker Compose; installeer het met de installatiehandleidingen op deze site. We zoeken ook 5 tot 10 testers die het een paar weken gebruiken: we willen in echte huishoudens leren of de bevindingen nuttig zijn en of de installatie snel gaat op verschillende hardware. De geschiedenis blijft op je eigen machine en wij zien die nooit; je AI-assistent krijgt alleen de antwoorden waar hij om vraagt.",
   "facts": [["Testers", "5 tot 10"], ["Duur", "4 tot 6 weken"], ["Prijs", "gratis, open source"]],
+  "install": "Installatiehandleidingen",
   "cta": "Aanmelden per e-mail",
   "sections": [
     {

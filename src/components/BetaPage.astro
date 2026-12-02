@@ -3,6 +3,8 @@
 // sign up by e-mail. No form and no backend: personal data stay out of the website.
 import Base from "../layouts/Base.astro";
 import { SITE, BETA_MAIL, betaPath, pathFor, type Lang } from "../config";
+// The install button leads to the install section of the home page, which links the guides.
+const INSTALL = (l: Lang) => `${pathFor(l)}#install-${l}`;
 import { BT, type MethodBlock } from "../i18n";
 
 interface Props { lang: Lang }
@@ -35,7 +37,7 @@ const crumbs = {
   <h1>{m.title}</h1>
   <p class="lead">{m.lead}</p>
   <dl class="facts">{m.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-  <div class="ctas" style="margin-top:24px"><a class="btn primary" href={MAIL}>{m.cta} →</a></div>
+  <div class="ctas" style="margin-top:24px"><a class="btn primary" href={INSTALL(lang)}>{m.install} →</a> <a class="btn" href={MAIL}>{m.cta}</a></div>
 </div></div>
 
 <section class="msec"><div class="wrap guide">

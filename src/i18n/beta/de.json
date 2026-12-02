@@ -3,8 +3,9 @@
   "crumb": "Beta",
   "title": "Machen Sie bei der xomtra-Beta mit",
   "desc": "Wir suchen 5 bis 10 Home-Assistant-Nutzer, die xomtra ein paar Wochen zu Hause ausprobieren und uns ehrlich sagen, was funktioniert und was nicht.",
-  "lead": "xomtra läuft schon als Home-Assistant-Add-on und mit Docker Compose. Die öffentliche Beta startet, sobald xomtra die Prüfungen vor dem Release besteht, und wir suchen schon jetzt die ersten 5 bis 10 Tester: Wir wollen in echten Haushalten herausfinden, ob die Erkenntnisse nützlich sind und ob die Installation auf unterschiedlicher Hardware schnell geht. Der Verlauf bleibt auf Ihrem Rechner und wir sehen ihn nie; Ihr KI-Assistent bekommt nur die Antworten, nach denen er fragt.",
+  "lead": "Die öffentliche Beta ist verfügbar. xomtra läuft als Home-Assistant-Add-on und mit Docker Compose; installieren Sie es nach den Installationsanleitungen auf dieser Website. Außerdem suchen wir 5 bis 10 Tester, die es einige Wochen nutzen: Wir wollen in echten Haushalten herausfinden, ob die Erkenntnisse nützlich sind und ob die Installation auf unterschiedlicher Hardware schnell geht. Der Verlauf bleibt auf Ihrem Rechner und wir sehen ihn nie; Ihr KI-Assistent bekommt nur die Antworten, nach denen er fragt.",
   "facts": [["Tester", "5 bis 10"], ["Dauer", "4 bis 6 Wochen"], ["Preis", "kostenlos, Open Source"]],
+  "install": "Installationsanleitungen",
   "cta": "Per E-Mail anmelden",
   "sections": [
     {

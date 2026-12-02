@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
   const L: string[] = [
     "# xomtra", "", "> " + en.lead, "",
     "xomtra is an independent open source project (Apache 2.0) for Home Assistant. It is not affiliated with the Open Home Foundation or Nabu Casa.", "",
-    "Status: " + (LAUNCHED ? "public beta." : `public beta coming soon. [${BT.en.title}](${SITE}${betaPath("en")})`), "",
+    "Status: " + (LAUNCHED ? "public beta is ready." : `public beta coming soon. [${BT.en.title}](${SITE}${betaPath("en")})`), "",
     "## What it does", "",
     ...en.feats.map((f) => `- **${f[1]}:** ${f[2]}`),
     "", `How the analysis works: [${M.en.title}](${SITE}${methodPath("en")})`,
