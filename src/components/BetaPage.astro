@@ -2,12 +2,15 @@
 // Beta sign-up: who the beta is for, what testers do, where feedback goes and how to
 // sign up by e-mail. No form and no backend: personal data stay out of the website.
 import Base from "../layouts/Base.astro";
-import { SITE, BETA_MAIL, betaPath, pathFor, type Lang } from "../config";
+import { SITE, BETA_MAIL, LAUNCHED, betaPath, pathFor, type Lang } from "../config";
+// The install button leads to the install section of the home page, which links the guides.
+const INSTALL = (l: Lang) => `${pathFor(l)}#install-${l}`;
 import { BT, type MethodBlock } from "../i18n";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const m = BT[lang];
+const DESC = LAUNCHED ? m.desc : m.pre_desc;
 const MAIL = `mailto:${BETA_MAIL}?subject=xomtra%20beta`;
 const kind = (b: MethodBlock) => (typeof b === "string" ? "p" : Object.keys(b)[0]);
 
@@ -15,7 +18,7 @@ const page = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: m.title,
-  description: m.desc,
+  description: DESC,
   inLanguage: lang,
   url: SITE + betaPath(lang),
   isPartOf: { "@type": "WebSite", name: "xomtra", url: SITE + pathFor(lang) },
@@ -29,13 +32,13 @@ const crumbs = {
   ],
 };
 ---
-<Base lang={lang} title={`${m.title} · xomtra`} description={m.desc} path={betaPath} ld={[page, crumbs]}>
+<Base lang={lang} title={`${m.title} · xomtra`} description={DESC} path={betaPath} ld={[page, crumbs]}>
 <div class="ghead"><div class="wrap guide">
   <nav class="crumb" aria-label="Breadcrumb"><a href={pathFor(lang)}>xomtra</a> / <span>{m.crumb}</span></nav>
   <h1>{m.title}</h1>
-  <p class="lead">{m.lead}</p>
+  <p class="lead">{LAUNCHED ? m.lead : m.pre_lead}</p>
   <dl class="facts">{m.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-  <div class="ctas" style="margin-top:24px"><a class="btn primary" href={MAIL}>{m.cta} →</a></div>
+  <div class="ctas" style="margin-top:24px">{LAUNCHED ? <><a class="btn primary" href={INSTALL(lang)}>{m.install} →</a> <a class="btn" href={MAIL}>{m.cta}</a></> : <a class="btn primary" href={MAIL}>{m.cta} →</a>}</div>
 </div></div>
 
 <section class="msec"><div class="wrap guide">

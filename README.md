@@ -18,8 +18,9 @@ Static website for [xomtra](https://github.com/xomtra/xomtra), long-term memory 
 ```sh
 npm ci
 npm run dev                         # local preview at http://localhost:4321
-npm run build                       # pre-launch: "public beta coming soon"
-PUBLIC_LAUNCHED=1 npm run build     # launch day
+npm run build                       # "public beta is ready" (default)
+PUBLIC_LAUNCHED=0 npm run build     # back to "public beta coming soon"
+PUBLIC_SPONSOR=1 npm run build      # also shows the GitHub Sponsors link in the footer
 ```
 
 Needs Node.js 22. The output goes to `dist/` and is not committed.
@@ -42,6 +43,6 @@ Posts live in `src/content/blog/<lang>/<id>.md` (Markdown with front matter: `ti
 
 ## Cloudflare
 
-The site is a Cloudflare Worker with static assets (`wrangler.jsonc` serves `dist/`). Workers Builds settings: Build command `npm run build` · Deploy command `npx wrangler deploy` · Production branch `main` · Build variable `NODE_VERSION=22`. On launch day add the build variable `PUBLIC_LAUNCHED=1` and redeploy.
+The site is a Cloudflare Worker with static assets (`wrangler.jsonc` serves `dist/`). Workers Builds settings: Build command `npm run build` · Deploy command `npx wrangler deploy` · Production branch `main` · Build variable `NODE_VERSION=22`. The public beta texts are on by default; the build variable `PUBLIC_LAUNCHED=0` switches back to "coming soon".
 
 Contact: support@xomtra.com

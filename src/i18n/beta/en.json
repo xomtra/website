@@ -2,9 +2,12 @@
   "nav": "Beta",
   "crumb": "Beta",
   "title": "Join the xomtra beta",
-  "desc": "We are looking for 5 to 10 Home Assistant users who will try xomtra at home for a few weeks and tell us honestly what works and what does not.",
-  "lead": "xomtra already runs as a Home Assistant add-on and with Docker Compose. The public beta starts once xomtra passes its release checks, and we are looking for its first 5 to 10 testers now: we want to learn from real homes whether its findings are useful and whether the installation is quick on different hardware. The history stays on your machine and we never see it; your AI assistant gets only the answers it asks for.",
+  "desc": "The xomtra public beta is ready. We are also looking for 5 to 10 Home Assistant users who will try xomtra at home for a few weeks and tell us honestly what works and what does not.",
+  "pre_desc": "We are looking for 5 to 10 Home Assistant users who will try xomtra at home for a few weeks and tell us honestly what works and what does not.",
+  "pre_lead": "xomtra already runs as a Home Assistant add-on and with Docker Compose. The public beta starts once xomtra passes its release checks, and we are looking for its first 5 to 10 testers now: we want to learn from real homes whether its findings are useful and whether the installation is quick on different hardware. The history stays on your machine and we never see it; your AI assistant gets only the answers it asks for.",
+  "lead": "The public beta is ready. xomtra runs as a Home Assistant add-on and with Docker Compose; install it with the installation guides on this site. We are also looking for 5 to 10 testers who will use it for a few weeks: we want to learn from real homes whether its findings are useful and whether the installation is quick on different hardware. The history stays on your machine and we never see it; your AI assistant gets only the answers it asks for.",
   "facts": [["Testers", "5 to 10"], ["Length", "4 to 6 weeks"], ["Price", "free, open source"]],
+  "install": "Installation guides",
   "cta": "Sign up by e-mail",
   "sections": [
     {
