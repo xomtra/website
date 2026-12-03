@@ -17,7 +17,7 @@
         "Doma provozujete Home Assistant a máte v něm historii za několik týdnů nebo měsíců.",
         {"ul": [
           "<b>Doplněk Home Assistantu:</b> Home Assistant OS nebo Supervised na SSD s alespoň 4 GB RAM.",
-          "<b>Docker Compose:</b> linuxový počítač s Dockerem, SSD a alespoň 4 GB RAM, doporučeno 8 GB.",
+          "<b>Docker Compose:</b> linuxový počítač s Dockerem, SSD a alespoň 8 GB RAM.",
           "AI asistent, kterého jsme vyzkoušeli: Claude Desktop nebo Claude Code na počítači ve vaší síti. claude.ai jen s Dockerem na serveru s veřejnou adresou https://."
         ]},
         "Přesné požadavky najdete v návodech k instalaci. Nemusíte být vývojář, ale měli byste umět přečíst log a projít návod krok za krokem."
