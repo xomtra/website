@@ -92,7 +92,7 @@
         "b": [
           {"ul": [
             "<b>Linux s Docker Engine a Compose v2</b>, amd64 (Intel, AMD; pro arm64 se obrazy zatím nesestavují). Nainstalujte ho podle <a href=\"https://docs.docker.com/engine/install/\">oficiálního návodu</a> a ověřte příkazem <code>docker compose version</code>.",
-            "<b>SSD, aspoň 4 GB RAM (doporučeno 8 GB) a 20 GB volného místa</b> pro běžnou domácnost; pro roky historie stavů víc. Instalace přes Docker spouští celou xomtru a je určená pro stroj s dostatkem paměti, ne pro malý server; na malý stroj použijte doplněk Home Assistantu.",
+            "<b>SSD, aspoň 8 GB RAM a 20 GB volného místa</b> pro běžnou domácnost; pro roky historie stavů víc. Instalace přes Docker spouští celou xomtru a je určená pro stroj s dostatkem paměti, ne pro malý server; na malý stroj použijte doplněk Home Assistantu.",
             "<b>curl</b> (git není potřeba).",
             "<b>Home Assistant dosažitelný z tohoto stroje</b>, obvykle na portu 8123 (URL ve tvaru <code>http://&lt;adresa&gt;:8123</code>)."
           ]},
