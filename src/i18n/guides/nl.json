@@ -162,7 +162,8 @@
           "De beheerpagina meldt je aan met je Home Assistant-account. Wil je liever Microsoft Entra ID (Microsoft 365), registreer dan een toepassing in je tenant: platform Web met de omleidings-URI <code>https://&lt;server&gt;/admin/auth/callback</code>, de machtigingen <code>openid</code>, <code>profile</code> en <code>email</code> en een clientgeheim (client secret). De details staan in de <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra-handleiding</a>. Bij lokale toegang meldt Entra alleen aan op de beheerpagina; Claude Desktop en Claude Code blijven persoonlijke tokens gebruiken. Voor toegang vanaf internet heeft de app meer instellingen nodig; volg dan de Entra-stap in de <a href=\"{internet}\">handleiding voor toegang vanaf internet</a>.",
           "Meld je eerst af op de beheerpagina en vraag de andere beheerders hetzelfde te doen; een open sessie blijft tot 8 uur werken. <code>&lt;server&gt;</code> is het adres waaronder de beheerpagina nu draait, zoals <code>docker compose exec admin xomtra-admin setup-link</code> het toont. Kopieer daarna dit blok naar een terminal op de server. Het vindt de installatie zelf, vraagt om de tenant-ID, de client-ID en het geheim (het geheim wordt niet getoond), bewaart een kopie van <code>.env</code>, herstart alleen de twee betrokken services en toont een eenmalige link. Wie zich daarmee aanmeldt, wordt beheerder van xomtra.",
           {"code": "dk_entra"},
-          "Tokens van vóór de omschakeling blijven werken tot je ze intrekt. Maak onder je Entra-account nieuwe aan op <b>MCP-tokens</b>, zet ze in je clients en trek daar daarna de oude in."
+          "Tokens van vóór de omschakeling blijven werken tot je ze intrekt. Maak onder je Entra-account nieuwe aan op <b>MCP-tokens</b>, zet ze in je clients en trek daar daarna de oude in.",
+          "Terugwisselen naar Home Assistant, en wat er met sessies, tokens en beheerders gebeurt, staat in <a href=\"{sign-in}\">Aanmelding wisselen</a>."
         ]
       },
       {
@@ -282,7 +283,8 @@
           ]},
           "Meld je eerst af op de beheerpagina; een open sessie blijft tot 8 uur werken. Voer dan dit blok uit op de server. Het vindt de installatie zelf, vraagt om de tenant-id, de client-id en het secret (het secret wordt niet getoond), bewaart een kopie van <code>.env</code>, herstart alleen de twee betrokken services en toont een eenmalige link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (één keer geldig, 24 uur). Open hem op een computer in <code>ADMIN_CIDR</code>; wie zich daarmee aanmeldt, wordt beheerder van xomtra.",
           {"code": "dk_entra"},
-          {"note": "Zet <code>XOMTRA_JWT_SIGNING_KEY</code> en <code>XOMTRA_BASE_URL</code> niet in <code>.env</code>: xomtra maakt de sleutel zelf en leidt het adres af uit <code>XOMTRA_PUBLIC_HOST</code>. Laat de regel <code>XOMTRA_HA_URL</code> staan: wie terugschakelt naar de Home Assistant-aanmelding, heeft hem weer nodig."}
+          {"note": "Zet <code>XOMTRA_JWT_SIGNING_KEY</code> en <code>XOMTRA_BASE_URL</code> niet in <code>.env</code>: xomtra maakt de sleutel zelf en leidt het adres af uit <code>XOMTRA_PUBLIC_HOST</code>. Laat de regel <code>XOMTRA_HA_URL</code> staan: wie terugschakelt naar de Home Assistant-aanmelding, heeft hem weer nodig."},
+          "Terugwisselen naar Home Assistant, en wat er met sessies, tokens en beheerders gebeurt, staat in <a href=\"{sign-in}\">Aanmelding wisselen</a>."
         ]
       },
       {
@@ -312,6 +314,82 @@
           "Zet de modus terug en start opnieuw; de andere waarden in <code>.env</code> mogen blijven:",
           {"code": "net_back"},
           "Verwijder daarna de connector in claude.ai, de port forwarding en, als je ze niet meer nodig hebt, het DNS-record en het Cloudflare-token. Claude Desktop en Claude Code verbinden weer met persoonlijke tokens. Met Entra ID heeft de app voor de aanmelding op de beheerpagina ook de redirect-URI van het lokale adres nodig, zie de handleiding <a href=\"{docker}\">Docker Compose</a>."
+        ]
+      }
+    ]
+  },
+  "sign-in": {
+    "name": "Aanmelding wisselen",
+    "title": "Aanmelding wisselen tussen Home Assistant en Entra ID",
+    "desc": "Gevorderd: zet een draaiende Docker-installatie van xomtra om van aanmelden met Home Assistant naar Microsoft Entra ID of terug, zonder gegevensverlies, en wat er daarbij met sessies, tokens en beheerders gebeurt.",
+    "lead": "Alleen voor een Docker-installatie die al draait. De gegevens, de verbinding met Home Assistant, de instellingen en de uitgegeven tokens blijven; vier regels in .env veranderen en twee services herstarten. Het werkt bij lokale toegang en bij toegang vanaf internet.",
+    "facts": [["Tijd", "ongeveer 15 minuten"], ["Nodig", "een draaiende Docker-installatie; voor Entra ID een tenant waarin je apps mag registreren"], ["Toegang", "lokaal of vanaf internet"]],
+    "steps": [
+      {
+        "h": "Wat er bij het wisselen gebeurt",
+        "b": [
+          "xomtra verandert alleen hoe <b>nieuwe</b> aanmeldingen worden gecontroleerd. Wat eerder was aangemeld, stopt niet vanzelf:",
+          {"ul": [
+            "<b>Sessies van de beheerpagina</b> via de vorige aanmelding blijven nog tot 8 uur werken, en na het wisselen toont de pagina <b>Gebruikers</b> die gebruikers niet meer. Beëindig ze vóór het wisselen.",
+            "<b>Persoonlijke tokens</b> blijven werken met de rol van de gebruiker die ze uitgaf, ook als die zich niet meer kan aanmelden. Vervang ze en trek de oude in op <b>MCP-tokens</b>.",
+            "<b>Beheerders:</b> met Entra ID meldt de eerste zich aan via een eenmalige link; met Home Assistant zijn de beheerders daarvan (met tweestapsverificatie) altijd beheerders van xomtra.",
+            "<b>Rollen</b> van de andere gebruikers blijven bewaard en gelden weer na het terugwisselen. Nieuwe gebruikers verschijnen op <b>Gebruikers</b> na hun eerste aanmelding, zonder toegang tot je ze een rol geeft.",
+            "<b>Claude-connector</b> (toegang vanaf internet): de aanmeldingen ervan werken niet meer; ontkoppel hem in claude.ai en verbind hem opnieuw."
+          ]},
+          "Elke wissel bewaart naast <code>.env</code> een kopie (<code>.env.bak-&lt;datum&gt;</code>). Een kopie uit de tijd met Entra ID bevat het clientgeheim: verwijder de kopieën zodra de nieuwe aanmelding werkt."
+        ]
+      },
+      {
+        "h": "Home Assistant → Entra ID: voorbereiden",
+        "b": [
+          "Registreer de toepassing in Entra ID zoals in de stap <a href=\"{docker}#step-8\">Aanmelden met Microsoft Entra ID</a> van de Docker-handleiding (lokale toegang) of zoals in de <a href=\"{internet}#step-5\">Entra-stap</a> van de handleiding voor toegang vanaf internet. Houd de tenant-ID, de client-ID en de <b>Value</b> van het geheim bij de hand.",
+          "Zolang je je nog met Home Assistant aanmeldt, open je op de beheerpagina <b>Gebruikers</b> en klik je bij elke andere gebruiker met toegang op <b>Overal ontkoppelen</b>. Meld je daarna zelf af op de beheerpagina."
+        ]
+      },
+      {
+        "h": "Home Assistant → Entra ID: wisselen",
+        "b": [
+          "Kopieer het hele blok naar een terminal op de server en druk op Enter. Het vindt de installatie zelf, vraagt om de tenant-ID, de client-ID en het geheim (het geheim wordt niet getoond, een geplakte Secret ID wordt geweigerd), bewaart een kopie van <code>.env</code>, herstart alleen de services <code>mcp</code> en <code>admin</code> en toont een eenmalige link (één keer geldig, 24 uur):",
+          {"code": "dk_entra"},
+          "Open de link en meld je aan met het Microsoft-account dat xomtra moet beheren; dat wordt beheerder. Bij toegang vanaf internet open je hem op een computer in <code>ADMIN_CIDR</code>. Toont het blok in plaats daarvan <i>xomtra is set up</i>, dan bestaat er al een Entra-beheerder uit een eerdere periode met Entra ID: meld je aan op <code>https://&lt;server&gt;/admin/</code>.",
+          "Controleer dat de beheerpagina je via Microsoft aanmeldt, dat <b>Gebruikers</b> je account als <code>xomtra.Admin</code> toont en dat het <b>Auditlog</b> de aanmelding met de provider <code>entra</code> toont."
+        ]
+      },
+      {
+        "h": "Home Assistant → Entra ID: tokens en connector",
+        "b": [
+          "<b>Lokale toegang:</b> geef op <b>MCP-tokens</b> nieuwe tokens uit onder je Microsoft-account, zet ze in Claude Desktop en Claude Code en trek daarna elk token van een Home Assistant-gebruiker in (kolom <i>gebruiker</i>). Tot dan blijven ze werken, ook voor mensen buiten je tenant, en merkt xomtra niet meer wanneer je iemand in Home Assistant deactiveert.",
+          "<b>Toegang vanaf internet:</b> ontkoppel de connector in claude.ai en verbind hem opnieuw; de aanmelding loopt nu via Microsoft. Wie in xomtra geen rol heeft, kan verbinden maar alleen <code>whoami</code> aanroepen tot je hem op <b>Gebruikers</b> een rol geeft. Laat de regel <code>XOMTRA_HA_URL</code> in <code>.env</code> staan: terugwisselen heeft hem nodig."
+        ]
+      },
+      {
+        "h": "Entra ID → Home Assistant: wisselen",
+        "b": [
+          "Je hebt nodig: Home Assistant verbonden op de beheerpagina (<b>Home Assistant › Verbinding</b>), een beheerdersaccount van Home Assistant met tweestapsverificatie en een browser die Home Assistant bereikt op het adres van die verbinding. Bij toegang vanaf internet moet <code>.env</code> de regel <code>XOMTRA_HA_URL</code> bevatten; zonder die regel stopt het blok.",
+          "Zolang je je nog met Entra ID aanmeldt, klik je op <b>Gebruikers</b> bij elke andere gebruiker op <b>Overal ontkoppelen</b> en meld je je af. Kopieer daarna dit blok naar een terminal op de server. Het vindt de installatie, bewaart een kopie van <code>.env</code>, verwijdert de Entra-waarden (aanmelden met Home Assistant is de standaard) en herstart alleen <code>mcp</code> en <code>admin</code>:",
+          {"code": "dk_ha"},
+          "Open <code>https://&lt;server&gt;/admin/</code> en meld je aan met het beheerdersaccount van Home Assistant; dat is zonder link beheerder van xomtra. Andere Home Assistant-gebruikers hebben de rol van vroeger, of geen tot je er op <b>Gebruikers</b> een geeft."
+        ]
+      },
+      {
+        "h": "Entra ID → Home Assistant: tokens en opruimen",
+        "b": [
+          "<b>Lokale toegang:</b> geef nieuwe tokens uit onder je Home Assistant-account en trek op <b>MCP-tokens</b> elk token van een Microsoft-account in. <b>Gebruikers</b> toont geen Microsoft-accounts meer, dus het intrekken van hun tokens is de enige manier om hun toegang te beëindigen.",
+          "<b>Toegang vanaf internet:</b> ontkoppel de connector in claude.ai en verbind hem opnieuw vanuit een netwerk waar je browser Home Assistant bereikt (thuis of via VPN).",
+          "Zodra de aanmelding werkt, verwijder je de kopieën <code>.env.bak-*</code> (ze bevatten het clientgeheim), het clientgeheim in Entra ID en, als je niet terugkomt, de app-registratie."
+        ]
+      },
+      {
+        "h": "Terug en problemen",
+        "b": [
+          "Elke richting maakt de andere ongedaan: voer het blok van de andere richting uit. Bewaar de app-registratie en het geheim tot de nieuwe aanmelding werkt; het Entra-blok vraagt opnieuw om de <b>Value</b> van het geheim, die Entra ID maar één keer toont. Zet geen hele <code>.env.bak-*</code> terug: na een upgrade in de tussentijd zou die oude imageversies terugbrengen.",
+          {"ul": [
+            "<i>The sign-in expired or was not started here</i>: open de beheerpagina alleen op het adres dat <code>setup-link</code> toont, hetzelfde als in de omleidings-URI.",
+            "<code>AADSTS50011</code>: de omleidings-URI in de app-registratie komt niet exact overeen.",
+            "<code>AADSTS50105</code>: je account is niet aan de app toegevoegd onder <b>Users and groups</b>.",
+            "<i>Entra did not issue a token</i>: het geheim is verkeerd (Secret ID in plaats van Value) of verlopen.",
+            "Aanmelden met Home Assistant zonder tweestapsverificatie wordt geweigerd: zet die aan in Home Assistant onder <b>Profiel → Beveiliging</b>."
+          ]}
         ]
       }
     ]

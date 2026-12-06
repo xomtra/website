@@ -162,7 +162,8 @@
           "The admin page signs you in with your Home Assistant account. If you would rather use Microsoft Entra ID (Microsoft 365), register an application in your tenant: platform Web with the redirect URI <code>https://&lt;server&gt;/admin/auth/callback</code>, the permissions <code>openid</code>, <code>profile</code> and <code>email</code>, and a client secret. The details are in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra guide</a>. With local access Entra signs in only to the admin page; Claude Desktop and Claude Code keep using personal tokens. For access from the internet the app needs more settings; follow the Entra step of the <a href=\"{internet}\">internet guide</a> instead.",
           "Sign out of the admin page first and ask the other admins to do the same; an open session keeps working for up to 8 hours. <code>&lt;server&gt;</code> is the address the admin page runs under now, as <code>docker compose exec admin xomtra-admin setup-link</code> prints it. Then copy this block into a terminal on the server. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown), keeps a copy of <code>.env</code>, restarts only the two services concerned and prints a one-time link. Whoever signs in through it becomes the administrator of xomtra.",
           {"code": "dk_entra"},
-          "Tokens issued before the switch keep working until you revoke them. Issue new ones under your Entra account on <b>MCP tokens</b>, put them into your clients and then revoke the old ones there."
+          "Tokens issued before the switch keep working until you revoke them. Issue new ones under your Entra account on <b>MCP tokens</b>, put them into your clients and then revoke the old ones there.",
+          "To go back to Home Assistant, and for what happens to sessions, tokens and admins, see <a href=\"{sign-in}\">Switch the sign-in</a>."
         ]
       },
       {
@@ -282,7 +283,8 @@
           ]},
           "Sign out of the admin page first; an open session keeps working for up to 8 hours. Then run this block on the server. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown), keeps a copy of <code>.env</code>, restarts only the two services concerned and prints a one-time link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (valid once, for 24 hours). Open it from a computer in <code>ADMIN_CIDR</code>; whoever signs in through it becomes the administrator of xomtra.",
           {"code": "dk_entra"},
-          {"note": "Do not add <code>XOMTRA_JWT_SIGNING_KEY</code> or <code>XOMTRA_BASE_URL</code> to <code>.env</code>: xomtra generates the key itself and derives the address from <code>XOMTRA_PUBLIC_HOST</code>. Leave the line <code>XOMTRA_HA_URL</code> in place: going back to the Home Assistant sign-in needs it again."}
+          {"note": "Do not add <code>XOMTRA_JWT_SIGNING_KEY</code> or <code>XOMTRA_BASE_URL</code> to <code>.env</code>: xomtra generates the key itself and derives the address from <code>XOMTRA_PUBLIC_HOST</code>. Leave the line <code>XOMTRA_HA_URL</code> in place: going back to the Home Assistant sign-in needs it again."},
+          "To go back to Home Assistant, and for what happens to sessions, tokens and admins, see <a href=\"{sign-in}\">Switch the sign-in</a>."
         ]
       },
       {
@@ -312,6 +314,82 @@
           "Set the mode back and restart; the other values in <code>.env</code> can stay:",
           {"code": "net_back"},
           "Then remove the connector in claude.ai, the port forward and, if you no longer need them, the DNS record and the Cloudflare token. Claude Desktop and Claude Code connect with personal tokens again. With Entra ID the app also needs the redirect URI of the local address for the admin sign-in, see the <a href=\"{docker}\">Docker Compose</a> guide."
+        ]
+      }
+    ]
+  },
+  "sign-in": {
+    "name": "Switch the sign-in",
+    "title": "Switch the sign-in between Home Assistant and Entra ID",
+    "desc": "Advanced: move a running Docker installation of xomtra from the Home Assistant sign-in to Microsoft Entra ID or back, without losing data, and what happens to sessions, tokens and admins.",
+    "lead": "Only for a Docker installation that already runs. The data, the Home Assistant connection, the settings and the issued tokens stay; four lines in .env change and two services restart. It works with local access and with access from the internet.",
+    "facts": [["Time", "about 15 minutes"], ["Needs", "a running Docker installation; for Entra ID a tenant where you may register apps"], ["Access", "local or from the internet"]],
+    "steps": [
+      {
+        "h": "What happens at the switch",
+        "b": [
+          "xomtra changes only how <b>new</b> sign-ins are checked. What was signed in before does not end by itself:",
+          {"ul": [
+            "<b>Admin page sessions</b> of the previous sign-in keep working for up to 8 hours, and after the switch the page <b>Users</b> no longer lists those users. End them before the switch.",
+            "<b>Personal tokens</b> keep working with the role of the user who issued them, also when that user can no longer sign in. Replace them and revoke the old ones on <b>MCP tokens</b>.",
+            "<b>Administrators:</b> with Entra ID the first one signs in through a one-time link; with Home Assistant its administrators (with two-factor authentication) are always administrators of xomtra.",
+            "<b>Roles</b> of the other users stay stored and count again when you switch back. New users appear on <b>Users</b> after their first sign-in, without access until you give them a role.",
+            "<b>Claude connector</b> (access from the internet): its sign-ins stop working; disconnect it in claude.ai and connect it again."
+          ]},
+          "Each switch keeps a copy of <code>.env</code> (<code>.env.bak-&lt;date&gt;</code>) next to it. A copy made while Entra ID was set holds the client secret: delete the copies once the new sign-in works."
+        ]
+      },
+      {
+        "h": "Home Assistant → Entra ID: prepare",
+        "b": [
+          "Register the application in Entra ID as in the step <a href=\"{docker}#step-8\">Sign in with Microsoft Entra ID</a> of the Docker guide (local access) or in the <a href=\"{internet}#step-5\">Entra step</a> of the internet guide (access from the internet). Keep the tenant id, the client id and the secret <b>Value</b> at hand.",
+          "While you still sign in with Home Assistant, open <b>Users</b> on the admin page and click <b>Disconnect everywhere</b> for every other user with access. Then sign out of the admin page yourself."
+        ]
+      },
+      {
+        "h": "Home Assistant → Entra ID: switch",
+        "b": [
+          "Copy the whole block into a terminal on the server and press Enter. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown, and a pasted Secret ID is refused), keeps a copy of <code>.env</code>, restarts only the services <code>mcp</code> and <code>admin</code> and prints a one-time link (valid once, for 24 hours):",
+          {"code": "dk_entra"},
+          "Open the link and sign in with the Microsoft account that should manage xomtra; it becomes the administrator. With access from the internet open it from a computer in <code>ADMIN_CIDR</code>. If the block prints <i>xomtra is set up</i> instead, an Entra administrator already exists from an earlier period with Entra ID: sign in at <code>https://&lt;server&gt;/admin/</code>.",
+          "Check that the admin page signs you in with Microsoft, that <b>Users</b> lists your account as <code>xomtra.Admin</code> and that the <b>Audit log</b> shows the sign-in with the provider <code>entra</code>."
+        ]
+      },
+      {
+        "h": "Home Assistant → Entra ID: tokens and connector",
+        "b": [
+          "<b>Local access:</b> on <b>MCP tokens</b> issue new tokens under your Microsoft account, put them into Claude Desktop and Claude Code, then revoke every token of a Home Assistant user (column <i>user</i>). Until then they keep working, also for people who are not in your tenant, and xomtra no longer notices when you deactivate someone in Home Assistant.",
+          "<b>Access from the internet:</b> disconnect the connector in claude.ai and connect it again; the sign-in is now Microsoft's. People without a role in xomtra can connect but may only call <code>whoami</code> until you give them a role on <b>Users</b>. Keep the line <code>XOMTRA_HA_URL</code> in <code>.env</code>: going back needs it."
+        ]
+      },
+      {
+        "h": "Entra ID → Home Assistant: switch",
+        "b": [
+          "You need Home Assistant connected on the admin page (<b>Home Assistant › Connection</b>), a Home Assistant administrator account with two-factor authentication and a browser that reaches Home Assistant at the address of that connection. With access from the internet <code>.env</code> must hold the line <code>XOMTRA_HA_URL</code>; the block stops without it.",
+          "While you still sign in with Entra ID, click <b>Disconnect everywhere</b> on <b>Users</b> for every other user, then sign out. Then copy this block into a terminal on the server. It finds the installation, keeps a copy of <code>.env</code>, removes the Entra values (the Home Assistant sign-in is the default) and restarts only <code>mcp</code> and <code>admin</code>:",
+          {"code": "dk_ha"},
+          "Open <code>https://&lt;server&gt;/admin/</code> and sign in with the Home Assistant administrator account; it is an administrator of xomtra without a link. Other Home Assistant users have the role they had before, or none until you give one on <b>Users</b>."
+        ]
+      },
+      {
+        "h": "Entra ID → Home Assistant: tokens and clean-up",
+        "b": [
+          "<b>Local access:</b> issue new tokens under your Home Assistant account and revoke every token of a Microsoft account on <b>MCP tokens</b>. <b>Users</b> no longer lists Microsoft accounts, so revoking their tokens is the only way to end their access.",
+          "<b>Access from the internet:</b> disconnect the connector in claude.ai and connect it again from a network where your browser reaches Home Assistant (at home or over VPN).",
+          "Once the sign-in works, delete the <code>.env.bak-*</code> copies (they hold the client secret), the client secret in Entra ID and, if you will not come back, the app registration."
+        ]
+      },
+      {
+        "h": "Going back and problems",
+        "b": [
+          "Each direction undoes the other: run the block of the other direction. Keep the app registration and its secret until the new sign-in works; the Entra block asks for the secret <b>Value</b> again, which Entra ID shows only once. Do not restore a whole <code>.env.bak-*</code>: after an upgrade in between it would bring back old image versions.",
+          {"ul": [
+            "<i>The sign-in expired or was not started here</i>: open the admin page only at the address that <code>setup-link</code> prints, the same as in the redirect URI.",
+            "<code>AADSTS50011</code>: the redirect URI in the app registration does not match exactly.",
+            "<code>AADSTS50105</code>: your account is not added to the app under <b>Users and groups</b>.",
+            "<i>Entra did not issue a token</i>: the secret is wrong (the Secret ID instead of the Value) or expired.",
+            "The Home Assistant sign-in is refused without two-factor authentication: turn it on in Home Assistant under <b>Profile → Security</b>."
+          ]}
         ]
       }
     ]
