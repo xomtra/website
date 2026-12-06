@@ -322,7 +322,7 @@
     "name": "Zmiana logowania",
     "title": "Zmiana logowania między Home Assistant a Entra ID",
     "desc": "Zaawansowane: przełączenie działającej instalacji xomtry w Dockerze z logowania kontem Home Assistant na Microsoft Entra ID i z powrotem, bez utraty danych, oraz co dzieje się przy tym z sesjami, tokenami i administratorami.",
-    "lead": "Tylko dla instalacji w Dockerze, która już działa. Dane, połączenie z Home Assistant, ustawienia i wydane tokeny zostają; zmieniają się cztery wiersze w .env i restartują się dwie usługi. Działa przy dostępie lokalnym i przy dostępie z internetu.",
+    "lead": "Tylko dla instalacji w Dockerze, która już działa. Dane, połączenie z Home Assistant, ustawienia i wydane tokeny zostają; zmienia się kilka wierszy w .env i restartują się dwie usługi. Działa przy dostępie lokalnym i przy dostępie z internetu.",
     "facts": [["Czas", "około 15 minut"], ["Wymaga", "działającej instalacji w Dockerze; dla Entra ID tenanta, w którym możesz rejestrować aplikacje"], ["Dostęp", "lokalny albo z internetu"]],
     "steps": [
       {
@@ -333,8 +333,8 @@
             "<b>Sesje strony administracji</b> z dotychczasowego logowania działają jeszcze do 8 godzin, a po zmianie strona <b>Użytkownicy</b> już tych użytkowników nie pokazuje. Zakończ je przed zmianą.",
             "<b>Tokeny osobiste</b> działają dalej z rolą użytkownika, który je wydał, także gdy ten nie może się już zalogować. Wymień je, a stare unieważnij na stronie <b>Tokeny MCP</b>.",
             "<b>Administratorzy:</b> przy Entra ID pierwszy loguje się jednorazowym linkiem; przy Home Assistant jego administratorzy (z uwierzytelnianiem dwuskładnikowym) są zawsze administratorami xomtry.",
-            "<b>Role</b> pozostałych użytkowników zostają zapisane i po powrocie znów obowiązują. Nowi użytkownicy pojawiają się na stronie <b>Użytkownicy</b> po pierwszym logowaniu, bez dostępu, dopóki nie dasz im roli.",
-            "<b>Konektor Claude</b> (dostęp z internetu): jego logowania przestają działać; rozłącz go w claude.ai i połącz ponownie."
+            "<b>Role</b> pozostałych użytkowników zostają zapisane i po powrocie znów obowiązują. Nowi użytkownicy pojawiają się na stronie <b>Użytkownicy</b> po pierwszym logowaniu, bez dostępu, dopóki nie dasz im roli (przy Entra ID chyba że w rejestracji aplikacji mają przypisaną rolę aplikacji).",
+            "<b>Konektor Claude</b> (dostęp z internetu): jego logowania nie działają, dopóki ustawione jest drugie logowanie, ale zostają zapisane i po powrocie znów działają, jeśli są jeszcze ważne. Rozłącz go w claude.ai i połącz ponownie."
           ]},
           "Każda zmiana zostawia obok <code>.env</code> jego kopię (<code>.env.bak-&lt;data&gt;</code>). Kopia z okresu z Entra ID zawiera sekret klienta: usuń kopie, gdy tylko nowe logowanie działa."
         ]
@@ -343,7 +343,7 @@
         "h": "Home Assistant → Entra ID: przygotowanie",
         "b": [
           "Zarejestruj aplikację w Entra ID według kroku <a href=\"{docker}#step-8\">Logowanie przez Microsoft Entra ID</a> w przewodniku Docker Compose (dostęp lokalny) albo według <a href=\"{internet}#step-5\">kroku Entra</a> w przewodniku dostępu z internetu. Miej pod ręką identyfikator tenanta, identyfikator klienta i <b>Value</b> sekretu.",
-          "Dopóki logujesz się jeszcze przez Home Assistant, otwórz na stronie administracji <b>Użytkownicy</b> i przy każdym innym użytkowniku z dostępem kliknij <b>Rozłącz wszędzie</b>. Potem sam wyloguj się ze strony administracji."
+          "Dopóki logujesz się jeszcze przez Home Assistant, otwórz na stronie administracji <b>Użytkownicy</b> i przy każdym innym użytkowniku z dostępem kliknij <b>Rozłącz wszędzie</b>. Potem sam wyloguj się ze strony administracji. Przy dostępie z internetu kliknij go także u siebie, jako ostatni (wyloguje cię): zakończy też twoje logowanie konektora, które inaczej po powrocie znów by działało. Zmieniaj logowanie dopiero, gdy dostęp z internetu z Home Assistant działa."
         ]
       },
       {
@@ -366,7 +366,7 @@
         "h": "Entra ID → Home Assistant: zmiana",
         "b": [
           "Potrzebujesz Home Assistant połączonego na stronie administracji (<b>Home Assistant › Połączenie</b>), konta administratora Home Assistant z uwierzytelnianiem dwuskładnikowym i przeglądarki, która osiąga Home Assistant pod adresem tego połączenia. Przy dostępie z internetu <code>.env</code> musi zawierać wiersz <code>XOMTRA_HA_URL</code>; bez niego blok się zatrzyma.",
-          "Dopóki logujesz się jeszcze przez Entra ID, kliknij na stronie <b>Użytkownicy</b> przy każdym innym użytkowniku <b>Rozłącz wszędzie</b> i wyloguj się. Potem skopiuj ten blok do terminala na serwerze. Znajdzie instalację, zachowa kopię <code>.env</code>, usunie wartości Entra (logowanie przez Home Assistant jest domyślne) i uruchomi ponownie tylko <code>mcp</code> i <code>admin</code>:",
+          "Dopóki logujesz się jeszcze przez Entra ID, kliknij na stronie <b>Użytkownicy</b> przy każdym innym użytkowniku <b>Rozłącz wszędzie</b> i wyloguj się. Przy dostępie z internetu logowania konektora przez Microsoft zostają zapisane i znów by działały, gdybyś kiedyś wrócił do Entra ID: najpierw ustaw na stronie <b>Użytkownicy</b> <i>brak dostępu</i> każdemu, kto nie powinien wtedy odzyskać konektora. Potem skopiuj ten blok do terminala na serwerze. Znajdzie instalację, zachowa kopię <code>.env</code>, usunie wartości Entra (logowanie przez Home Assistant jest domyślne) i uruchomi ponownie tylko <code>mcp</code> i <code>admin</code>:",
           {"code": "dk_ha"},
           "Otwórz <code>https://&lt;server&gt;/admin/</code> i zaloguj się kontem administratora Home Assistant; jest administratorem xomtry bez linku. Inni użytkownicy Home Assistant mają rolę z wcześniej albo żadną, dopóki nie dasz im jej na stronie <b>Użytkownicy</b>."
         ]
@@ -384,7 +384,7 @@
         "b": [
           "Każdy kierunek cofa drugi: uruchom blok przeciwnego kierunku. Zachowaj rejestrację aplikacji i jej sekret, dopóki nowe logowanie nie działa; blok Entra ponownie zapyta o <b>Value</b> sekretu, którą Entra ID pokazuje tylko raz. Nie przywracaj całego <code>.env.bak-*</code>: po aktualizacji w międzyczasie przywróciłby stare wersje obrazów.",
           {"ul": [
-            "<i>The sign-in expired or was not started here</i>: otwieraj stronę administracji tylko pod adresem, który wypisuje <code>setup-link</code>, tym samym co w adresie przekierowania.",
+            "<i>The sign-in expired or was not started here</i>: logowanie trwało dłużej niż 10 minut albo zaczęło się pod innym adresem niż ten, na który wróciło. Zacznij od nowa pod adresem, który wypisuje <code>setup-link</code>, tym samym co w adresie przekierowania.",
             "<code>AADSTS50011</code>: adres przekierowania w rejestracji aplikacji nie zgadza się dokładnie.",
             "<code>AADSTS50105</code>: twoje konto nie jest dodane do aplikacji w <b>Users and groups</b>.",
             "<i>Entra did not issue a token</i>: sekret jest błędny (Secret ID zamiast Value) albo wygasł.",
