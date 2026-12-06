@@ -162,7 +162,8 @@
           "Strona administracji loguje cię kontem Home Assistant. Jeśli wolisz Microsoft Entra ID (Microsoft 365), zarejestruj aplikację w swoim tenancie: platforma Web z adresem przekierowania <code>https://&lt;server&gt;/admin/auth/callback</code>, uprawnienia <code>openid</code>, <code>profile</code> i <code>email</code> oraz sekret klienta (client secret). Szczegóły są w <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">przewodniku Entra</a>. Przy dostępie lokalnym Entra loguje tylko do strony administracji; Claude Desktop i Claude Code dalej używają tokenów osobistych. Przy dostępie z internetu aplikacja potrzebuje więcej ustawień; postępuj wtedy według kroku Entra w <a href=\"{internet}\">przewodniku dostępu z internetu</a>.",
           "Najpierw wyloguj się ze strony administracji i poproś pozostałych administratorów o to samo; otwarta sesja działa jeszcze do 8 godzin. <code>&lt;server&gt;</code> to adres, pod którym strona administracji działa teraz, tak jak wypisuje go <code>docker compose exec admin xomtra-admin setup-link</code>. Następnie skopiuj ten blok do terminala na serwerze. Sam znajdzie instalację, zapyta o identyfikator tenanta, identyfikator klienta i sekret (sekret nie jest wyświetlany), zachowa kopię <code>.env</code>, uruchomi ponownie tylko dwie usługi, których to dotyczy, i wypisze jednorazowy link. Kto się przez niego zaloguje, zostanie administratorem xomtry.",
           {"code": "dk_entra"},
-          "Tokeny wystawione przed zmianą działają dalej, dopóki ich nie unieważnisz. Wystaw nowe na swoim koncie Entra w <b>Tokeny MCP</b>, wpisz je w klientach, a potem unieważnij tam stare."
+          "Tokeny wystawione przed zmianą działają dalej, dopóki ich nie unieważnisz. Wystaw nowe na swoim koncie Entra w <b>Tokeny MCP</b>, wpisz je w klientach, a potem unieważnij tam stare.",
+          "Powrót do Home Assistant i to, co dzieje się z sesjami, tokenami i administratorami, opisuje przewodnik <a href=\"{sign-in}\">Zmiana logowania</a>."
         ]
       },
       {
@@ -282,7 +283,8 @@
           ]},
           "Najpierw wyloguj się ze strony administracji; otwarta sesja działa jeszcze do 8 godzin. Potem uruchom ten blok na serwerze. Sam znajdzie instalację, zapyta o tenant id, client id i secret (secret nie jest wyświetlany), zachowa kopię <code>.env</code>, zrestartuje tylko dwie dotknięte usługi i wypisze jednorazowy link <code>https://xomtra.example.org/admin/login?bootstrap=…</code> (ważny raz, 24 godziny). Otwórz go na komputerze w <code>ADMIN_CIDR</code>; kto się przez niego zaloguje, zostanie administratorem xomtry.",
           {"code": "dk_entra"},
-          {"note": "Nie dodawaj do <code>.env</code> <code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code>: klucz xomtra generuje sama, a adres wyprowadza z <code>XOMTRA_PUBLIC_HOST</code>. Zostaw wiersz <code>XOMTRA_HA_URL</code>: bez niego nie wrócisz do logowania kontem Home Assistant."}
+          {"note": "Nie dodawaj do <code>.env</code> <code>XOMTRA_JWT_SIGNING_KEY</code> ani <code>XOMTRA_BASE_URL</code>: klucz xomtra generuje sama, a adres wyprowadza z <code>XOMTRA_PUBLIC_HOST</code>. Zostaw wiersz <code>XOMTRA_HA_URL</code>: bez niego nie wrócisz do logowania kontem Home Assistant."},
+          "Powrót do Home Assistant i to, co dzieje się z sesjami, tokenami i administratorami, opisuje przewodnik <a href=\"{sign-in}\">Zmiana logowania</a>."
         ]
       },
       {
@@ -312,6 +314,82 @@
           "Przywróć tryb i uruchom ponownie; pozostałe wartości w <code>.env</code> mogą zostać:",
           {"code": "net_back"},
           "Następnie usuń konektor w claude.ai, przekierowanie portu i, jeśli już ich nie potrzebujesz, rekord DNS oraz token Cloudflare. Claude Desktop i Claude Code znów łączą się tokenami osobistymi. Z Entra ID aplikacja potrzebuje do logowania do administracji także redirect URI adresu lokalnego, patrz przewodnik <a href=\"{docker}\">Docker Compose</a>."
+        ]
+      }
+    ]
+  },
+  "sign-in": {
+    "name": "Zmiana logowania",
+    "title": "Zmiana logowania między Home Assistant a Entra ID",
+    "desc": "Zaawansowane: przełączenie działającej instalacji xomtry w Dockerze z logowania kontem Home Assistant na Microsoft Entra ID i z powrotem, bez utraty danych, oraz co dzieje się przy tym z sesjami, tokenami i administratorami.",
+    "lead": "Tylko dla instalacji w Dockerze, która już działa. Dane, połączenie z Home Assistant, ustawienia i wydane tokeny zostają; zmieniają się cztery wiersze w .env i restartują się dwie usługi. Działa przy dostępie lokalnym i przy dostępie z internetu.",
+    "facts": [["Czas", "około 15 minut"], ["Wymaga", "działającej instalacji w Dockerze; dla Entra ID tenanta, w którym możesz rejestrować aplikacje"], ["Dostęp", "lokalny albo z internetu"]],
+    "steps": [
+      {
+        "h": "Co dzieje się przy zmianie",
+        "b": [
+          "xomtra zmienia tylko sposób sprawdzania <b>nowych</b> logowań. To, co było zalogowane wcześniej, samo się nie kończy:",
+          {"ul": [
+            "<b>Sesje strony administracji</b> z dotychczasowego logowania działają jeszcze do 8 godzin, a po zmianie strona <b>Użytkownicy</b> już tych użytkowników nie pokazuje. Zakończ je przed zmianą.",
+            "<b>Tokeny osobiste</b> działają dalej z rolą użytkownika, który je wydał, także gdy ten nie może się już zalogować. Wymień je, a stare unieważnij na stronie <b>Tokeny MCP</b>.",
+            "<b>Administratorzy:</b> przy Entra ID pierwszy loguje się jednorazowym linkiem; przy Home Assistant jego administratorzy (z uwierzytelnianiem dwuskładnikowym) są zawsze administratorami xomtry.",
+            "<b>Role</b> pozostałych użytkowników zostają zapisane i po powrocie znów obowiązują. Nowi użytkownicy pojawiają się na stronie <b>Użytkownicy</b> po pierwszym logowaniu, bez dostępu, dopóki nie dasz im roli.",
+            "<b>Konektor Claude</b> (dostęp z internetu): jego logowania przestają działać; rozłącz go w claude.ai i połącz ponownie."
+          ]},
+          "Każda zmiana zostawia obok <code>.env</code> jego kopię (<code>.env.bak-&lt;data&gt;</code>). Kopia z okresu z Entra ID zawiera sekret klienta: usuń kopie, gdy tylko nowe logowanie działa."
+        ]
+      },
+      {
+        "h": "Home Assistant → Entra ID: przygotowanie",
+        "b": [
+          "Zarejestruj aplikację w Entra ID według kroku <a href=\"{docker}#step-8\">Logowanie przez Microsoft Entra ID</a> w przewodniku Docker Compose (dostęp lokalny) albo według <a href=\"{internet}#step-5\">kroku Entra</a> w przewodniku dostępu z internetu. Miej pod ręką identyfikator tenanta, identyfikator klienta i <b>Value</b> sekretu.",
+          "Dopóki logujesz się jeszcze przez Home Assistant, otwórz na stronie administracji <b>Użytkownicy</b> i przy każdym innym użytkowniku z dostępem kliknij <b>Rozłącz wszędzie</b>. Potem sam wyloguj się ze strony administracji."
+        ]
+      },
+      {
+        "h": "Home Assistant → Entra ID: zmiana",
+        "b": [
+          "Skopiuj cały blok do terminala na serwerze i naciśnij Enter. Sam znajdzie instalację, zapyta o identyfikator tenanta, identyfikator klienta i sekret (sekret nie jest wyświetlany, a wklejony Secret ID odrzuci), zachowa kopię <code>.env</code>, uruchomi ponownie tylko usługi <code>mcp</code> i <code>admin</code> i wypisze jednorazowy link (ważny raz, przez 24 godziny):",
+          {"code": "dk_entra"},
+          "Otwórz link i zaloguj się kontem Microsoft, które ma zarządzać xomtrą; zostanie administratorem. Przy dostępie z internetu otwórz go z komputera w <code>ADMIN_CIDR</code>. Jeśli blok zamiast linku wypisze <i>xomtra is set up</i>, administrator Entra istnieje już z wcześniejszego okresu z Entra ID: zaloguj się pod <code>https://&lt;server&gt;/admin/</code>.",
+          "Sprawdź, że strona administracji loguje cię przez Microsoft, że <b>Użytkownicy</b> pokazują twoje konto jako <code>xomtra.Admin</code>, a <b>Dziennik audytu</b> pokazuje logowanie z dostawcą <code>entra</code>."
+        ]
+      },
+      {
+        "h": "Home Assistant → Entra ID: tokeny i konektor",
+        "b": [
+          "<b>Dostęp lokalny:</b> na stronie <b>Tokeny MCP</b> wydaj nowe tokeny pod kontem Microsoft, wpisz je do Claude Desktop i Claude Code, a potem unieważnij każdy token użytkownika Home Assistant (kolumna <i>użytkownik</i>). Do tego czasu działają, także dla osób spoza twojego tenanta, a xomtra nie zauważy już, gdy kogoś w Home Assistant dezaktywujesz.",
+          "<b>Dostęp z internetu:</b> rozłącz konektor w claude.ai i połącz ponownie; logowanie prowadzi teraz Microsoft. Kto nie ma roli w xomtrze, połączy się, ale może wywołać tylko <code>whoami</code>, dopóki nie dasz mu roli na stronie <b>Użytkownicy</b>. Zostaw wiersz <code>XOMTRA_HA_URL</code> w <code>.env</code>: powrót go potrzebuje."
+        ]
+      },
+      {
+        "h": "Entra ID → Home Assistant: zmiana",
+        "b": [
+          "Potrzebujesz Home Assistant połączonego na stronie administracji (<b>Home Assistant › Połączenie</b>), konta administratora Home Assistant z uwierzytelnianiem dwuskładnikowym i przeglądarki, która osiąga Home Assistant pod adresem tego połączenia. Przy dostępie z internetu <code>.env</code> musi zawierać wiersz <code>XOMTRA_HA_URL</code>; bez niego blok się zatrzyma.",
+          "Dopóki logujesz się jeszcze przez Entra ID, kliknij na stronie <b>Użytkownicy</b> przy każdym innym użytkowniku <b>Rozłącz wszędzie</b> i wyloguj się. Potem skopiuj ten blok do terminala na serwerze. Znajdzie instalację, zachowa kopię <code>.env</code>, usunie wartości Entra (logowanie przez Home Assistant jest domyślne) i uruchomi ponownie tylko <code>mcp</code> i <code>admin</code>:",
+          {"code": "dk_ha"},
+          "Otwórz <code>https://&lt;server&gt;/admin/</code> i zaloguj się kontem administratora Home Assistant; jest administratorem xomtry bez linku. Inni użytkownicy Home Assistant mają rolę z wcześniej albo żadną, dopóki nie dasz im jej na stronie <b>Użytkownicy</b>."
+        ]
+      },
+      {
+        "h": "Entra ID → Home Assistant: tokeny i porządki",
+        "b": [
+          "<b>Dostęp lokalny:</b> wydaj nowe tokeny pod kontem Home Assistant i na stronie <b>Tokeny MCP</b> unieważnij każdy token konta Microsoft. <b>Użytkownicy</b> nie pokazują już kont Microsoft, więc unieważnienie ich tokenów to jedyny sposób, by zakończyć ich dostęp.",
+          "<b>Dostęp z internetu:</b> rozłącz konektor w claude.ai i połącz ponownie z sieci, w której przeglądarka osiąga Home Assistant (w domu albo przez VPN).",
+          "Gdy logowanie działa, usuń kopie <code>.env.bak-*</code> (zawierają sekret klienta), sekret klienta w Entra ID, a jeśli nie wrócisz, także rejestrację aplikacji."
+        ]
+      },
+      {
+        "h": "Powrót i problemy",
+        "b": [
+          "Każdy kierunek cofa drugi: uruchom blok przeciwnego kierunku. Zachowaj rejestrację aplikacji i jej sekret, dopóki nowe logowanie nie działa; blok Entra ponownie zapyta o <b>Value</b> sekretu, którą Entra ID pokazuje tylko raz. Nie przywracaj całego <code>.env.bak-*</code>: po aktualizacji w międzyczasie przywróciłby stare wersje obrazów.",
+          {"ul": [
+            "<i>The sign-in expired or was not started here</i>: otwieraj stronę administracji tylko pod adresem, który wypisuje <code>setup-link</code>, tym samym co w adresie przekierowania.",
+            "<code>AADSTS50011</code>: adres przekierowania w rejestracji aplikacji nie zgadza się dokładnie.",
+            "<code>AADSTS50105</code>: twoje konto nie jest dodane do aplikacji w <b>Users and groups</b>.",
+            "<i>Entra did not issue a token</i>: sekret jest błędny (Secret ID zamiast Value) albo wygasł.",
+            "Logowanie przez Home Assistant bez uwierzytelniania dwuskładnikowego zostanie odrzucone: włącz je w Home Assistant w <b>Profil → Bezpieczeństwo</b>."
+          ]}
         ]
       }
     ]
