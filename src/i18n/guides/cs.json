@@ -322,7 +322,7 @@
     "name": "Změna přihlášení",
     "title": "Změna přihlášení mezi Home Assistantem a Entra ID",
     "desc": "Pokročilé: převod běžící instalace xomtry v Dockeru z přihlášení účtem Home Assistantu na Microsoft Entra ID a zpět bez ztráty dat a co se přitom stane s relacemi, tokeny a administrátory.",
-    "lead": "Jen pro instalaci v Dockeru, která už běží. Data, připojení k Home Assistantu, nastavení a vydané tokeny zůstanou; změní se čtyři řádky v .env a restartují se dvě služby. Funguje s lokálním přístupem i s přístupem z internetu.",
+    "lead": "Jen pro instalaci v Dockeru, která už běží. Data, připojení k Home Assistantu, nastavení a vydané tokeny zůstanou; změní se několik řádků v .env a restartují se dvě služby. Funguje s lokálním přístupem i s přístupem z internetu.",
     "facts": [["Čas", "asi 15 minut"], ["Potřebujete", "běžící instalaci v Dockeru; pro Entra ID tenant, kde smíte registrovat aplikace"], ["Přístup", "lokální nebo z internetu"]],
     "steps": [
       {
@@ -333,8 +333,8 @@
             "<b>Relace administrace</b> přes dosavadní přihlášení platí ještě až 8 hodin a po změně už stránka <b>Uživatelé</b> tyto uživatele neukazuje. Ukončete je před změnou.",
             "<b>Osobní tokeny</b> fungují dál s rolí uživatele, který je vydal, i když se ten už nemůže přihlásit. Vyměňte je a staré zneplatněte na stránce <b>MCP Tokeny</b>.",
             "<b>Administrátoři:</b> u Entra ID se první přihlásí jednorázovým odkazem; u Home Assistantu jsou jeho administrátoři (s dvoufázovým ověřením) vždy administrátory xomtry.",
-            "<b>Role</b> ostatních uživatelů zůstanou uložené a po návratu zase platí. Noví uživatelé se na stránce <b>Uživatelé</b> objeví po prvním přihlášení, bez přístupu, dokud jim roli nedáte.",
-            "<b>Konektor Claude</b> (přístup z internetu): jeho přihlášení přestanou fungovat; v claude.ai ho odpojte a připojte znovu."
+            "<b>Role</b> ostatních uživatelů zůstanou uložené a po návratu zase platí. Noví uživatelé se na stránce <b>Uživatelé</b> objeví po prvním přihlášení, bez přístupu, dokud jim roli nedáte (u Entra ID ledaže mají v registraci aplikace přiřazenou roli aplikace).",
+            "<b>Konektor Claude</b> (přístup z internetu): jeho přihlášení přestanou fungovat, dokud je nastavené druhé přihlášení, ale zůstanou uložená a po návratu znovu fungují, pokud ještě platí. V claude.ai ho odpojte a připojte znovu."
           ]},
           "Každá změna nechá vedle <code>.env</code> její kopii (<code>.env.bak-&lt;datum&gt;</code>). Kopie pořízená v době, kdy bylo nastavené Entra ID, obsahuje tajný klíč klienta: jakmile nové přihlášení funguje, kopie smažte."
         ]
@@ -343,7 +343,7 @@
         "h": "Home Assistant → Entra ID: příprava",
         "b": [
           "Zaregistrujte aplikaci v Entra ID podle kroku <a href=\"{docker}#step-8\">Přihlášení přes Microsoft Entra ID</a> v návodu Docker Compose (lokální přístup), nebo podle <a href=\"{internet}#step-5\">kroku Entra</a> v návodu pro přístup z internetu. Mějte po ruce ID tenantu, ID klienta a <b>Value</b> tajného klíče.",
-          "Dokud se ještě přihlašujete Home Assistantem, otevřete v administraci stránku <b>Uživatelé</b> a u každého dalšího uživatele s přístupem klikněte na <b>Odpojit všude</b>. Pak se z administrace odhlaste i vy."
+          "Dokud se ještě přihlašujete Home Assistantem, otevřete v administraci stránku <b>Uživatelé</b> a u každého dalšího uživatele s přístupem klikněte na <b>Odpojit všude</b>. Pak se z administrace odhlaste i vy. Při přístupu z internetu klikněte na něj i u sebe, jako poslední (odhlásí vás): ukončí i vaše přihlášení konektoru, které by jinak po návratu znovu fungovalo. Přihlášení měňte, až přístup z internetu s Home Assistantem funguje."
         ]
       },
       {
@@ -366,7 +366,7 @@
         "h": "Entra ID → Home Assistant: převod",
         "b": [
           "Potřebujete Home Assistant připojený v administraci (<b>Home Assistant › Spojení</b>), administrátorský účet Home Assistantu s dvoufázovým ověřením a prohlížeč, který Home Assistant na adrese tohoto spojení dosáhne. Při přístupu z internetu musí <code>.env</code> obsahovat řádek <code>XOMTRA_HA_URL</code>; bez něj se blok zastaví.",
-          "Dokud se ještě přihlašujete přes Entra ID, klikněte na stránce <b>Uživatelé</b> u každého dalšího uživatele na <b>Odpojit všude</b> a odhlaste se. Pak zkopírujte tento blok do terminálu na serveru. Najde instalaci, uloží kopii <code>.env</code>, odebere hodnoty Entra (přihlášení Home Assistantem je výchozí) a restartuje jen <code>mcp</code> a <code>admin</code>:",
+          "Dokud se ještě přihlašujete přes Entra ID, klikněte na stránce <b>Uživatelé</b> u každého dalšího uživatele na <b>Odpojit všude</b> a odhlaste se. Při přístupu z internetu zůstanou přihlášení konektoru přes Microsoft uložená a fungovala by znovu, kdybyste se k Entra ID někdy vrátili: nejdřív na stránce <b>Uživatelé</b> nastavte <i>bez přístupu</i> každému, kdo pak konektor znovu dostat nemá. Pak zkopírujte tento blok do terminálu na serveru. Najde instalaci, uloží kopii <code>.env</code>, odebere hodnoty Entra (přihlášení Home Assistantem je výchozí) a restartuje jen <code>mcp</code> a <code>admin</code>:",
           {"code": "dk_ha"},
           "Otevřete <code>https://&lt;server&gt;/admin/</code> a přihlaste se administrátorským účtem Home Assistantu; je administrátorem xomtry bez odkazu. Ostatní uživatelé Home Assistantu mají roli, kterou měli dřív, nebo žádnou, dokud ji nedáte na stránce <b>Uživatelé</b>."
         ]
@@ -384,7 +384,7 @@
         "b": [
           "Každý směr je návratem toho druhého: spusťte blok opačného směru. Registraci aplikace a její tajný klíč nechte, dokud nové přihlášení nefunguje; blok pro Entra se na <b>Value</b> tajného klíče zeptá znovu a Entra ID ji ukazuje jen jednou. Neobnovujte celou <code>.env.bak-*</code>: po upgradu mezi tím by vrátila staré verze obrazů.",
           {"ul": [
-            "<i>The sign-in expired or was not started here</i>: administraci otevírejte jen na adrese, kterou vypíše <code>setup-link</code>, stejné jako v adrese přesměrování.",
+            "<i>The sign-in expired or was not started here</i>: přihlášení trvalo déle než 10 minut nebo začalo na jiné adrese, než na kterou se vrátilo. Začněte znovu z adresy, kterou vypíše <code>setup-link</code>, stejné jako v adrese přesměrování.",
             "<code>AADSTS50011</code>: adresa přesměrování v registraci aplikace přesně nesouhlasí.",
             "<code>AADSTS50105</code>: váš účet není v aplikaci přidaný v <b>Users and groups</b>.",
             "<i>Entra did not issue a token</i>: tajný klíč je špatný (Secret ID místo Value) nebo vypršel.",

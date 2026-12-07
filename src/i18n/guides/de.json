@@ -322,7 +322,7 @@
     "name": "Anmeldung umstellen",
     "title": "Anmeldung zwischen Home Assistant und Entra ID umstellen",
     "desc": "Fortgeschritten: eine laufende Docker-Installation von xomtra von der Home-Assistant-Anmeldung auf Microsoft Entra ID umstellen oder zurück, ohne Datenverlust, und was dabei mit Sitzungen, Tokens und Administratoren geschieht.",
-    "lead": "Nur für eine Docker-Installation, die bereits läuft. Daten, die Verbindung zu Home Assistant, die Einstellungen und die ausgestellten Tokens bleiben; vier Zeilen in der .env ändern sich und zwei Dienste starten neu. Das funktioniert beim lokalen Zugriff und beim Zugriff aus dem Internet.",
+    "lead": "Nur für eine Docker-Installation, die bereits läuft. Daten, die Verbindung zu Home Assistant, die Einstellungen und die ausgestellten Tokens bleiben; einige Zeilen in der .env ändern sich und zwei Dienste starten neu. Das funktioniert beim lokalen Zugriff und beim Zugriff aus dem Internet.",
     "facts": [["Zeit", "etwa 15 Minuten"], ["Voraussetzungen", "eine laufende Docker-Installation; für Entra ID ein Tenant, in dem Sie Apps registrieren dürfen"], ["Zugriff", "lokal oder aus dem Internet"]],
     "steps": [
       {
@@ -333,8 +333,8 @@
             "<b>Sitzungen der Admin-Seite</b> über die bisherige Anmeldung gelten noch bis zu 8 Stunden, und nach der Umstellung zeigt die Seite <b>Benutzer</b> diese Benutzer nicht mehr. Beenden Sie sie vor der Umstellung.",
             "<b>Persönliche Tokens</b> funktionieren weiter mit der Rolle des Benutzers, der sie ausgestellt hat, auch wenn er sich nicht mehr anmelden kann. Ersetzen Sie sie und widerrufen Sie die alten auf <b>MCP-Tokens</b>.",
             "<b>Administratoren:</b> Mit Entra ID meldet sich der erste über einen Einmal-Link an; mit Home Assistant sind dessen Administratoren (mit Zwei-Faktor-Authentifizierung) immer Administratoren von xomtra.",
-            "<b>Rollen</b> der übrigen Benutzer bleiben gespeichert und gelten nach dem Zurückstellen wieder. Neue Benutzer erscheinen nach ihrer ersten Anmeldung auf <b>Benutzer</b>, ohne Zugriff, bis Sie ihnen eine Rolle geben.",
-            "<b>Claude-Connector</b> (Zugriff aus dem Internet): Seine Anmeldungen funktionieren nicht mehr; trennen Sie ihn in claude.ai und verbinden Sie ihn neu."
+            "<b>Rollen</b> der übrigen Benutzer bleiben gespeichert und gelten nach dem Zurückstellen wieder. Neue Benutzer erscheinen nach ihrer ersten Anmeldung auf <b>Benutzer</b>, ohne Zugriff, bis Sie ihnen eine Rolle geben (bei Entra ID, außer ihnen ist in der App-Registrierung eine App-Rolle zugewiesen).",
+            "<b>Claude-Connector</b> (Zugriff aus dem Internet): Seine Anmeldungen funktionieren nicht, solange die andere Anmeldung eingestellt ist, bleiben aber gespeichert und funktionieren nach dem Zurückstellen wieder, solange sie noch gültig sind. Trennen Sie ihn in claude.ai und verbinden Sie ihn neu."
           ]},
           "Jede Umstellung legt neben der <code>.env</code> eine Kopie an (<code>.env.bak-&lt;Datum&gt;</code>). Eine Kopie aus der Zeit mit Entra ID enthält das Client-Geheimnis: Löschen Sie die Kopien, sobald die neue Anmeldung funktioniert."
         ]
@@ -343,7 +343,7 @@
         "h": "Home Assistant → Entra ID: vorbereiten",
         "b": [
           "Registrieren Sie die Anwendung in Entra ID wie im Schritt <a href=\"{docker}#step-8\">Mit Microsoft Entra ID anmelden</a> der Docker-Anleitung (lokaler Zugriff) oder wie im <a href=\"{internet}#step-5\">Entra-Schritt</a> der Anleitung für den Zugriff aus dem Internet. Halten Sie die Tenant-ID, die Client-ID und die <b>Value</b> des Geheimnisses bereit.",
-          "Solange Sie sich noch mit Home Assistant anmelden, öffnen Sie auf der Admin-Seite <b>Benutzer</b> und klicken Sie bei jedem anderen Benutzer mit Zugriff auf <b>Überall trennen</b>. Melden Sie sich dann selbst von der Admin-Seite ab."
+          "Solange Sie sich noch mit Home Assistant anmelden, öffnen Sie auf der Admin-Seite <b>Benutzer</b> und klicken Sie bei jedem anderen Benutzer mit Zugriff auf <b>Überall trennen</b>. Melden Sie sich dann selbst von der Admin-Seite ab. Beim Zugriff aus dem Internet klicken Sie es auch bei sich selbst, als Letztes (es meldet Sie ab): Es beendet auch Ihre Connector-Anmeldung, die sonst nach dem Zurückstellen wieder funktionieren würde. Stellen Sie die Anmeldung erst um, wenn der Zugriff aus dem Internet mit Home Assistant funktioniert."
         ]
       },
       {
@@ -366,7 +366,7 @@
         "h": "Entra ID → Home Assistant: umstellen",
         "b": [
           "Sie brauchen Home Assistant auf der Admin-Seite verbunden (<b>Home Assistant › Verbindung</b>), ein Home-Assistant-Administratorkonto mit Zwei-Faktor-Authentifizierung und einen Browser, der Home Assistant unter der Adresse dieser Verbindung erreicht. Beim Zugriff aus dem Internet muss die <code>.env</code> die Zeile <code>XOMTRA_HA_URL</code> enthalten; ohne sie bricht der Block ab.",
-          "Solange Sie sich noch mit Entra ID anmelden, klicken Sie auf <b>Benutzer</b> bei jedem anderen Benutzer auf <b>Überall trennen</b> und melden sich ab. Kopieren Sie dann diesen Block in ein Terminal auf dem Server. Er findet die Installation, legt eine Kopie der <code>.env</code> an, entfernt die Entra-Werte (die Home-Assistant-Anmeldung ist der Standard) und startet nur <code>mcp</code> und <code>admin</code> neu:",
+          "Solange Sie sich noch mit Entra ID anmelden, klicken Sie auf <b>Benutzer</b> bei jedem anderen Benutzer auf <b>Überall trennen</b> und melden sich ab. Beim Zugriff aus dem Internet bleiben Microsoft-Anmeldungen des Connectors gespeichert und würden wieder funktionieren, falls Sie je zu Entra ID zurückkehren: Setzen Sie zuerst auf <b>Benutzer</b> <i>kein Zugriff</i> für alle, die den Connector dann nicht zurückbekommen sollen. Kopieren Sie dann diesen Block in ein Terminal auf dem Server. Er findet die Installation, legt eine Kopie der <code>.env</code> an, entfernt die Entra-Werte (die Home-Assistant-Anmeldung ist der Standard) und startet nur <code>mcp</code> und <code>admin</code> neu:",
           {"code": "dk_ha"},
           "Öffnen Sie <code>https://&lt;server&gt;/admin/</code> und melden Sie sich mit dem Home-Assistant-Administratorkonto an; es ist ohne Link Administrator von xomtra. Andere Home-Assistant-Benutzer haben die Rolle von früher oder keine, bis Sie ihnen auf <b>Benutzer</b> eine geben."
         ]
@@ -384,7 +384,7 @@
         "b": [
           "Jede Richtung macht die andere rückgängig: Führen Sie den Block der anderen Richtung aus. Behalten Sie die App-Registrierung und ihr Geheimnis, bis die neue Anmeldung funktioniert; der Entra-Block fragt erneut nach der <b>Value</b> des Geheimnisses, die Entra ID nur einmal zeigt. Stellen Sie keine ganze <code>.env.bak-*</code> wieder her: Nach einem Upgrade dazwischen brächte sie alte Image-Versionen zurück.",
           {"ul": [
-            "<i>The sign-in expired or was not started here</i>: Öffnen Sie die Admin-Seite nur unter der Adresse, die <code>setup-link</code> ausgibt, derselben wie in der Redirect-URI.",
+            "<i>The sign-in expired or was not started here</i>: Die Anmeldung dauerte länger als 10 Minuten oder begann unter einer anderen Adresse als der, zu der sie zurückkehrte. Beginnen Sie neu unter der Adresse, die <code>setup-link</code> ausgibt, derselben wie in der Redirect-URI.",
             "<code>AADSTS50011</code>: Die Redirect-URI in der App-Registrierung stimmt nicht genau überein.",
             "<code>AADSTS50105</code>: Ihr Konto ist der App unter <b>Users and groups</b> nicht hinzugefügt.",
             "<i>Entra did not issue a token</i>: Das Geheimnis ist falsch (Secret ID statt Value) oder abgelaufen.",

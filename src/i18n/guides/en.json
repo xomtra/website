@@ -322,7 +322,7 @@
     "name": "Switch the sign-in",
     "title": "Switch the sign-in between Home Assistant and Entra ID",
     "desc": "Advanced: move a running Docker installation of xomtra from the Home Assistant sign-in to Microsoft Entra ID or back, without losing data, and what happens to sessions, tokens and admins.",
-    "lead": "Only for a Docker installation that already runs. The data, the Home Assistant connection, the settings and the issued tokens stay; four lines in .env change and two services restart. It works with local access and with access from the internet.",
+    "lead": "Only for a Docker installation that already runs. The data, the Home Assistant connection, the settings and the issued tokens stay; a few lines in .env change and two services restart. It works with local access and with access from the internet.",
     "facts": [["Time", "about 15 minutes"], ["Needs", "a running Docker installation; for Entra ID a tenant where you may register apps"], ["Access", "local or from the internet"]],
     "steps": [
       {
@@ -333,8 +333,8 @@
             "<b>Admin page sessions</b> of the previous sign-in keep working for up to 8 hours, and after the switch the page <b>Users</b> no longer lists those users. End them before the switch.",
             "<b>Personal tokens</b> keep working with the role of the user who issued them, also when that user can no longer sign in. Replace them and revoke the old ones on <b>MCP tokens</b>.",
             "<b>Administrators:</b> with Entra ID the first one signs in through a one-time link; with Home Assistant its administrators (with two-factor authentication) are always administrators of xomtra.",
-            "<b>Roles</b> of the other users stay stored and count again when you switch back. New users appear on <b>Users</b> after their first sign-in, without access until you give them a role.",
-            "<b>Claude connector</b> (access from the internet): its sign-ins stop working; disconnect it in claude.ai and connect it again."
+            "<b>Roles</b> of the other users stay stored and count again when you switch back. New users appear on <b>Users</b> after their first sign-in, without access until you give them a role (with Entra ID unless an app role is assigned to them in the app registration).",
+            "<b>Claude connector</b> (access from the internet): its sign-ins stop working while the other sign-in is set, but stay stored and work again if you switch back while they are still valid. Disconnect it in claude.ai and connect it again."
           ]},
           "Each switch keeps a copy of <code>.env</code> (<code>.env.bak-&lt;date&gt;</code>) next to it. A copy made while Entra ID was set holds the client secret: delete the copies once the new sign-in works."
         ]
@@ -343,7 +343,7 @@
         "h": "Home Assistant → Entra ID: prepare",
         "b": [
           "Register the application in Entra ID as in the step <a href=\"{docker}#step-8\">Sign in with Microsoft Entra ID</a> of the Docker guide (local access) or in the <a href=\"{internet}#step-5\">Entra step</a> of the internet guide (access from the internet). Keep the tenant id, the client id and the secret <b>Value</b> at hand.",
-          "While you still sign in with Home Assistant, open <b>Users</b> on the admin page and click <b>Disconnect everywhere</b> for every other user with access. Then sign out of the admin page yourself."
+          "While you still sign in with Home Assistant, open <b>Users</b> on the admin page and click <b>Disconnect everywhere</b> for every other user with access. Then sign out of the admin page yourself. With access from the internet click it for yourself too, as the last one (it signs you out): it also ends your connector sign-in, which would otherwise work again after a switch back. Switch the sign-in only once access from the internet works with Home Assistant."
         ]
       },
       {
@@ -366,7 +366,7 @@
         "h": "Entra ID → Home Assistant: switch",
         "b": [
           "You need Home Assistant connected on the admin page (<b>Home Assistant › Connection</b>), a Home Assistant administrator account with two-factor authentication and a browser that reaches Home Assistant at the address of that connection. With access from the internet <code>.env</code> must hold the line <code>XOMTRA_HA_URL</code>; the block stops without it.",
-          "While you still sign in with Entra ID, click <b>Disconnect everywhere</b> on <b>Users</b> for every other user, then sign out. Then copy this block into a terminal on the server. It finds the installation, keeps a copy of <code>.env</code>, removes the Entra values (the Home Assistant sign-in is the default) and restarts only <code>mcp</code> and <code>admin</code>:",
+          "While you still sign in with Entra ID, click <b>Disconnect everywhere</b> on <b>Users</b> for every other user, then sign out. With access from the internet, Microsoft sign-ins of the connector stay stored and would work again if you ever switch back to Entra ID: first set <i>no access</i> on <b>Users</b> for anyone who should not get the connector back then. Then copy this block into a terminal on the server. It finds the installation, keeps a copy of <code>.env</code>, removes the Entra values (the Home Assistant sign-in is the default) and restarts only <code>mcp</code> and <code>admin</code>:",
           {"code": "dk_ha"},
           "Open <code>https://&lt;server&gt;/admin/</code> and sign in with the Home Assistant administrator account; it is an administrator of xomtra without a link. Other Home Assistant users have the role they had before, or none until you give one on <b>Users</b>."
         ]
@@ -384,7 +384,7 @@
         "b": [
           "Each direction undoes the other: run the block of the other direction. Keep the app registration and its secret until the new sign-in works; the Entra block asks for the secret <b>Value</b> again, which Entra ID shows only once. Do not restore a whole <code>.env.bak-*</code>: after an upgrade in between it would bring back old image versions.",
           {"ul": [
-            "<i>The sign-in expired or was not started here</i>: open the admin page only at the address that <code>setup-link</code> prints, the same as in the redirect URI.",
+            "<i>The sign-in expired or was not started here</i>: the sign-in took longer than 10 minutes or started at another address than the one it returned to. Start again from the address that <code>setup-link</code> prints, the same as in the redirect URI.",
             "<code>AADSTS50011</code>: the redirect URI in the app registration does not match exactly.",
             "<code>AADSTS50105</code>: your account is not added to the app under <b>Users and groups</b>.",
             "<i>Entra did not issue a token</i>: the secret is wrong (the Secret ID instead of the Value) or expired.",

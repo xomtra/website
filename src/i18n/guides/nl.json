@@ -322,7 +322,7 @@
     "name": "Aanmelding wisselen",
     "title": "Aanmelding wisselen tussen Home Assistant en Entra ID",
     "desc": "Gevorderd: zet een draaiende Docker-installatie van xomtra om van aanmelden met Home Assistant naar Microsoft Entra ID of terug, zonder gegevensverlies, en wat er daarbij met sessies, tokens en beheerders gebeurt.",
-    "lead": "Alleen voor een Docker-installatie die al draait. De gegevens, de verbinding met Home Assistant, de instellingen en de uitgegeven tokens blijven; vier regels in .env veranderen en twee services herstarten. Het werkt bij lokale toegang en bij toegang vanaf internet.",
+    "lead": "Alleen voor een Docker-installatie die al draait. De gegevens, de verbinding met Home Assistant, de instellingen en de uitgegeven tokens blijven; een paar regels in .env veranderen en twee services herstarten. Het werkt bij lokale toegang en bij toegang vanaf internet.",
     "facts": [["Tijd", "ongeveer 15 minuten"], ["Nodig", "een draaiende Docker-installatie; voor Entra ID een tenant waarin je apps mag registreren"], ["Toegang", "lokaal of vanaf internet"]],
     "steps": [
       {
@@ -333,8 +333,8 @@
             "<b>Sessies van de beheerpagina</b> via de vorige aanmelding blijven nog tot 8 uur werken, en na het wisselen toont de pagina <b>Gebruikers</b> die gebruikers niet meer. Beëindig ze vóór het wisselen.",
             "<b>Persoonlijke tokens</b> blijven werken met de rol van de gebruiker die ze uitgaf, ook als die zich niet meer kan aanmelden. Vervang ze en trek de oude in op <b>MCP-tokens</b>.",
             "<b>Beheerders:</b> met Entra ID meldt de eerste zich aan via een eenmalige link; met Home Assistant zijn de beheerders daarvan (met tweestapsverificatie) altijd beheerders van xomtra.",
-            "<b>Rollen</b> van de andere gebruikers blijven bewaard en gelden weer na het terugwisselen. Nieuwe gebruikers verschijnen op <b>Gebruikers</b> na hun eerste aanmelding, zonder toegang tot je ze een rol geeft.",
-            "<b>Claude-connector</b> (toegang vanaf internet): de aanmeldingen ervan werken niet meer; ontkoppel hem in claude.ai en verbind hem opnieuw."
+            "<b>Rollen</b> van de andere gebruikers blijven bewaard en gelden weer na het terugwisselen. Nieuwe gebruikers verschijnen op <b>Gebruikers</b> na hun eerste aanmelding, zonder toegang tot je ze een rol geeft (bij Entra ID tenzij ze in de app-registratie een app-rol hebben).",
+            "<b>Claude-connector</b> (toegang vanaf internet): de aanmeldingen ervan werken niet zolang de andere aanmelding is ingesteld, maar blijven bewaard en werken weer na terugwisselen als ze nog geldig zijn. Ontkoppel hem in claude.ai en verbind hem opnieuw."
           ]},
           "Elke wissel bewaart naast <code>.env</code> een kopie (<code>.env.bak-&lt;datum&gt;</code>). Een kopie uit de tijd met Entra ID bevat het clientgeheim: verwijder de kopieën zodra de nieuwe aanmelding werkt."
         ]
@@ -343,7 +343,7 @@
         "h": "Home Assistant → Entra ID: voorbereiden",
         "b": [
           "Registreer de toepassing in Entra ID zoals in de stap <a href=\"{docker}#step-8\">Aanmelden met Microsoft Entra ID</a> van de Docker-handleiding (lokale toegang) of zoals in de <a href=\"{internet}#step-5\">Entra-stap</a> van de handleiding voor toegang vanaf internet. Houd de tenant-ID, de client-ID en de <b>Value</b> van het geheim bij de hand.",
-          "Zolang je je nog met Home Assistant aanmeldt, open je op de beheerpagina <b>Gebruikers</b> en klik je bij elke andere gebruiker met toegang op <b>Overal ontkoppelen</b>. Meld je daarna zelf af op de beheerpagina."
+          "Zolang je je nog met Home Assistant aanmeldt, open je op de beheerpagina <b>Gebruikers</b> en klik je bij elke andere gebruiker met toegang op <b>Overal ontkoppelen</b>. Meld je daarna zelf af op de beheerpagina. Bij toegang vanaf internet klik je het ook bij jezelf, als laatste (het meldt je af): het beëindigt ook je connector-aanmelding, die anders na terugwisselen weer zou werken. Wissel de aanmelding pas als toegang vanaf internet met Home Assistant werkt."
         ]
       },
       {
@@ -366,7 +366,7 @@
         "h": "Entra ID → Home Assistant: wisselen",
         "b": [
           "Je hebt nodig: Home Assistant verbonden op de beheerpagina (<b>Home Assistant › Verbinding</b>), een beheerdersaccount van Home Assistant met tweestapsverificatie en een browser die Home Assistant bereikt op het adres van die verbinding. Bij toegang vanaf internet moet <code>.env</code> de regel <code>XOMTRA_HA_URL</code> bevatten; zonder die regel stopt het blok.",
-          "Zolang je je nog met Entra ID aanmeldt, klik je op <b>Gebruikers</b> bij elke andere gebruiker op <b>Overal ontkoppelen</b> en meld je je af. Kopieer daarna dit blok naar een terminal op de server. Het vindt de installatie, bewaart een kopie van <code>.env</code>, verwijdert de Entra-waarden (aanmelden met Home Assistant is de standaard) en herstart alleen <code>mcp</code> en <code>admin</code>:",
+          "Zolang je je nog met Entra ID aanmeldt, klik je op <b>Gebruikers</b> bij elke andere gebruiker op <b>Overal ontkoppelen</b> en meld je je af. Bij toegang vanaf internet blijven Microsoft-aanmeldingen van de connector bewaard en zouden ze weer werken als je ooit terugwisselt naar Entra ID: zet eerst op <b>Gebruikers</b> <i>geen toegang</i> voor iedereen die de connector dan niet terug mag krijgen. Kopieer daarna dit blok naar een terminal op de server. Het vindt de installatie, bewaart een kopie van <code>.env</code>, verwijdert de Entra-waarden (aanmelden met Home Assistant is de standaard) en herstart alleen <code>mcp</code> en <code>admin</code>:",
           {"code": "dk_ha"},
           "Open <code>https://&lt;server&gt;/admin/</code> en meld je aan met het beheerdersaccount van Home Assistant; dat is zonder link beheerder van xomtra. Andere Home Assistant-gebruikers hebben de rol van vroeger, of geen tot je er op <b>Gebruikers</b> een geeft."
         ]
@@ -384,7 +384,7 @@
         "b": [
           "Elke richting maakt de andere ongedaan: voer het blok van de andere richting uit. Bewaar de app-registratie en het geheim tot de nieuwe aanmelding werkt; het Entra-blok vraagt opnieuw om de <b>Value</b> van het geheim, die Entra ID maar één keer toont. Zet geen hele <code>.env.bak-*</code> terug: na een upgrade in de tussentijd zou die oude imageversies terugbrengen.",
           {"ul": [
-            "<i>The sign-in expired or was not started here</i>: open de beheerpagina alleen op het adres dat <code>setup-link</code> toont, hetzelfde als in de omleidings-URI.",
+            "<i>The sign-in expired or was not started here</i>: de aanmelding duurde langer dan 10 minuten of begon op een ander adres dan waarop ze terugkwam. Begin opnieuw vanaf het adres dat <code>setup-link</code> toont, hetzelfde als in de omleidings-URI.",
             "<code>AADSTS50011</code>: de omleidings-URI in de app-registratie komt niet exact overeen.",
             "<code>AADSTS50105</code>: je account is niet aan de app toegevoegd onder <b>Users and groups</b>.",
             "<i>Entra did not issue a token</i>: het geheim is verkeerd (Secret ID in plaats van Value) of verlopen.",
