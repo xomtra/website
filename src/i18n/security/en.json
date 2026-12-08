@@ -135,7 +135,7 @@
       "id": "data",
       "h": "Your data and your AI",
       "b": [
-        "The history stays on the machine where xomtra runs. xomtra itself passes no data to any external system. The only exception is optional and off by default: the Open-Meteo weather archive, which then receives just your approximate location (about 1 km).",
+        "The history stays on the machine where xomtra runs. xomtra itself passes no data to any external system. The only exception is optional and off by default: the Open-Meteo weather archive, which then receives just your approximate location (about 1 km). The news from xomtra.com are described <a href=\"#news\">below</a>; they carry no data of your home.",
         "When an AI client requests data needed for an answer, the data are sent to the AI provider under your own account and according to its terms of use. The scope of data that can be fetched is set by the roles and labels configured in xomtra.",
         "<b>Bound to one Home Assistant.</b> xomtra binds its data to one specific Home Assistant instance. If the connected Home Assistant instance changes, for example after a reinstallation, xomtra does not start writing new data automatically. An administrator must decide on the <b>HA instance</b> page whether to:",
         {
@@ -157,6 +157,22 @@
         {
           "note": "The guardrails define the expected behaviour of the model. They are not, however, a separate security layer."
         }
+      ]
+    },
+    {
+      "id": "news",
+      "h": "News from xomtra.com and the anonymous count",
+      "b": [
+        "Once a day, at a random time, the admin GUI downloads one signed file of news from <code>news.xomtra.com</code>: security notices, new versions and important changes. It shows them on the <b>Overview</b> page, together with the exact request it sends. Nothing is written to Home Assistant and nothing goes to your AI.",
+        {
+          "ul": [
+            "<b>What is sent:</b> only the version and the edition (add-on or Docker). No installation ID, no cookie, nothing from Home Assistant. At most 4 requests a day, including retries and <b>Check now</b>.",
+            "<b>Anonymous daily count:</b> one request a day carries a mark, so that we know how many installations are active per version. The server records only the version and the edition, never the IP address, the country or other headers, and has no logs. The daily totals are kept; single records are deleted after at most 3 months.",
+            "<b>Signed:</b> a file is used only when its signature by a key built into xomtra is valid. A takeover of the website, GitHub or Cloudflare is not enough to send you a fake notice. News are shown as text without images, so they cannot track you either.",
+            "<b>You decide:</b> both are on by default and can be turned off, the whole channel or only the count, in the add-on options, in <code>.env</code> or on the <b>Overview</b> page. Without internet nothing breaks."
+          ]
+        },
+        "Details: <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/news.md\">the guide to news</a>."
       ]
     }
   ],

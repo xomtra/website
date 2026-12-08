@@ -135,7 +135,7 @@
       "id": "data",
       "h": "Vaše data a vaše AI",
       "b": [
-        "Historie zůstává na stroji, na kterém xomtra běží. xomtra sama data žádnému externímu systému nepředává. Jedinou výjimkou je volitelný a ve výchozím stavu vypnutý archiv počasí Open-Meteo, který pak dostane jen vaši přibližnou polohu (asi 1 km).",
+        "Historie zůstává na stroji, na kterém xomtra běží. xomtra sama data žádnému externímu systému nepředává. Jedinou výjimkou je volitelný a ve výchozím stavu vypnutý archiv počasí Open-Meteo, který pak dostane jen vaši přibližnou polohu (asi 1 km). Novinky z xomtra.com popisujeme <a href=\"#news\">níže</a>; nenesou žádná data z vaší domácnosti.",
         "Pokud si AI klient vyžádá data potřebná k odpovědi, jsou odeslána poskytovateli AI pod vaším vlastním účtem a podle jeho podmínek použití. Rozsah dat, která lze získat, určují role a štítky nastavené v xomtře.",
         "<b>Vazba na konkrétní Home Assistant.</b> xomtra váže svá data ke konkrétní instanci Home Assistantu. Pokud se připojená instance Home Assistantu změní, například po přeinstalaci, xomtra nová data nezačne zapisovat automaticky. Administrátor musí na stránce <b>Instance HA</b> rozhodnout, zda:",
         {
@@ -157,6 +157,22 @@
         {
           "note": "Mantinely určují očekávané chování modelu. Nepředstavují však samostatnou bezpečnostní vrstvu."
         }
+      ]
+    },
+    {
+      "id": "news",
+      "h": "Novinky z xomtra.com a anonymní počítání",
+      "b": [
+        "Jednou denně v náhodný čas si admin stáhne z <code>news.xomtra.com</code> jeden podepsaný soubor novinek: bezpečnostní oznámení, nové verze a důležité změny. Ukáže je na stránce <b>Přehled</b> spolu s přesným požadavkem, který posílá. Do Home Assistantu se nic nezapisuje a k vaší AI se nic nedostane.",
+        {
+          "ul": [
+            "<b>Co se posílá:</b> jen verze a edice (doplněk, nebo Docker). Žádné ID instalace, žádná cookie, nic z Home Assistantu. Nejvýš 4 požadavky denně včetně opakování a tlačítka <b>Zkontrolovat teď</b>.",
+            "<b>Anonymní denní počítání:</b> jeden požadavek denně nese značku, abychom věděli, kolik instalací kterých verzí běží. Server zaznamená jen verzi a edici, nikdy IP adresu, zemi ani jiné hlavičky, a nemá logy. Denní součty uchováváme, jednotlivé záznamy se mažou nejpozději po 3 měsících.",
+            "<b>Podepsané:</b> soubor se použije, jen když platí jeho podpis klíčem zabudovaným v xomtře. Ovládnutí webu, GitHubu ani Cloudflaru nestačí k tomu, aby vám někdo poslal falešné oznámení. Novinky se zobrazují jako text bez obrázků, takže vás nemohou ani sledovat.",
+            "<b>Rozhodujete vy:</b> obojí je ve výchozím stavu zapnuté a jde vypnout, celý kanál nebo jen počítání, ve volbách doplňku, v <code>.env</code> nebo na stránce <b>Přehled</b>. Bez internetu se nic nerozbije."
+          ]
+        },
+        "Podrobnosti: <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/news.md\">návod k novinkám</a> (anglicky)."
       ]
     }
   ],
