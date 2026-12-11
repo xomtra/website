@@ -203,26 +203,26 @@
   },
   "internet": {
     "name": "Přístup z internetu",
-    "title": "Claude na webu: xomtra z internetu",
-    "desc": "Pokročilé a volitelné: zpřístupnění instalace xomtry v Dockeru pro Claude na webu a v mobilu, s vlastní doménou, certifikátem Let's Encrypt, IP rozsahy Claude a přihlášením účtem Home Assistantu nebo přes Microsoft Entra ID.",
-    "lead": "Jen pokud chcete Claude na webu a v mobilu, i mimo domov. Většina domácností to nepotřebuje: pro Claude Desktop a Claude Code stačí návod Docker Compose s lokálním přístupem. Toto nastavení lokální přístup na téže instalaci nahrazuje; oba neběží vedle sebe.",
-    "facts": [["Čas", "asi 30 minut"], ["Potřebujete", "vlastní doménu v Cloudflare, port 443"], ["Přístup", "claude.ai, přihlášení přes Home Assistant nebo Entra ID"]],
+    "title": "Claude a Grok na webu: xomtra z internetu",
+    "desc": "Pokročilé a volitelné: zpřístupnění instalace xomtry v Dockeru pro Claude, Grok a další AI platformy na webu a v mobilu, s vlastní doménou, certifikátem Let's Encrypt a přihlášením účtem Home Assistantu nebo přes Microsoft Entra ID.",
+    "lead": "Jen pokud chcete Claude, Grok nebo jinou AI platformu na webu a v mobilu, i mimo domov. Většina domácností to nepotřebuje: pro Claude Desktop a Claude Code stačí návod Docker Compose s lokálním přístupem. Toto nastavení lokální přístup na téže instalaci nahrazuje; oba neběží vedle sebe.",
+    "facts": [["Čas", "asi 30 minut"], ["Potřebujete", "vlastní doménu v Cloudflare, port 443"], ["Přístup", "claude.ai, grok.com a další, přihlášení přes Home Assistant nebo Entra ID"]],
     "steps": [
       {
         "h": "Než začnete",
         "b": [
           {"ul": [
-            "<b>Vždy jen jeden režim přístupu.</b> xomtra běží buď s lokálním přístupem (osobní tokeny, jen LAN), nebo s přístupem z internetu (claude.ai, přihlášení OAuth). MCP server ověřuje volající jedním způsobem a Caddy má jednu konfiguraci, takže osobní tokeny z internetu nikdy neprojdou.",
-            "<b>Osobní tokeny přestanou fungovat.</b> Claude Desktop s rozšířením a Claude Code ztratí spojení; v Claude Desktop pak použijte konektor z claude.ai. Vystavené tokeny zůstanou uložené a po návratu zase fungují.",
+            "<b>Vždy jen jeden režim přístupu.</b> xomtra běží buď s lokálním přístupem (jen LAN), nebo s přístupem z internetu (<code>XOMTRA_PUBLIC_REACH=direct</code>). S přihlášením účtem Home Assistantu může konektor přidat jakákoli platforma s OAuth a každý uvidí data až poté, co ho potvrdíte párovacím kódem. S Entra ID se k xomtře zatím dostanou jen servery Claude.",
+            "<b>Osobní tokeny:</b> s přihlášením účtem Home Assistantu fungují dál, i z internetu: v Claude Desktop a Claude Code zadejte <code>https://xomtra.example.org/mcp</code>. S Entra ID přestanou fungovat; použijte konektor z claude.ai. Vystavené tokeny zůstanou uložené a po návratu zase fungují.",
             "<b>Přepíná se v <code>.env</code></b>, ne v administraci, a pak <code>docker compose up -d --force-recreate</code>. Data, nastavení i připojení k Home Assistantu zůstanou."
           ]},
           "Potřebujete:",
           {"ul": [
             "Funkční instalace podle návodu <a href=\"{docker}\">Docker Compose</a> s připojeným Home Assistantem. Začněte lokálně, ověřte, že funguje, a pak přepněte.",
-            "<b>Vlastní doména s DNS v Cloudflare</b> (stačí bezplatný tarif) a záznam A, např. <code>xomtra.example.org</code>, na veřejnou IPv4 adresu vaší domácnosti, <b>DNS only</b> (šedý mráček). Dynamická adresa potřebuje DDNS; CGNAT nefunguje.",
+            "<b>Vlastní doména s DNS v Cloudflare</b> (stačí bezplatný tarif) a záznam A, např. <code>xomtra.example.org</code>, na veřejnou IPv4 adresu vaší domácnosti, <b>DNS only</b> (šedý mráček). Dynamickou adresu v záznamu udržuje aktuální router nebo služba <code>ddns</code> instalace (viz <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/claude-connector.md#dynamic-ip-ddns\">dynamická IP</a>); CGNAT nefunguje.",
             "<b>Přesměrování portu</b> na routeru: TCP 443 z internetu na tento server. Port 80 zůstane zavřený.",
             "<b>Dvoufázové ověření</b> u uživatelů Home Assistantu, kteří budou Claude připojovat. Pokud se místo toho přihlašujete přes Microsoft Entra ID (volitelný krok níže), rozhoduje váš tenant, např. podmíněným přístupem (Conditional Access).",
-            "Tarif Claude s <b>vlastními konektory</b>."
+            "Tarif vaší AI platformy s <b>vlastními konektory</b> (vzdálený MCP s OAuth)."
           ]}
         ]
       },
@@ -241,8 +241,8 @@
           "Token je tajemství: kdo ho má, může měnit DNS vaší domény. Nevkládejte ho do chatu, issue ani na snímek obrazovky; patří jen do <code>.env</code>, který může číst jen vlastník (<code>chmod 600</code>, nastavuje ho už instalace). Tento blok se na token zeptá bez zobrazení (nezůstane v historii shellu), ověří ho v Cloudflare (token, který nevidí žádnou zónu nebo jich vidí víc, odmítne), zapíše do <code>.env</code> (starší hodnotu nahradí) a restartuje jen Caddy (v lokálním režimu token ignoruje):",
           {"code": "net_token"},
           {"note": "Kontrola ukáže jen, že je token aktivní a kolik zón vidí. Jestli smí upravovat DNS, se ukáže až u prvního certifikátu (<code>certificate obtained</code> v logu Caddy)."},
-          "<code>CLAUDE_IP_RANGES</code> jsou adresy, ze kterých se k xomtře připojují servery Anthropicu, když používáte Claude na webu nebo v mobilu. Caddy z nich pustí registraci konektoru, tokeny a volání MCP, všem ostatním odpoví <code>403</code>. Anthropic je zveřejňuje na stránce <a href=\"https://platform.claude.com/docs/en/api/ip-addresses\">IP addresses</a> v části <b>Outbound IP addresses</b> (ne Inbound, ty jsou pro API, a ne Phased out).",
-          "K 1. 12. 2026 tam byly <code>160.79.104.0/21 153.61.208.0/20</code>; ty už jsou v bloku v dalším kroku, před vložením je na stránce zkontrolujte. Anthropic je nemění bez oznámení. Když se změní nebo konektor náhle hlásí <code>403</code>, dejte nové rozsahy na řádek <code>R=</code> tohoto bloku a spusťte ho. Nahradí řádek v <code>.env</code> a restartuje jen Caddy:",
+          "<b>Jen s Entra ID.</b> S přihlášením účtem Home Assistantu tento odstavec a následující blok přeskočte. <code>CLAUDE_IP_RANGES</code> jsou adresy, ze kterých se k xomtře připojují servery Anthropicu, když používáte Claude na webu nebo v mobilu. Caddy z nich pustí registraci konektoru, tokeny a volání MCP, všem ostatním odpoví <code>403</code>. Anthropic je zveřejňuje na stránce <a href=\"https://platform.claude.com/docs/en/api/ip-addresses\">IP addresses</a> v části <b>Outbound IP addresses</b> (ne Inbound, ty jsou pro API, a ne Phased out).",
+          "K 1. 12. 2026 tam byly <code>160.79.104.0/21 153.61.208.0/20</code>; ty už jsou na řádku <code>R=</code> bloku níže; zkontrolujte je na stránce a blok jednou spusťte. Anthropic je nemění bez oznámení. Když se změní nebo konektor náhle hlásí <code>403</code>, dejte nové rozsahy na řádek <code>R=</code> tohoto bloku a spusťte ho. Nahradí řádek v <code>.env</code> a restartuje jen Caddy:",
           {"code": "net_ranges"},
           "Administrace se přesune na <code>https://xomtra.example.org/admin/</code> a zůstane otevřená jen ze sítí v <code>ADMIN_CIDR</code> (další krok). Aby na ni počítač doma dosáhl, přidejte lokální DNS záznam pro to jméno na LAN adresu serveru (router, Pi-hole), nebo na routeru zapněte NAT loopback."
         ]
@@ -252,11 +252,11 @@
         "b": [
           "Přejděte do adresáře běžící instalace. Příkaz se na něj zeptá Dockeru, takže funguje i tehdy, když xomtru instaloval jiný uživatel nebo byla přesunuta; jinou kopii xomtry na stroji nepoužívejte:",
           {"code": "dk_cd"},
-          "Přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru účtem Home Assistantu ji potřebuje tady a bez ní server do přepnutí na Entra ID nenastartuje. <code>ADMIN_CIDR</code> omezuje, odkud lze administraci otevřít; bez něj z privátních rozsahů <code>10.0.0.0/8</code>, <code>192.168.0.0/16</code> a <code>fc00::/7</code>, takže uveďte jen síť svého počítače:",
+          "Přidejte do <code>.env</code> tyto řádky se svými hodnotami. <code>XOMTRA_HA_URL</code> je stejná adresa Home Assistantu jako v administraci; přihlášení konektoru účtem Home Assistantu ji potřebuje tady a bez ní server do přepnutí na Entra ID nenastartuje. <code>ADMIN_CIDR</code> omezuje, odkud lze administraci otevřít; bez něj z privátních rozsahů <code>10.0.0.0/8</code>, <code>192.168.0.0/16</code> a <code>fc00::/7</code>, takže uveďte jen síť svého počítače: Blok odstraní starší řádek <code>XOMTRA_ACCESS_MODE</code>: když jsou oba nastavené na různé režimy, xomtra nenastartuje.",
           {"code": "net_env"},
           "Restartujte vše a počkejte na certifikát:",
           {"code": "net_up"},
-          {"note": "Když nějaká hodnota chybí, Caddy skončí s hláškou <code>XOMTRA_ACCESS_MODE=public requires …</code> v <code>docker compose logs caddy</code>."}
+          {"note": "Když nějaká hodnota chybí, Caddy skončí s hláškou <code>XOMTRA_PUBLIC_REACH=direct requires …</code> v <code>docker compose logs caddy</code>. Upgradovali jste ze starší verze s <code>XOMTRA_ACCESS_MODE=public</code>? Pak <code>/mcp</code> zůstane za IP rozsahy Claude, dokud do <code>.env</code> nezapíšete <code>XOMTRA_PUBLIC_REACH=direct</code> a <code>XOMTRA_AUTH_MODE=ha</code>; samo se nic neotevře."}
         ]
       },
       {
@@ -264,9 +264,9 @@
         "b": [
           "Nejdřív ověřte, že se jméno veřejně překládá na veřejnou IPv4 adresu vaší domácnosti. Zeptejte se veřejného resolveru, protože lokální DNS záznam (router, Pi-hole) odpoví LAN adresou:",
           {"code": "net_dns"},
-          "Pak z telefonu na mobilních datech (mimo vaši síť i mimo rozsahy Claude): MCP endpoint vás musí odmítnout, přihlašovací stránka musí odpovědět:",
+          "Pak z telefonu na mobilních datech (mimo vaši síť): bez tokenu vás MCP endpoint musí odmítnout, přihlašovací stránka musí odpovědět a administrace zůstat zavřená:",
           {"code": "net_check"},
-          {"note": "Od teď <code>/mcp</code> odpovídá jen rozsahům Claude, a osobní tokeny <code>xmt_…</code> v tomto režimu nefungují vůbec: Claude Desktop s rozšířením, Claude Code a další lokální klienti dostanou <code>403</code>. To je v pořádku."}
+          {"note": "S přihlášením účtem Home Assistantu odpovídá <code>/mcp</code> komukoli, data ale dostane jen platný token: nový konektor dostane jen párovací kód, dokud ho nepotvrdíte, a registrace i požadavky jsou omezené podle sítě. S Entra ID odpovídá <code>/mcp</code> jen rozsahům Claude a osobní tokeny i lokální klienti dostanou <code>403</code>."}
         ]
       },
       {
@@ -288,12 +288,12 @@
         ]
       },
       {
-        "h": "Přidejte konektor v Claude",
+        "h": "Přidejte konektor",
         "b": [
-          "Na <a href=\"https://claude.ai\">claude.ai</a> otevřete <b>Settings → Connectors → Add custom connector</b>, pojmenujte ho <code>xomtra</code> a zadejte <code>https://xomtra.example.org/mcp</code>. OAuth client ID a secret nechte prázdné; Claude se zaregistruje sám.",
+          "Na <a href=\"https://claude.ai\">claude.ai</a> otevřete <b>Settings → Connectors → Add custom connector</b>, pojmenujte ho <code>xomtra</code> a zadejte <code>https://xomtra.example.org/mcp</code>. OAuth client ID a secret nechte prázdné; Claude se zaregistruje sám. V <b>grok.com</b> v nastavení konektorů přidejte vlastní MCP konektor se stejnou adresou a bez client ID; Grok se zaregistruje sám. Další platformy se vzdáleným MCP přes OAuth (třeba ChatGPT) fungují stejně, jakmile administrátor dá hostitele jejich callbacku na <b>Povolené platformy</b>; klienti bez OAuth použijí osobní token.",
           "Klikněte na <b>Connect</b>: souhlasová stránka xomtry, pak přihlášení a návrat do Claude. S Home Assistantem je to přihlášení do Home Assistantu s dvoufázovým ověřením a prohlížeč musí v tu chvíli dosáhnout na Home Assistant, takže konektor připojte doma nebo přes VPN; potom funguje odkudkoli. S Entra ID je to přihlášení Microsoftem, které funguje odkudkoli.",
-          "S Home Assistantem mají jeho administrátoři přístup hned, vždy s rolí <code>xomtra.Admin</code>. Ostatní se po prvním pokusu objeví v administraci na stránce <b>Uživatelé</b>, kde jim přidělíte roli. Pokud token Home Assistantu, kterým xomtra čte, nemá administrátorská práva, xomtra nepozná, že jste někoho v Home Assistantu odebrali: klikněte pak u něj i na <b>Odpojit všude</b> a odeberte mu roli.",
-          "S Entra ID má přístup hned administrátor z jednorázového odkazu. Ostatní musí být k aplikaci v Entra přiřazení; po prvním přihlášení se objeví na stránce <b>Uživatelé</b> a dokud jim tam nedáte roli, žádná data neuvidí (konektor se připojí, ale odpoví jen <code>whoami</code>).",
+          "S Home Assistantem začne nový konektor jako <b>čekající</b>, bez přístupu: v novém chatu Clauda požádejte o <code>whoami</code>; odpoví jen šestimístným párovacím kódem. Do hodiny otevřete administraci z <code>ADMIN_CIDR</code>, na stránce <b>MCP Tokeny</b> kód u konektoru zadejte; jako administrátor tam zvolíte i jeho roli (výchozí <code>xomtra.Reader</code>). Potvrdit jde jen konektor platformy ze seznamu <b>Povolené platformy</b>; claude.ai a grok.com na něm jsou. Nikdy nezadávejte kód, který vám poslal někdo jiný. Administrátoři Home Assistantu mají vždy roli <code>xomtra.Admin</code>; ostatní se po prvním pokusu objeví v administraci na stránce <b>Uživatelé</b>, kde jim přidělíte roli. Pokud token Home Assistantu, kterým xomtra čte, nemá administrátorská práva, xomtra nepozná, že jste někoho v Home Assistantu odebrali: klikněte pak u něj i na <b>Odpojit všude</b> a odeberte mu roli.",
+          "S Entra ID má přístup hned administrátor z jednorázového odkazu. Ostatní musí být k aplikaci v Entra přiřazení; po prvním přihlášení se objeví na stránce <b>Uživatelé</b> a dokud jim tam nedáte roli, žádná data neuvidí (konektor se připojí, ale odpoví jen <code>whoami</code>). S Entra ID párovací kód zatím není (přijde v pozdějším vydání) a přihlášení konektoru se na stránce <b>MCP Tokeny</b> nezobrazují: konektor někomu odeberete tím, že mu na stránce <b>Uživatelé</b> nastavíte bez přístupu. S Entra ID se navíc k <code>/mcp</code> dostanou jen servery Claude (<code>CLAUDE_IP_RANGES</code>), takže funguje jen konektor Claude.",
           {"note": "Když claude.ai hlásí, že se k serveru nemůže připojit, bývá to DNS nebo přesměrování portu: ověřte jméno podle kroku „Ověřte zvenku“ a TCP 443 na routeru."}
         ]
       },
@@ -333,7 +333,7 @@
             "<b>Relace administrace</b> přes dosavadní přihlášení platí ještě až 8 hodin a po změně už stránka <b>Uživatelé</b> tyto uživatele neukazuje. Ukončete je před změnou.",
             "<b>Osobní tokeny</b> fungují dál s rolí uživatele, který je vydal, i když se ten už nemůže přihlásit. Vyměňte je a staré zneplatněte na stránce <b>MCP Tokeny</b>.",
             "<b>Administrátoři:</b> u Entra ID se první přihlásí jednorázovým odkazem; u Home Assistantu jsou jeho administrátoři (s dvoufázovým ověřením) vždy administrátory xomtry.",
-            "<b>Role</b> ostatních uživatelů zůstanou uložené a po návratu zase platí. Noví uživatelé se na stránce <b>Uživatelé</b> objeví po prvním přihlášení, bez přístupu, dokud jim roli nedáte (u Entra ID ledaže mají v registraci aplikace přiřazenou roli aplikace).",
+            "<b>Role</b> ostatních uživatelů zůstanou uložené a po návratu zase platí. Noví uživatelé se na stránce <b>Uživatelé</b> objeví po prvním přihlášení, bez přístupu, dokud jim roli nedáte (role aplikace a skupiny v Entra ID žádnou roli nedávají).",
             "<b>Konektor Claude</b> (přístup z internetu): jeho přihlášení přestanou fungovat, dokud je nastavené druhé přihlášení, ale zůstanou uložená a po návratu znovu fungují, pokud ještě platí. V claude.ai ho odpojte a připojte znovu."
           ]},
           "Každá změna nechá vedle <code>.env</code> její kopii (<code>.env.bak-&lt;datum&gt;</code>). Kopie pořízená v době, kdy bylo nastavené Entra ID, obsahuje tajný klíč klienta: jakmile nové přihlášení funguje, kopie smažte."
