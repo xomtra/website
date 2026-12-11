@@ -126,7 +126,7 @@
     ],
     [
      "Does my data leave the house?",
-     "Only the answers your AI client asks for, under your account. xomtra itself sends none of your data anywhere. The only exception is optional and off by default: the Open-Meteo weather archive, which then receives just your approximate location (about 1 km)."
+     "Only the answers your AI client asks for, under your account. xomtra itself sends none of your data anywhere. The only exception is optional and off by default: the Open-Meteo weather archive, which then receives just your approximate location (about 1 km). Once a day the installation downloads signed news from news.xomtra.com and sends only its version and edition, with an anonymous daily count mark and no ID; you can turn it off."
     ],
     [
      "Can xomtra or the AI control my home?",
@@ -279,7 +279,7 @@
     ],
     [
      "Verlassen meine Daten das Haus?",
-     "Nur die Antworten, die Ihr KI-Client unter Ihrem Konto anfragt. xomtra selbst sendet keine Ihrer Daten irgendwohin. Einzige Ausnahme, optional und standardmäßig aus: das Wetterarchiv Open-Meteo, das dann nur Ihren ungefähren Standort (etwa 1 km) erhält."
+     "Nur die Antworten, die Ihr KI-Client unter Ihrem Konto anfragt. xomtra selbst sendet keine Ihrer Daten irgendwohin. Einzige Ausnahme, optional und standardmäßig aus: das Wetterarchiv Open-Meteo, das dann nur Ihren ungefähren Standort (etwa 1 km) erhält. Einmal am Tag lädt die Installation signierte Neuigkeiten von news.xomtra.com herunter und sendet dabei nur ihre Version und Edition, mit einer anonymen täglichen Zählmarke und ohne ID; Sie können das ausschalten."
     ],
     [
      "Kann xomtra oder die KI mein Zuhause steuern?",
@@ -432,7 +432,7 @@
     ],
     [
      "Odcházejí moje data z domu?",
-     "Jen odpovědi, o které si váš AI klient řekne pod vaším účtem. xomtra sama žádná vaše data nikam neodesílá. Jedinou výjimkou je volitelný a ve výchozím stavu vypnutý archiv počasí Open-Meteo, který pak dostane jen vaši přibližnou polohu (asi 1 km)."
+     "Jen odpovědi, o které si váš AI klient řekne pod vaším účtem. xomtra sama žádná vaše data nikam neodesílá. Jedinou výjimkou je volitelný a ve výchozím stavu vypnutý archiv počasí Open-Meteo, který pak dostane jen vaši přibližnou polohu (asi 1 km). Jednou denně si instalace stáhne podepsané novinky z news.xomtra.com a pošle jen svou verzi a edici s anonymní denní značkou pro počítání, bez jakéhokoli ID; můžete ho vypnout."
     ],
     [
      "Může xomtra nebo AI ovládat domácnost?",
@@ -585,7 +585,7 @@
     ],
     [
      "Czy moje dane opuszczają dom?",
-     "Tylko odpowiedzi, o które prosi Twój klient AI w ramach Twojego konta. Sama xomtra nigdzie nie wysyła żadnych Twoich danych. Jedynym wyjątkiem, opcjonalnym i domyślnie wyłączonym, jest archiwum pogody Open-Meteo, które otrzymuje wtedy tylko Twoją przybliżoną lokalizację (ok. 1 km)."
+     "Tylko odpowiedzi, o które prosi Twój klient AI w ramach Twojego konta. Sama xomtra nigdzie nie wysyła żadnych Twoich danych. Jedynym wyjątkiem, opcjonalnym i domyślnie wyłączonym, jest archiwum pogody Open-Meteo, które otrzymuje wtedy tylko Twoją przybliżoną lokalizację (ok. 1 km). Raz dziennie instalacja pobiera podpisane aktualności z news.xomtra.com i wysyła tylko swoją wersję i edycję, z anonimowym dziennym znacznikiem do liczenia, bez żadnego ID; możesz to wyłączyć."
     ],
     [
      "Czy xomtra albo AI może sterować moim domem?",
@@ -738,7 +738,7 @@
     ],
     [
      "Verlaat mijn data het huis?",
-     "Alleen de antwoorden die je AI-client onder jouw account opvraagt. xomtra zelf verstuurt geen van je gegevens ergens heen. De enige uitzondering is optioneel en staat standaard uit: het weerarchief van Open-Meteo, dat dan alleen je globale locatie (ongeveer 1 km) krijgt."
+     "Alleen de antwoorden die je AI-client onder jouw account opvraagt. xomtra zelf verstuurt geen van je gegevens ergens heen. De enige uitzondering is optioneel en staat standaard uit: het weerarchief van Open-Meteo, dat dan alleen je globale locatie (ongeveer 1 km) krijgt. Eén keer per dag downloadt de installatie ondertekend nieuws van news.xomtra.com en stuurt alleen haar versie en editie mee, met een anoniem dagelijks telmerkje en zonder ID; je kunt dit uitzetten."
     ],
     [
      "Kan xomtra of de AI mijn huis bedienen?",

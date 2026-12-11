@@ -135,7 +135,7 @@
       "id": "data",
       "h": "Ihre Daten und Ihre KI",
       "b": [
-        "Die Historie verbleibt auf dem System, auf dem xomtra ausgeführt wird. xomtra selbst übermittelt keine Daten an externe Systeme. Einzige Ausnahme, optional und standardmäßig aus: das Wetterarchiv Open-Meteo, das dann nur Ihren ungefähren Standort (etwa 1 km) erhält.",
+        "Die Historie verbleibt auf dem System, auf dem xomtra ausgeführt wird. xomtra selbst übermittelt keine Daten an externe Systeme. Einzige Ausnahme, optional und standardmäßig aus: das Wetterarchiv Open-Meteo, das dann nur Ihren ungefähren Standort (etwa 1 km) erhält. Die Neuigkeiten von xomtra.com beschreiben wir <a href=\"#news\">unten</a>; sie enthalten keine Daten aus Ihrem Zuhause.",
         "Fordert ein KI-Client Daten zur Beantwortung einer Anfrage an, werden diese unter Ihrem eigenen Benutzerkonto und gemäß den Bedingungen des jeweiligen KI-Anbieters übertragen. Welche Daten verfügbar sind, bestimmen die in xomtra konfigurierten Rollen und Labels.",
         "<b>Bindung an eine bestimmte Home-Assistant-Instanz.</b> xomtra verknüpft seine Daten mit einer konkreten Home-Assistant-Instanz. Wenn sich die angebundene Home-Assistant-Instanz ändert, beispielsweise nach einer Neuinstallation, beginnt xomtra nicht automatisch mit dem Schreiben neuer Daten. Der Administrator muss auf der Seite <b>HA-Instanz</b> entscheiden, ob:",
         {
@@ -157,6 +157,22 @@
         {
           "note": "Die Leitplanken definieren das gewünschte Verhalten des Modells. Sie stellen jedoch keine eigenständige Sicherheitsschicht dar."
         }
+      ]
+    },
+    {
+      "id": "news",
+      "h": "Neuigkeiten von xomtra.com und die anonyme Zählung",
+      "b": [
+        "Einmal am Tag lädt der Admin zu einer zufälligen Zeit eine signierte Datei mit Neuigkeiten von <code>news.xomtra.com</code> herunter: Sicherheitshinweise, neue Versionen und wichtige Änderungen. Er zeigt sie auf der Seite <b>Übersicht</b>, zusammen mit der genauen Anfrage, die er sendet. In Home Assistant wird nichts geschrieben, und an Ihre KI geht nichts.",
+        {
+          "ul": [
+            "<b>Was gesendet wird:</b> nur die Version und die Edition (Add-on oder Docker). Keine Installations-ID, kein Cookie, nichts aus Home Assistant. Höchstens 4 Anfragen am Tag, einschließlich Wiederholungen und <b>Jetzt prüfen</b>.",
+            "<b>Anonyme tägliche Zählung:</b> eine Anfrage am Tag trägt eine Marke, damit wir wissen, wie viele Installationen je Version aktiv sind. Der Server erfasst nur Version und Edition, nie die IP-Adresse, das Land oder andere Header, und führt keine Logs. Die Tagessummen bewahren wir auf; einzelne Einträge werden nach höchstens 3 Monaten gelöscht.",
+            "<b>Signiert:</b> Eine Datei wird nur verwendet, wenn ihre Signatur mit einem in xomtra eingebauten Schlüssel gültig ist. Eine Übernahme der Website, von GitHub oder Cloudflare genügt nicht, um Ihnen einen gefälschten Hinweis zu schicken. Neuigkeiten werden als Text ohne Bilder angezeigt und können Sie daher auch nicht verfolgen.",
+            "<b>Sie entscheiden:</b> Beides ist standardmäßig an und lässt sich ausschalten, der ganze Kanal oder nur die Zählung, in den Optionen des Add-ons, in <code>.env</code> oder auf der Seite <b>Übersicht</b>. Ohne Internet funktioniert alles weiter."
+          ]
+        },
+        "Details: <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/news.md\">Anleitung zu den Neuigkeiten</a> (Englisch)."
       ]
     }
   ],

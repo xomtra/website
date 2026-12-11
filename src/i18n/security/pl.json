@@ -135,7 +135,7 @@
       "id": "data",
       "h": "Twoje dane i Twoja AI",
       "b": [
-        "Historia zostaje na komputerze, na którym działa xomtra. Sama xomtra nie przekazuje danych żadnemu zewnętrznemu systemowi. Jedynym wyjątkiem, opcjonalnym i domyślnie wyłączonym, jest archiwum pogody Open-Meteo, które otrzymuje wtedy tylko Twoją przybliżoną lokalizację (ok. 1 km).",
+        "Historia zostaje na komputerze, na którym działa xomtra. Sama xomtra nie przekazuje danych żadnemu zewnętrznemu systemowi. Jedynym wyjątkiem, opcjonalnym i domyślnie wyłączonym, jest archiwum pogody Open-Meteo, które otrzymuje wtedy tylko Twoją przybliżoną lokalizację (ok. 1 km). Aktualności z xomtra.com opisujemy <a href=\"#news\">poniżej</a>; nie zawierają żadnych danych z Twojego domu.",
         "Gdy klient AI zażąda danych potrzebnych do odpowiedzi, są one wysyłane do dostawcy AI w ramach Twojego własnego konta i zgodnie z jego warunkami korzystania. Zakres danych, które można pobrać, określają role i etykiety ustawione w xomtrze.",
         "<b>Powiązanie z jednym Home Assistant.</b> xomtra wiąże swoje dane z konkretną instancją Home Assistant. Jeśli podłączona instancja Home Assistant się zmieni, na przykład po ponownej instalacji, xomtra nie zacznie automatycznie zapisywać nowych danych. Administrator musi na stronie <b>Instancja HA</b> zdecydować, czy:",
         {
@@ -157,6 +157,22 @@
         {
           "note": "Zasady określają oczekiwane zachowanie modelu. Nie stanowią jednak osobnej warstwy bezpieczeństwa."
         }
+      ]
+    },
+    {
+      "id": "news",
+      "h": "Aktualności z xomtra.com i anonimowe liczenie",
+      "b": [
+        "Raz dziennie, o losowej porze, panel administracyjny pobiera z <code>news.xomtra.com</code> jeden podpisany plik z aktualnościami: komunikaty bezpieczeństwa, nowe wersje i ważne zmiany. Pokazuje je na stronie <b>Przegląd</b> razem z dokładnym żądaniem, które wysyła. Nic nie jest zapisywane w Home Assistant i nic nie trafia do Twojej AI.",
+        {
+          "ul": [
+            "<b>Co jest wysyłane:</b> tylko wersja i edycja (dodatek lub Docker). Bez ID instalacji, bez cookie, nic z Home Assistant. Najwyżej 4 żądania dziennie, łącznie z ponowieniami i przyciskiem <b>Sprawdź teraz</b>.",
+            "<b>Anonimowe dzienne liczenie:</b> jedno żądanie dziennie niesie znacznik, dzięki któremu wiemy, ile instalacji poszczególnych wersji działa. Serwer zapisuje tylko wersję i edycję, nigdy adres IP, kraj ani inne nagłówki, i nie prowadzi logów. Dzienne sumy przechowujemy, pojedyncze wpisy są usuwane najpóźniej po 3 miesiącach.",
+            "<b>Podpisane:</b> plik jest używany tylko wtedy, gdy jego podpis kluczem wbudowanym w xomtrę jest ważny. Przejęcie strony, GitHuba czy Cloudflare nie wystarczy, by wysłać Ci fałszywy komunikat. Aktualności są pokazywane jako tekst bez obrazów, więc nie mogą Cię też śledzić.",
+            "<b>Ty decydujesz:</b> obie funkcje są domyślnie włączone i można je wyłączyć, cały kanał lub tylko liczenie, w opcjach dodatku, w <code>.env</code> albo na stronie <b>Przegląd</b>. Bez internetu nic się nie psuje."
+          ]
+        },
+        "Szczegóły: <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/news.md\">przewodnik po aktualnościach</a> (po angielsku)."
       ]
     }
   ],

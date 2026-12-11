@@ -135,7 +135,7 @@
       "id": "data",
       "h": "Jouw gegevens en jouw AI",
       "b": [
-        "De geschiedenis blijft op de machine waarop xomtra draait. xomtra zelf geeft geen gegevens door aan externe systemen. De enige uitzondering is optioneel en staat standaard uit: het weerarchief van Open-Meteo, dat dan alleen je globale locatie (ongeveer 1 km) krijgt.",
+        "De geschiedenis blijft op de machine waarop xomtra draait. xomtra zelf geeft geen gegevens door aan externe systemen. De enige uitzondering is optioneel en staat standaard uit: het weerarchief van Open-Meteo, dat dan alleen je globale locatie (ongeveer 1 km) krijgt. Het nieuws van xomtra.com beschrijven we <a href=\"#news\">hieronder</a>; het bevat geen gegevens uit je huis.",
         "Als een AI-client gegevens opvraagt die nodig zijn voor een antwoord, gaan die naar de AI-aanbieder, onder je eigen account en volgens diens gebruiksvoorwaarden. Welke gegevens kunnen worden opgevraagd, bepalen de rollen en labels die in xomtra zijn ingesteld.",
         "<b>Gebonden aan één Home Assistant.</b> xomtra bindt zijn gegevens aan één specifieke Home Assistant-instantie. Als de gekoppelde Home Assistant-instantie verandert, bijvoorbeeld na een herinstallatie, begint xomtra niet automatisch nieuwe gegevens te schrijven. Een beheerder moet op de pagina <b>HA-instantie</b> beslissen of hij:",
         {
@@ -157,6 +157,22 @@
         {
           "note": "De vangrails bepalen het verwachte gedrag van het model. Ze vormen echter geen afzonderlijke beveiligingslaag."
         }
+      ]
+    },
+    {
+      "id": "news",
+      "h": "Nieuws van xomtra.com en de anonieme telling",
+      "b": [
+        "Eén keer per dag, op een willekeurig tijdstip, downloadt de beheeromgeving één ondertekend nieuwsbestand van <code>news.xomtra.com</code>: beveiligingsmeldingen, nieuwe versies en belangrijke wijzigingen. Ze verschijnen op de pagina <b>Overzicht</b>, samen met het exacte verzoek dat wordt verzonden. Er wordt niets in Home Assistant geschreven en er gaat niets naar je AI.",
+        {
+          "ul": [
+            "<b>Wat wordt verzonden:</b> alleen de versie en de editie (add-on of Docker). Geen installatie-ID, geen cookie, niets uit Home Assistant. Hoogstens 4 verzoeken per dag, inclusief herhalingen en <b>Nu controleren</b>.",
+            "<b>Anonieme dagelijkse telling:</b> één verzoek per dag draagt een merkje, zodat we weten hoeveel installaties per versie actief zijn. De server legt alleen versie en editie vast, nooit het IP-adres, het land of andere headers, en houdt geen logs bij. De dagtotalen bewaren we; losse records worden na hoogstens 3 maanden verwijderd.",
+            "<b>Ondertekend:</b> een bestand wordt alleen gebruikt als de handtekening met een in xomtra ingebouwde sleutel geldig is. Een overname van de website, GitHub of Cloudflare is niet genoeg om je een valse melding te sturen. Nieuws wordt als tekst zonder afbeeldingen getoond en kan je dus ook niet volgen.",
+            "<b>Jij beslist:</b> beide staan standaard aan en kunnen uit, het hele kanaal of alleen de telling, in de opties van de add-on, in <code>.env</code> of op de pagina <b>Overzicht</b>. Zonder internet blijft alles werken."
+          ]
+        },
+        "Details: <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/news.md\">de handleiding over nieuws</a> (Engels)."
       ]
     }
   ],
