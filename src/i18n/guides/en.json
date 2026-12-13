@@ -47,7 +47,7 @@
       {
         "h": "Issue your first token",
         "b": [
-          "Open <b>xomtra</b> in the sidebar (only Home Assistant administrators see it) and go to <b>MCP tokens</b>. Fill in the device or app and the expiry, and choose the role:",
+          "Open <b>xomtra</b> in the sidebar (only Home Assistant administrators see it) and go to <b>AI assistants</b>. Fill in the device or app and the expiry, and choose the role:",
           {"ul": [
             "<code>xomtra.Reader</code> reads the history and findings, without presence, locations, cameras and locks. Right for most devices, and preselected. What exactly it does not see is set on the page <b>Hidden from Reader</b>.",
             "<code>xomtra.Admin</code> is your own role: it sees every entity, including those, and the changes of the catalog. Use it only on your own device."
@@ -135,7 +135,7 @@
       {
         "h": "Issue a token and connect Claude",
         "b": [
-          "Open <code>https://&lt;server&gt;/admin/</code>, sign in as a Home Assistant administrator and go to <b>MCP tokens</b>. Issue one token per device (<code>xomtra.Reader</code> for most, a token with your role <code>xomtra.Admin</code> only on your own device); it is shown <b>once</b>. Other people in your home can sign in with their own Home Assistant account once you give them a role on the page <b>Users</b>, and issue their own tokens on the page <b>My token</b>.",
+          "Open <code>https://&lt;server&gt;/admin/</code>, sign in as a Home Assistant administrator and go to <b>AI assistants</b>. Issue one token per device (<code>xomtra.Reader</code> for most, a token with your role <code>xomtra.Admin</code> only on your own device); it is shown <b>once</b>. Other people in your home can sign in with their own Home Assistant account once you give them a role on the page <b>Users</b>, and issue their own tokens on the page <b>My token</b>.",
           "Signing in needs <b>two-factor authentication</b> on your Home Assistant account (<b>Profile → Security → Multi-factor authentication modules</b>, for example an authenticator app); without it xomtra refuses the sign-in with a hint.",
           {"note": "<b>Security risk.</b> Only if you cannot use two-factor authentication: the block below lets every Home Assistant account with access to xomtra sign in to the admin page and the Claude connector with a password alone. Whoever learns the password of a Home Assistant administrator then controls xomtra, its connection to Home Assistant and its tokens. Prefer turning on 2FA. To require it again, run the block with <code>true</code> instead of <code>false</code>."},
           {"code": "dk_nomfa"},
@@ -162,7 +162,7 @@
           "The admin page signs you in with your Home Assistant account. If you would rather use Microsoft Entra ID (Microsoft 365), register an application in your tenant: platform Web with the redirect URI <code>https://&lt;server&gt;/admin/auth/callback</code>, the permissions <code>openid</code>, <code>profile</code> and <code>email</code>, and a client secret. The details are in the <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">Entra guide</a>. With local access Entra signs in only to the admin page; Claude Desktop and Claude Code keep using personal tokens. For access from the internet the app needs more settings; follow the Entra step of the <a href=\"{internet}\">internet guide</a> instead.",
           "Sign out of the admin page first and ask the other admins to do the same; an open session keeps working for up to 8 hours. <code>&lt;server&gt;</code> is the address the admin page runs under now, as <code>docker compose exec admin xomtra-admin setup-link</code> prints it. Then copy this block into a terminal on the server. It finds the installation itself, asks for the tenant id, the client id and the secret (the secret is not shown), keeps a copy of <code>.env</code>, restarts only the two services concerned and prints a one-time link. Whoever signs in through it becomes the administrator of xomtra.",
           {"code": "dk_entra"},
-          "Tokens issued before the switch keep working until you revoke them. Issue new ones under your Entra account on <b>MCP tokens</b>, put them into your clients and then revoke the old ones there.",
+          "Tokens issued before the switch keep working until you revoke them. Issue new ones under your Entra account on <b>AI assistants</b>, put them into your clients and then revoke the old ones there.",
           "To go back to Home Assistant, and for what happens to sessions, tokens and admins, see <a href=\"{sign-in}\">Switch the sign-in</a>."
         ]
       },
@@ -292,8 +292,8 @@
         "b": [
           "In <a href=\"https://claude.ai\">claude.ai</a> open <b>Settings → Connectors → Add custom connector</b>, name it <code>xomtra</code> and enter <code>https://xomtra.example.org/mcp</code>. Leave the OAuth client ID and secret empty; Claude registers itself. In <b>grok.com</b> add a custom MCP connector in its connector settings with the same URL and no client ID; Grok registers itself. Other platforms with remote MCP over OAuth (ChatGPT, for example) work the same way once an admin puts the host of their callback on <b>Allowed platforms</b>; clients without OAuth use a personal token.",
           "Click <b>Connect</b>: xomtra's consent page, then the sign-in, then back in Claude. With Home Assistant it is the Home Assistant sign-in with two-factor authentication, and your browser must reach Home Assistant at that moment, so connect at home or over VPN; afterwards the connector works from anywhere. With Entra ID it is the Microsoft sign-in, which works from anywhere.",
-          "With Home Assistant, a new connector starts <b>pending</b>, without access: in a new chat ask Claude to call <code>whoami</code>; it answers only with a six-digit pairing code. Within an hour open the admin page from <code>ADMIN_CIDR</code>, go to <b>MCP tokens</b> and enter the code at the connector; as an administrator you also choose its role there (<code>xomtra.Reader</code> by default). Only connectors of a platform on the list <b>Allowed platforms</b> can be confirmed; claude.ai and grok.com are on it. Never enter a code that someone else sent you. Home Assistant administrators always have the role <code>xomtra.Admin</code>; other people appear on the admin page <b>Users</b> after their first attempt, where you give them a role. If xomtra's own Home Assistant token has no administrator rights, xomtra does not notice when you remove someone in Home Assistant: then also click <b>Disconnect everywhere</b> for them and take their role away.",
-          "With Entra ID, the administrator from the one-time link gets access right away. Other people must be assigned to the app in Entra; they appear on the page <b>Users</b> after their first sign-in and see no data until you give them a role there (the connector connects, but only <code>whoami</code> answers). With Entra ID there is no pairing code yet (a later release) and the connector's sign-ins are not listed on <b>MCP tokens</b>: to take the connector away from someone, set no access on <b>Users</b>. And with Entra ID only Claude's servers reach <code>/mcp</code> (<code>CLAUDE_IP_RANGES</code>), so only the Claude connector works.",
+          "With Home Assistant, a new connector starts <b>pending</b>, without access: in a new chat ask Claude to call <code>whoami</code>; it answers only with a six-digit pairing code. Within an hour open the admin page from <code>ADMIN_CIDR</code>, go to <b>AI assistants</b> and enter the code at the connector; as an administrator you also choose its role there (<code>xomtra.Reader</code> by default). Only connectors of a platform on the list <b>Allowed platforms</b> can be confirmed; claude.ai and grok.com are on it. Never enter a code that someone else sent you. Home Assistant administrators always have the role <code>xomtra.Admin</code>; other people appear on the admin page <b>Users</b> after their first attempt, where you give them a role. If xomtra's own Home Assistant token has no administrator rights, xomtra does not notice when you remove someone in Home Assistant: then also click <b>Disconnect everywhere</b> for them and take their role away.",
+          "With Entra ID, the administrator from the one-time link gets access right away. Other people must be assigned to the app in Entra; they appear on the page <b>Users</b> after their first sign-in and see no data until you give them a role there (the connector connects, but only <code>whoami</code> answers). With Entra ID there is no pairing code yet (a later release) and the connector's sign-ins are not listed on <b>AI assistants</b>: to take the connector away from someone, set no access on <b>Users</b>. And with Entra ID only Claude's servers reach <code>/mcp</code> (<code>CLAUDE_IP_RANGES</code>), so only the Claude connector works.",
           {"note": "If claude.ai reports that it cannot reach the server, it usually comes down to DNS or the port forward: check the name with the step “Check from outside” and TCP 443 on the router."}
         ]
       },
@@ -331,7 +331,7 @@
           "xomtra changes only how <b>new</b> sign-ins are checked. What was signed in before does not end by itself:",
           {"ul": [
             "<b>Admin page sessions</b> of the previous sign-in keep working for up to 8 hours, and after the switch the page <b>Users</b> no longer lists those users. End them before the switch.",
-            "<b>Personal tokens</b> keep working with the role of the user who issued them, also when that user can no longer sign in. Replace them and revoke the old ones on <b>MCP tokens</b>.",
+            "<b>Personal tokens</b> keep working with the role of the user who issued them, also when that user can no longer sign in. Replace them and revoke the old ones on <b>AI assistants</b>.",
             "<b>Administrators:</b> with Entra ID the first one signs in through a one-time link; with Home Assistant its administrators (with two-factor authentication) are always administrators of xomtra.",
             "<b>Roles</b> of the other users stay stored and count again when you switch back. New users appear on <b>Users</b> after their first sign-in, without access until you give them a role (app roles and groups in Entra ID give no role).",
             "<b>Claude connector</b> (access from the internet): its sign-ins stop working while the other sign-in is set, but stay stored and work again if you switch back while they are still valid. Disconnect it in claude.ai and connect it again."
@@ -358,7 +358,7 @@
       {
         "h": "Home Assistant → Entra ID: tokens and connector",
         "b": [
-          "<b>Local access:</b> on <b>MCP tokens</b> issue new tokens under your Microsoft account, put them into Claude Desktop and Claude Code, then revoke every token of a Home Assistant user (column <i>user</i>). Until then they keep working, also for people who are not in your tenant, and xomtra no longer notices when you deactivate someone in Home Assistant.",
+          "<b>Local access:</b> on <b>AI assistants</b> issue new tokens under your Microsoft account, put them into Claude Desktop and Claude Code, then revoke every token of a Home Assistant user (column <i>user</i>). Until then they keep working, also for people who are not in your tenant, and xomtra no longer notices when you deactivate someone in Home Assistant.",
           "<b>Access from the internet:</b> disconnect the connector in claude.ai and connect it again; the sign-in is now Microsoft's. People without a role in xomtra can connect but may only call <code>whoami</code> until you give them a role on <b>Users</b>. Keep the line <code>XOMTRA_HA_URL</code> in <code>.env</code>: going back needs it."
         ]
       },
@@ -374,7 +374,7 @@
       {
         "h": "Entra ID → Home Assistant: tokens and clean-up",
         "b": [
-          "<b>Local access:</b> issue new tokens under your Home Assistant account and revoke every token of a Microsoft account on <b>MCP tokens</b>. <b>Users</b> no longer lists Microsoft accounts, so revoking their tokens is the only way to end their access.",
+          "<b>Local access:</b> issue new tokens under your Home Assistant account and revoke every token of a Microsoft account on <b>AI assistants</b>. <b>Users</b> no longer lists Microsoft accounts, so revoking their tokens is the only way to end their access.",
           "<b>Access from the internet:</b> disconnect the connector in claude.ai and connect it again from a network where your browser reaches Home Assistant (at home or over VPN).",
           "Once the sign-in works, delete the <code>.env.bak-*</code> copies (they hold the client secret), the client secret in Entra ID and, if you will not come back, the app registration."
         ]
