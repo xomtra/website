@@ -47,7 +47,7 @@
       {
         "h": "Vystavte první token",
         "b": [
-          "Otevřete <b>xomtra</b> v postranním panelu (vidí ho jen administrátoři Home Assistantu) a přejděte na <b>MCP Tokeny</b>. Vyplňte zařízení nebo aplikaci a platnost a zvolte roli:",
+          "Otevřete <b>xomtra</b> v postranním panelu (vidí ho jen administrátoři Home Assistantu) a přejděte na stránku <b>AI asistenti</b>. Vyplňte zařízení nebo aplikaci a platnost a zvolte roli:",
           {"ul": [
             "<code>xomtra.Reader</code> čte historii a nálezy, bez přítomnosti osob, polohy, kamer a zámků. Vhodná pro většinu zařízení a předvolená. Co přesně nevidí, se nastavuje na stránce <b>Co Reader nevidí</b>.",
             "<code>xomtra.Admin</code> je vaše vlastní role: vidí všechny entity včetně těchto a změny katalogu. Používejte ji jen na svém zařízení."
@@ -135,7 +135,7 @@
       {
         "h": "Vystavte token a připojte Claude",
         "b": [
-          "Otevřete <code>https://&lt;server&gt;/admin/</code>, přihlaste se jako administrátor Home Assistantu a přejděte na <b>MCP Tokeny</b>. Vystavte jeden token pro každé zařízení (pro většinu <code>xomtra.Reader</code>, token s vaší rolí <code>xomtra.Admin</code> jen na vlastním zařízení); zobrazí se <b>jen jednou</b>. Další lidé z domácnosti se mohou přihlásit vlastním účtem Home Assistantu, jakmile jim na stránce <b>Uživatelé</b> přidělíte roli, a vystavit si vlastní tokeny na stránce <b>Můj token</b>.",
+          "Otevřete <code>https://&lt;server&gt;/admin/</code>, přihlaste se jako administrátor Home Assistantu a přejděte na stránku <b>AI asistenti</b>. Vystavte jeden token pro každé zařízení (pro většinu <code>xomtra.Reader</code>, token s vaší rolí <code>xomtra.Admin</code> jen na vlastním zařízení); zobrazí se <b>jen jednou</b>. Další lidé z domácnosti se mohou přihlásit vlastním účtem Home Assistantu, jakmile jim na stránce <b>Uživatelé</b> přidělíte roli, a vystavit si vlastní tokeny na stránce <b>Můj token</b>.",
           "Přihlášení vyžaduje <b>dvoufázové ověření</b> u vašeho účtu Home Assistantu (<b>Profil → Zabezpečení → Moduly vícefaktorového ověřování</b>, například aplikace pro ověřování); bez něj xomtra přihlášení odmítne a poradí, co udělat.",
           {"note": "<b>Bezpečnostní riziko.</b> Jen pokud dvoufázové ověření použít nemůžete: blok níže dovolí každému účtu Home Assistantu s přístupem k xomtře přihlásit se do administrace a konektoru Claude jen heslem. Kdo zjistí heslo administrátora Home Assistantu, ovládne xomtru, její spojení s Home Assistantem i tokeny. Raději zapněte 2FA. Pro opětovné vyžadování spusťte blok s <code>true</code> místo <code>false</code>."},
           {"code": "dk_nomfa"},
@@ -162,7 +162,7 @@
           "Administrace vás přihlašuje účtem Home Assistantu. Pokud chcete místo něj Microsoft Entra ID (Microsoft 365), zaregistrujte ve svém tenantu aplikaci: platforma Web s adresou přesměrování <code>https://&lt;server&gt;/admin/auth/callback</code>, oprávnění <code>openid</code>, <code>profile</code> a <code>email</code> a tajný klíč klienta (client secret). Podrobnosti jsou v <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/entra-app-registration.md\">návodu k Entra ID</a>. Při lokálním přístupu přihlašuje Entra jen do administrace; Claude Desktop a Claude Code dál používají osobní tokeny. Pro přístup z internetu potřebuje aplikace víc nastavení; postupujte pak podle kroku Entra v <a href=\"{internet}\">návodu pro přístup z internetu</a>.",
           "Nejdřív se z administrace odhlaste a požádejte o totéž ostatní administrátory; otevřená relace platí až 8 hodin. <code>&lt;server&gt;</code> je adresa, na které administrace běží teď, jak ji vypíše <code>docker compose exec admin xomtra-admin setup-link</code>. Pak zkopírujte tento blok do terminálu na serveru. Instalaci si najde sám, zeptá se na ID tenantu, ID klienta a tajný klíč (ten se nezobrazuje), uloží kopii <code>.env</code>, restartuje jen dvě dotčené služby a vypíše jednorázový odkaz. Kdo se přes něj přihlásí, stane se administrátorem xomtry.",
           {"code": "dk_entra"},
-          "Tokeny vydané před převodem fungují dál, dokud je nezrušíte. Pod účtem Entra vystavte na stránce <b>MCP Tokeny</b> nové, vložte je do klientů a staré tam pak zrušte.",
+          "Tokeny vydané před převodem fungují dál, dokud je nezrušíte. Pod účtem Entra vystavte na stránce <b>AI asistenti</b> nové, vložte je do klientů a staré tam pak zrušte.",
           "Návrat na Home Assistant a co se stane s relacemi, tokeny a administrátory popisuje návod <a href=\"{sign-in}\">Změna přihlášení</a>."
         ]
       },
@@ -292,8 +292,8 @@
         "b": [
           "Na <a href=\"https://claude.ai\">claude.ai</a> otevřete <b>Settings → Connectors → Add custom connector</b>, pojmenujte ho <code>xomtra</code> a zadejte <code>https://xomtra.example.org/mcp</code>. OAuth client ID a secret nechte prázdné; Claude se zaregistruje sám. V <b>grok.com</b> v nastavení konektorů přidejte vlastní MCP konektor se stejnou adresou a bez client ID; Grok se zaregistruje sám. Další platformy se vzdáleným MCP přes OAuth (třeba ChatGPT) fungují stejně, jakmile administrátor dá hostitele jejich callbacku na <b>Povolené platformy</b>; klienti bez OAuth použijí osobní token.",
           "Klikněte na <b>Connect</b>: souhlasová stránka xomtry, pak přihlášení a návrat do Claude. S Home Assistantem je to přihlášení do Home Assistantu s dvoufázovým ověřením a prohlížeč musí v tu chvíli dosáhnout na Home Assistant, takže konektor připojte doma nebo přes VPN; potom funguje odkudkoli. S Entra ID je to přihlášení Microsoftem, které funguje odkudkoli.",
-          "S Home Assistantem začne nový konektor jako <b>čekající</b>, bez přístupu: v novém chatu Clauda požádejte o <code>whoami</code>; odpoví jen šestimístným párovacím kódem. Do hodiny otevřete administraci z <code>ADMIN_CIDR</code>, na stránce <b>MCP Tokeny</b> kód u konektoru zadejte; jako administrátor tam zvolíte i jeho roli (výchozí <code>xomtra.Reader</code>). Potvrdit jde jen konektor platformy ze seznamu <b>Povolené platformy</b>; claude.ai a grok.com na něm jsou. Nikdy nezadávejte kód, který vám poslal někdo jiný. Administrátoři Home Assistantu mají vždy roli <code>xomtra.Admin</code>; ostatní se po prvním pokusu objeví v administraci na stránce <b>Uživatelé</b>, kde jim přidělíte roli. Pokud token Home Assistantu, kterým xomtra čte, nemá administrátorská práva, xomtra nepozná, že jste někoho v Home Assistantu odebrali: klikněte pak u něj i na <b>Odpojit všude</b> a odeberte mu roli.",
-          "S Entra ID má přístup hned administrátor z jednorázového odkazu. Ostatní musí být k aplikaci v Entra přiřazení; po prvním přihlášení se objeví na stránce <b>Uživatelé</b> a dokud jim tam nedáte roli, žádná data neuvidí (konektor se připojí, ale odpoví jen <code>whoami</code>). S Entra ID párovací kód zatím není (přijde v pozdějším vydání) a přihlášení konektoru se na stránce <b>MCP Tokeny</b> nezobrazují: konektor někomu odeberete tím, že mu na stránce <b>Uživatelé</b> nastavíte bez přístupu. S Entra ID se navíc k <code>/mcp</code> dostanou jen servery Claude (<code>CLAUDE_IP_RANGES</code>), takže funguje jen konektor Claude.",
+          "S Home Assistantem začne nový konektor jako <b>čekající</b>, bez přístupu: v novém chatu Clauda požádejte o <code>whoami</code>; odpoví jen šestimístným párovacím kódem. Do hodiny otevřete administraci z <code>ADMIN_CIDR</code>, na stránce <b>AI asistenti</b> kód u konektoru zadejte; jako administrátor tam zvolíte i jeho roli (výchozí <code>xomtra.Reader</code>). Potvrdit jde jen konektor platformy ze seznamu <b>Povolené platformy</b>; claude.ai a grok.com na něm jsou. Nikdy nezadávejte kód, který vám poslal někdo jiný. Administrátoři Home Assistantu mají vždy roli <code>xomtra.Admin</code>; ostatní se po prvním pokusu objeví v administraci na stránce <b>Uživatelé</b>, kde jim přidělíte roli. Pokud token Home Assistantu, kterým xomtra čte, nemá administrátorská práva, xomtra nepozná, že jste někoho v Home Assistantu odebrali: klikněte pak u něj i na <b>Odpojit všude</b> a odeberte mu roli.",
+          "S Entra ID má přístup hned administrátor z jednorázového odkazu. Ostatní musí být k aplikaci v Entra přiřazení; po prvním přihlášení se objeví na stránce <b>Uživatelé</b> a dokud jim tam nedáte roli, žádná data neuvidí (konektor se připojí, ale odpoví jen <code>whoami</code>). S Entra ID párovací kód zatím není (přijde v pozdějším vydání) a přihlášení konektoru se na stránce <b>AI asistenti</b> nezobrazují: konektor někomu odeberete tím, že mu na stránce <b>Uživatelé</b> nastavíte bez přístupu. S Entra ID se navíc k <code>/mcp</code> dostanou jen servery Claude (<code>CLAUDE_IP_RANGES</code>), takže funguje jen konektor Claude.",
           {"note": "Když claude.ai hlásí, že se k serveru nemůže připojit, bývá to DNS nebo přesměrování portu: ověřte jméno podle kroku „Ověřte zvenku“ a TCP 443 na routeru."}
         ]
       },
@@ -331,7 +331,7 @@
           "xomtra mění jen to, jak ověřuje <b>nová</b> přihlášení. Co bylo přihlášené dřív, samo neskončí:",
           {"ul": [
             "<b>Relace administrace</b> přes dosavadní přihlášení platí ještě až 8 hodin a po změně už stránka <b>Uživatelé</b> tyto uživatele neukazuje. Ukončete je před změnou.",
-            "<b>Osobní tokeny</b> fungují dál s rolí uživatele, který je vydal, i když se ten už nemůže přihlásit. Vyměňte je a staré zneplatněte na stránce <b>MCP Tokeny</b>.",
+            "<b>Osobní tokeny</b> fungují dál s rolí uživatele, který je vydal, i když se ten už nemůže přihlásit. Vyměňte je a staré zneplatněte na stránce <b>AI asistenti</b>.",
             "<b>Administrátoři:</b> u Entra ID se první přihlásí jednorázovým odkazem; u Home Assistantu jsou jeho administrátoři (s dvoufázovým ověřením) vždy administrátory xomtry.",
             "<b>Role</b> ostatních uživatelů zůstanou uložené a po návratu zase platí. Noví uživatelé se na stránce <b>Uživatelé</b> objeví po prvním přihlášení, bez přístupu, dokud jim roli nedáte (role aplikace a skupiny v Entra ID žádnou roli nedávají).",
             "<b>Konektor Claude</b> (přístup z internetu): jeho přihlášení přestanou fungovat, dokud je nastavené druhé přihlášení, ale zůstanou uložená a po návratu znovu fungují, pokud ještě platí. V claude.ai ho odpojte a připojte znovu."
@@ -358,7 +358,7 @@
       {
         "h": "Home Assistant → Entra ID: tokeny a konektor",
         "b": [
-          "<b>Lokální přístup:</b> na stránce <b>MCP Tokeny</b> vydejte pod účtem Microsoft nové tokeny, vložte je do Claude Desktop a Claude Code a pak zneplatněte všechny tokeny uživatelů Home Assistantu (sloupec <i>uživatel</i>). Do té doby fungují, i pro lidi mimo váš tenant, a xomtra už nepozná, když někoho v Home Assistantu deaktivujete.",
+          "<b>Lokální přístup:</b> na stránce <b>AI asistenti</b> vydejte pod účtem Microsoft nové tokeny, vložte je do Claude Desktop a Claude Code a pak zneplatněte všechny tokeny uživatelů Home Assistantu (sloupec <i>uživatel</i>). Do té doby fungují, i pro lidi mimo váš tenant, a xomtra už nepozná, když někoho v Home Assistantu deaktivujete.",
           "<b>Přístup z internetu:</b> v claude.ai konektor odpojte a připojte znovu; přihlašuje už Microsoft. Kdo v xomtře nemá roli, se připojí, ale smí volat jen <code>whoami</code>, dokud mu roli nedáte na stránce <b>Uživatelé</b>. Řádek <code>XOMTRA_HA_URL</code> v <code>.env</code> ponechte: návrat ho potřebuje."
         ]
       },
@@ -374,7 +374,7 @@
       {
         "h": "Entra ID → Home Assistant: tokeny a úklid",
         "b": [
-          "<b>Lokální přístup:</b> vydejte nové tokeny pod účtem Home Assistantu a na stránce <b>MCP Tokeny</b> zneplatněte všechny tokeny účtů Microsoft. Stránka <b>Uživatelé</b> účty Microsoft už neukazuje, takže zneplatnění tokenů je jediný způsob, jak jim přístup ukončit.",
+          "<b>Lokální přístup:</b> vydejte nové tokeny pod účtem Home Assistantu a na stránce <b>AI asistenti</b> zneplatněte všechny tokeny účtů Microsoft. Stránka <b>Uživatelé</b> účty Microsoft už neukazuje, takže zneplatnění tokenů je jediný způsob, jak jim přístup ukončit.",
           "<b>Přístup z internetu:</b> v claude.ai konektor odpojte a připojte znovu ze sítě, odkud prohlížeč Home Assistant dosáhne (doma nebo přes VPN).",
           "Až přihlášení funguje, smažte kopie <code>.env.bak-*</code> (obsahují tajný klíč klienta), tajný klíč v Entra ID a pokud se nevrátíte, i registraci aplikace."
         ]
