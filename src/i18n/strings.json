@@ -22,7 +22,7 @@
     ],
     [
      "Ask",
-     "History imports in the background. Ask your first question right away."
+     "History imports in the background, so you can ask your first question right away. The first findings arrive after the first night."
     ]
    ],
    "eyebrow": "Public beta is ready · for Home Assistant",
@@ -31,6 +31,16 @@
    "cta1": "Install free",
    "cta2": "See how it works",
    "note": "Apache 2.0 · no account needed · data stays at home",
+   "fit": [
+    [
+     "Assistants",
+     "Claude Desktop and Claude Code in your home network. claude.ai on the web and phone, and Grok, need the Docker install with your own domain and port 443."
+    ],
+    [
+     "Runs on",
+     "Home Assistant OS or Supervised on an SSD with 4 GB RAM (amd64 or aarch64, e.g. Raspberry Pi 5 with an SSD), or Docker on amd64 with 8 GB. Not yet: Home Assistant Green, SD cards, Docker on arm64."
+    ]
+   ],
    "q": "Why did the heat pump use more energy in October than last year?",
    "a": "October used <span class='data'>412</span>&nbsp;kWh vs <span class='data'>349</span>&nbsp;kWh (+18 %). Most of the difference follows outside temperature (<span class='data'>r = 0.71</span>, 2 h lag). On 9 days the defrost cycle ran twice as often as usual, starting after the firmware update on 14 Oct.",
    "you": "You",
@@ -46,7 +56,7 @@
     [
      "daily",
      "Findings every day",
-     "Entity catalog, data quality checks, correlations between devices and anomalies, ready before you ask."
+     "Entity catalog, data quality checks, correlations between devices and anomalies, computed every night so they are ready before you ask. The first ones arrive the morning after you install."
     ],
     [
      "reads only",
@@ -111,7 +121,7 @@
     [
      "AI connects from",
      "Wherever Home Assistant is reachable",
-     "Home network; with your own server also claude.ai"
+     "Home network; with Docker, your own domain and port 443 also claude.ai and Grok"
     ]
    ],
    "faq_h": "Questions",
@@ -122,7 +132,7 @@
     ],
     [
      "Do I need Claude?",
-     "No, but it is the best fit. Tested with xomtra: Claude Desktop and Claude Code on a computer in your network (with every installation), and claude.ai when xomtra runs on its own server with a public https:// address (Docker with access from the internet). Other MCP clients that speak Streamable HTTP and can send a personal token should work too, but we have not tested them yet. ChatGPT and other cloud assistants are not supported yet. Your AI subscription is your own; xomtra never pays or sees it."
+     "No, but it is the best fit. Tested with xomtra: Claude Desktop and Claude Code on a computer in your network (with every installation), and claude.ai and Grok when the Docker installation is reachable from the internet (your own domain, port 443 forwarded, sign-in with your Home Assistant account). Other MCP clients that speak Streamable HTTP and can send a personal token should work too, and so should other platforms with remote MCP connectors over OAuth (ChatGPT, for example), but we have not tested them yet. The Home Assistant add-on serves only your home network. Your AI subscription is your own; xomtra never pays or sees it."
     ],
     [
      "Does my data leave the house?",
@@ -138,7 +148,7 @@
     ],
     [
      "What can it not do yet?",
-     "It does not control anything, is not real time (values up to a few minutes old, analyses once a night) and makes no forecasts. It does not estimate who is at home. Anomalies cover the last 7 days, not every unusual event is found, and in winter and when the heating season starts or ends more of them are false; this improves with version 1.0. The Docker installation runs on amd64 only, the add-on serves only your home network, and ChatGPT is not supported. The full list is in \"Known limitations\" in the documentation on GitHub."
+     "It does not control anything, is not real time (values up to a few minutes old, analyses once a night) and makes no forecasts. It does not estimate who is at home. Anomalies cover the last 7 days, not every unusual event is found, and in winter and when the heating season starts or ends more of them are false; this improves with version 1.0. The Docker installation runs on amd64 only, the add-on serves only your home network, and of the cloud assistants only Claude and Grok are tested. The full list is in \"Known limitations\" in the documentation on GitHub."
     ],
     [
      "How much disk does it need?",
@@ -175,7 +185,7 @@
     ],
     [
      "Fragen",
-     "Die Historie wird im Hintergrund importiert. Stellen Sie sofort Ihre erste Frage."
+     "Die Historie wird im Hintergrund importiert, Ihre erste Frage können Sie sofort stellen. Die ersten Erkenntnisse kommen nach der ersten Nacht."
     ]
    ],
    "eyebrow": "Öffentliche Beta verfügbar · für Home Assistant",
@@ -184,6 +194,16 @@
    "cta1": "Kostenlos installieren",
    "cta2": "So funktioniert es",
    "note": "Apache 2.0 · kein Konto nötig · Daten bleiben zu Hause",
+   "fit": [
+    [
+     "Assistenten",
+     "Claude Desktop und Claude Code im Heimnetz. claude.ai im Web und auf dem Handy sowie Grok brauchen die Docker-Installation mit eigener Domain und Port 443."
+    ],
+    [
+     "Läuft auf",
+     "Home Assistant OS oder Supervised auf SSD mit 4 GB RAM (amd64 oder aarch64, z. B. Raspberry Pi 5 mit SSD) oder Docker auf amd64 mit 8 GB. Noch nicht: Home Assistant Green, SD-Karten, Docker auf arm64."
+    ]
+   ],
    "q": "Warum hat die Wärmepumpe im Oktober mehr verbraucht als letztes Jahr?",
    "a": "Im Oktober <span class='data'>412</span>&nbsp;kWh statt <span class='data'>349</span>&nbsp;kWh (+18 %). Der größte Teil folgt der Außentemperatur (<span class='data'>r = 0,71</span>, 2 h Verzug). An 9 Tagen lief die Abtauung doppelt so oft wie üblich, seit dem Firmware-Update am 14. Okt.",
    "you": "Sie",
@@ -199,7 +219,7 @@
     [
      "täglich",
      "Täglich neue Erkenntnisse",
-     "Entitätskatalog, Datenqualität, Zusammenhänge zwischen Geräten und Anomalien, fertig bevor Sie fragen."
+     "Entitätskatalog, Datenqualität, Zusammenhänge zwischen Geräten und Anomalien, jede Nacht berechnet und fertig, bevor Sie fragen. Die ersten am Morgen nach der Installation."
     ],
     [
      "liest nur",
@@ -264,7 +284,7 @@
     [
      "KI verbindet sich von",
      "Überall, wo Home Assistant erreichbar ist",
-     "Heimnetz; mit eigenem Server auch claude.ai"
+     "Heimnetz; mit Docker, eigener Domain und Port 443 auch claude.ai und Grok"
     ]
    ],
    "faq_h": "Fragen",
@@ -275,7 +295,7 @@
     ],
     [
      "Brauche ich Claude?",
-     "Nein, aber es passt am besten. Mit xomtra getestet sind Claude Desktop und Claude Code auf einem Rechner in Ihrem Netz (mit jeder Installation) sowie claude.ai, wenn xomtra auf einem eigenen Server mit öffentlicher https://-Adresse läuft (Docker mit Zugriff aus dem Internet). Andere MCP-Clients mit Streamable HTTP und persönlichem Token sollten auch funktionieren, wir haben sie aber noch nicht getestet. ChatGPT und andere Cloud-Assistenten werden noch nicht unterstützt. Ihr KI-Abo gehört Ihnen; xomtra bezahlt es nicht und sieht es nicht."
+     "Nein, aber es passt am besten. Mit xomtra getestet sind Claude Desktop und Claude Code auf einem Rechner in Ihrem Netz (mit jeder Installation) sowie claude.ai und Grok, wenn die Docker-Installation aus dem Internet erreichbar ist (eigene Domain, Portfreigabe 443, Anmeldung mit Ihrem Home-Assistant-Konto). Andere MCP-Clients mit Streamable HTTP und persönlichem Token sollten auch funktionieren, ebenso andere Plattformen mit Remote-MCP-Connectoren über OAuth (zum Beispiel ChatGPT); getestet haben wir sie aber noch nicht. Das Home-Assistant-Add-on dient nur Ihrem Heimnetz. Ihr KI-Abo gehört Ihnen; xomtra bezahlt es nicht und sieht es nicht."
     ],
     [
      "Verlassen meine Daten das Haus?",
@@ -291,7 +311,7 @@
     ],
     [
      "Was kann es noch nicht?",
-     "Es steuert nichts, arbeitet nicht in Echtzeit (Werte bis zu einigen Minuten alt, Analysen einmal pro Nacht) und macht keine Prognosen. Es schätzt nicht, wer zu Hause ist. Anomalien decken die letzten 7 Tage ab, nicht jedes ungewöhnliche Ereignis wird gefunden, und im Winter sowie zu Beginn oder Ende der Heizperiode sind mehr davon falsch; das verbessert Version 1.0. Die Docker-Installation läuft nur auf amd64, das Add-on dient nur Ihrem Heimnetz, und ChatGPT wird nicht unterstützt. Die vollständige Liste steht unter „Known limitations“ in der Dokumentation auf GitHub."
+     "Es steuert nichts, arbeitet nicht in Echtzeit (Werte bis zu einigen Minuten alt, Analysen einmal pro Nacht) und macht keine Prognosen. Es schätzt nicht, wer zu Hause ist. Anomalien decken die letzten 7 Tage ab, nicht jedes ungewöhnliche Ereignis wird gefunden, und im Winter sowie zu Beginn oder Ende der Heizperiode sind mehr davon falsch; das verbessert Version 1.0. Die Docker-Installation läuft nur auf amd64, das Add-on dient nur Ihrem Heimnetz, und von den Cloud-Assistenten sind nur Claude und Grok getestet. Die vollständige Liste steht unter „Known limitations“ in der Dokumentation auf GitHub."
     ],
     [
      "Wie viel Speicher braucht es?",
@@ -328,7 +348,7 @@
     ],
     [
      "Ptejte se",
-     "Historie se načítá na pozadí. První otázku můžete položit hned."
+     "Historie se načítá na pozadí, první otázku můžete položit hned. První nálezy přijdou po první noci."
     ]
    ],
    "eyebrow": "Veřejná beta je připravená · pro Home Assistant",
@@ -337,6 +357,16 @@
    "cta1": "Nainstalovat zdarma",
    "cta2": "Jak to funguje",
    "note": "Apache 2.0 · bez registrace · data zůstávají doma",
+   "fit": [
+    [
+     "Asistenti",
+     "Claude Desktop a Claude Code v domácí síti. claude.ai na webu a v telefonu a Grok potřebují instalaci přes Docker s vlastní doménou a portem 443."
+    ],
+    [
+     "Běží na",
+     "Home Assistant OS nebo Supervised na SSD se 4 GB RAM (amd64 nebo aarch64, např. Raspberry Pi 5 s SSD), nebo Docker na amd64 s 8 GB. Zatím ne: Home Assistant Green, SD karty, Docker na arm64."
+    ]
+   ],
    "q": "Proč tepelné čerpadlo v říjnu spotřebovalo víc než loni?",
    "a": "V říjnu <span class='data'>412</span>&nbsp;kWh proti <span class='data'>349</span>&nbsp;kWh (+18 %). Většina rozdílu odpovídá venkovní teplotě (<span class='data'>r = 0,71</span>, zpoždění 2 h). V 9 dnech běželo odmrazování dvakrát častěji než obvykle, od aktualizace firmwaru 14. 10.",
    "you": "Vy",
@@ -352,7 +382,7 @@
     [
      "denně",
      "Nálezy každý den",
-     "Katalog entit, kvalita dat, souvislosti mezi zařízeními a anomálie, připravené dřív, než se zeptáte."
+     "Katalog entit, kvalita dat, souvislosti mezi zařízeními a anomálie, počítané každou noc, takže jsou připravené dřív, než se zeptáte. První ráno po instalaci."
     ],
     [
      "jen čte",
@@ -417,7 +447,7 @@
     [
      "Odkud se AI připojí",
      "Odkudkoli, kde je Home Assistant dostupný",
-     "Z domácí sítě; s vlastním serverem i z claude.ai"
+     "Z domácí sítě; s Dockerem, vlastní doménou a portem 443 i z claude.ai a Groku"
     ]
    ],
    "faq_h": "Otázky",
@@ -428,7 +458,7 @@
     ],
     [
      "Potřebuji Claude?",
-     "Ne, ale hodí se k němu nejlépe. S xomtrou jsou vyzkoušené Claude Desktop a Claude Code na počítači ve vaší síti (s každou instalací) a claude.ai, pokud xomtra běží na vlastním serveru s veřejnou adresou https:// (Docker s přístupem z internetu). Další MCP klienti, kteří umí Streamable HTTP a osobní token, by měli fungovat také, zatím jsme je ale nevyzkoušeli. ChatGPT a další cloudoví asistenti zatím podporovaní nejsou. Předplatné AI je vaše, xomtra ho neplatí ani nevidí."
+     "Ne, ale hodí se k němu nejlépe. S xomtrou jsou vyzkoušené Claude Desktop a Claude Code na počítači ve vaší síti (s každou instalací) a claude.ai a Grok, pokud je instalace přes Docker dostupná z internetu (vlastní doména, přesměrovaný port 443, přihlášení účtem Home Assistantu). Další MCP klienti, kteří umí Streamable HTTP a osobní token, by měli fungovat také, stejně jako další platformy se vzdálenými MCP konektory přes OAuth (třeba ChatGPT), zatím jsme je ale nevyzkoušeli. Doplněk Home Assistantu slouží jen domácí síti. Předplatné AI je vaše, xomtra ho neplatí ani nevidí."
     ],
     [
      "Odcházejí moje data z domu?",
@@ -444,7 +474,7 @@
     ],
     [
      "Co zatím neumí?",
-     "Nic neovládá, nepracuje v reálném čase (hodnoty staré až několik minut, analýzy jednou za noc) a nedělá prognózy. Neodhaduje, kdo je doma. Anomálie pokrývají posledních 7 dní, nenajde se každá neobvyklá událost a v zimě a při začátku nebo konci topné sezóny je víc z nich falešných; to zlepší verze 1.0. Instalace přes Docker běží jen na amd64, doplněk slouží jen domácí síti a ChatGPT není podporován. Úplný seznam je v „Known limitations“ v dokumentaci na GitHubu."
+     "Nic neovládá, nepracuje v reálném čase (hodnoty staré až několik minut, analýzy jednou za noc) a nedělá prognózy. Neodhaduje, kdo je doma. Anomálie pokrývají posledních 7 dní, nenajde se každá neobvyklá událost a v zimě a při začátku nebo konci topné sezóny je víc z nich falešných; to zlepší verze 1.0. Instalace přes Docker běží jen na amd64, doplněk slouží jen domácí síti a z cloudových asistentů jsou vyzkoušené jen Claude a Grok. Úplný seznam je v „Known limitations“ v dokumentaci na GitHubu."
     ],
     [
      "Kolik potřebuje místa na disku?",
@@ -481,7 +511,7 @@
     ],
     [
      "Pytaj",
-     "Historia importuje się w tle. Zadaj pierwsze pytanie od razu."
+     "Historia importuje się w tle, więc pierwsze pytanie zadasz od razu. Pierwsze wnioski pojawią się po pierwszej nocy."
     ]
    ],
    "eyebrow": "Publiczna beta jest gotowa · dla Home Assistant",
@@ -490,6 +520,16 @@
    "cta1": "Zainstaluj za darmo",
    "cta2": "Jak to działa",
    "note": "Apache 2.0 · bez zakładania konta · dane zostają w domu",
+   "fit": [
+    [
+     "Asystenci",
+     "Claude Desktop i Claude Code w sieci domowej. claude.ai w przeglądarce i na telefonie oraz Grok wymagają instalacji przez Docker z własną domeną i portem 443."
+    ],
+    [
+     "Działa na",
+     "Home Assistant OS lub Supervised na SSD z 4 GB RAM (amd64 lub aarch64, np. Raspberry Pi 5 z SSD) albo Docker na amd64 z 8 GB. Jeszcze nie: Home Assistant Green, karty SD, Docker na arm64."
+    ]
+   ],
    "q": "Dlaczego pompa ciepła zużyła w październiku więcej niż rok temu?",
    "a": "W październiku <span class='data'>412</span>&nbsp;kWh wobec <span class='data'>349</span>&nbsp;kWh (+18 %). Większość różnicy wynika z temperatury zewnętrznej (<span class='data'>r = 0,71</span>, opóźnienie 2 h). Przez 9 dni odszranianie włączało się dwa razy częściej niż zwykle, od aktualizacji firmware 14.10.",
    "you": "Ty",
@@ -505,7 +545,7 @@
     [
      "codziennie",
      "Wnioski każdego dnia",
-     "Katalog encji, jakość danych, zależności między urządzeniami i anomalie, gotowe zanim zapytasz."
+     "Katalog encji, jakość danych, zależności między urządzeniami i anomalie, liczone każdej nocy, więc gotowe, zanim zapytasz. Pierwsze rano po instalacji."
     ],
     [
      "tylko czyta",
@@ -570,7 +610,7 @@
     [
      "Skąd łączy się AI",
      "Skądkolwiek, gdzie dostępny jest Home Assistant",
-     "Z sieci domowej; z własnym serwerem także claude.ai"
+     "Z sieci domowej; z Dockerem, własną domeną i portem 443 także claude.ai i Grok"
     ]
    ],
    "faq_h": "Pytania",
@@ -581,7 +621,7 @@
     ],
     [
      "Czy potrzebuję Claude?",
-     "Nie, ale pasuje najlepiej. Z xomtrą przetestowaliśmy Claude Desktop i Claude Code na komputerze w Twojej sieci (z każdą instalacją) oraz claude.ai, gdy xomtra działa na własnym serwerze z publicznym adresem https:// (Docker z dostępem z internetu). Inni klienci MCP obsługujący Streamable HTTP i osobisty token też powinni działać, ale jeszcze ich nie przetestowaliśmy. ChatGPT i inne asystenty w chmurze nie są jeszcze obsługiwane. Subskrypcja AI jest Twoja, xomtra za nią nie płaci i jej nie widzi."
+     "Nie, ale pasuje najlepiej. Z xomtrą przetestowaliśmy Claude Desktop i Claude Code na komputerze w Twojej sieci (z każdą instalacją) oraz claude.ai i Grok, gdy instalacja przez Docker jest dostępna z internetu (własna domena, przekierowany port 443, logowanie kontem Home Assistant). Inni klienci MCP obsługujący Streamable HTTP i osobisty token też powinni działać, podobnie jak inne platformy ze zdalnymi konektorami MCP przez OAuth (na przykład ChatGPT), ale jeszcze ich nie przetestowaliśmy. Dodatek Home Assistant obsługuje tylko sieć domową. Subskrypcja AI jest Twoja, xomtra za nią nie płaci i jej nie widzi."
     ],
     [
      "Czy moje dane opuszczają dom?",
@@ -597,7 +637,7 @@
     ],
     [
      "Czego jeszcze nie potrafi?",
-     "Niczym nie steruje, nie działa w czasie rzeczywistym (wartości sprzed nawet kilku minut, analizy raz na noc) i nie robi prognoz. Nie szacuje, kto jest w domu. Anomalie obejmują ostatnie 7 dni, nie każde nietypowe zdarzenie zostaje wykryte, a zimą oraz na początku lub końcu sezonu grzewczego więcej z nich jest fałszywych; poprawi to wersja 1.0. Instalacja przez Docker działa tylko na amd64, dodatek obsługuje tylko sieć domową, a ChatGPT nie jest obsługiwany. Pełna lista jest w „Known limitations” w dokumentacji na GitHubie."
+     "Niczym nie steruje, nie działa w czasie rzeczywistym (wartości sprzed nawet kilku minut, analizy raz na noc) i nie robi prognoz. Nie szacuje, kto jest w domu. Anomalie obejmują ostatnie 7 dni, nie każde nietypowe zdarzenie zostaje wykryte, a zimą oraz na początku lub końcu sezonu grzewczego więcej z nich jest fałszywych; poprawi to wersja 1.0. Instalacja przez Docker działa tylko na amd64, dodatek obsługuje tylko sieć domową, a z asystentów w chmurze przetestowane są tylko Claude i Grok. Pełna lista jest w „Known limitations” w dokumentacji na GitHubie."
     ],
     [
      "Ile miejsca na dysku potrzebuje?",
@@ -634,7 +674,7 @@
     ],
     [
      "Vragen",
-     "De geschiedenis wordt op de achtergrond ingelezen. Stel meteen je eerste vraag."
+     "De geschiedenis wordt op de achtergrond ingelezen, dus je kunt meteen je eerste vraag stellen. De eerste bevindingen komen na de eerste nacht."
     ]
    ],
    "eyebrow": "Publieke bèta is klaar · voor Home Assistant",
@@ -643,6 +683,16 @@
    "cta1": "Gratis installeren",
    "cta2": "Zo werkt het",
    "note": "Apache 2.0 · geen account nodig · data blijft thuis",
+   "fit": [
+    [
+     "Assistenten",
+     "Claude Desktop en Claude Code in je thuisnetwerk. claude.ai op het web en de telefoon, en Grok, hebben de Docker-installatie met een eigen domein en poort 443 nodig."
+    ],
+    [
+     "Draait op",
+     "Home Assistant OS of Supervised op een SSD met 4 GB RAM (amd64 of aarch64, bijv. Raspberry Pi 5 met SSD), of Docker op amd64 met 8 GB. Nog niet: Home Assistant Green, SD-kaarten, Docker op arm64."
+    ]
+   ],
    "q": "Waarom verbruikte de warmtepomp in oktober meer dan vorig jaar?",
    "a": "In oktober <span class='data'>412</span>&nbsp;kWh tegenover <span class='data'>349</span>&nbsp;kWh (+18 %). Het grootste deel van het verschil volgt de buitentemperatuur (<span class='data'>r = 0,71</span>, 2 u vertraging). Op 9 dagen ontdooide de pomp twee keer zo vaak als normaal, sinds de firmware-update van 14 okt.",
    "you": "Jij",
@@ -658,7 +708,7 @@
     [
      "dagelijks",
      "Elke dag bevindingen",
-     "Entiteitencatalogus, controle van datakwaliteit, verbanden tussen apparaten en afwijkingen, klaar voordat je het vraagt."
+     "Entiteitencatalogus, controle van datakwaliteit, verbanden tussen apparaten en afwijkingen, elke nacht berekend en dus klaar voordat je het vraagt. De eerste de ochtend na de installatie."
     ],
     [
      "leest alleen",
@@ -723,7 +773,7 @@
     [
      "AI verbindt vanaf",
      "Overal waar Home Assistant bereikbaar is",
-     "Thuisnetwerk; met een eigen server ook claude.ai"
+     "Thuisnetwerk; met Docker, een eigen domein en poort 443 ook claude.ai en Grok"
     ]
    ],
    "faq_h": "Vragen",
@@ -734,7 +784,7 @@
     ],
     [
      "Heb ik Claude nodig?",
-     "Nee, maar het past het best. Getest met xomtra: Claude Desktop en Claude Code op een computer in je netwerk (met elke installatie) en claude.ai als xomtra op een eigen server draait met een openbaar https://-adres (Docker met toegang vanaf internet). Andere MCP-clients met Streamable HTTP en een persoonlijk token zouden ook moeten werken, maar die hebben we nog niet getest. ChatGPT en andere cloudassistenten worden nog niet ondersteund. Je AI-abonnement is van jou; xomtra betaalt of ziet het niet."
+     "Nee, maar het past het best. Getest met xomtra: Claude Desktop en Claude Code op een computer in je netwerk (met elke installatie) en claude.ai en Grok als de Docker-installatie bereikbaar is vanaf internet (eigen domein, poort 443 doorgestuurd, aanmelden met je Home Assistant-account). Andere MCP-clients met Streamable HTTP en een persoonlijk token zouden ook moeten werken, net als andere platforms met remote MCP-connectoren via OAuth (bijvoorbeeld ChatGPT), maar die hebben we nog niet getest. De Home Assistant add-on bedient alleen je thuisnetwerk. Je AI-abonnement is van jou; xomtra betaalt of ziet het niet."
     ],
     [
      "Verlaat mijn data het huis?",
@@ -750,7 +800,7 @@
     ],
     [
      "Wat kan het nog niet?",
-     "Het bedient niets, werkt niet realtime (waarden tot enkele minuten oud, analyses eenmaal per nacht) en maakt geen voorspellingen. Het schat niet wie er thuis is. Anomalieën beslaan de laatste 7 dagen, niet elke ongewone gebeurtenis wordt gevonden, en in de winter en bij het begin of einde van het stookseizoen is een groter deel ervan vals; dat verbetert versie 1.0. De Docker-installatie draait alleen op amd64, de add-on bedient alleen je thuisnetwerk en ChatGPT wordt niet ondersteund. De volledige lijst staat onder „Known limitations” in de documentatie op GitHub."
+     "Het bedient niets, werkt niet realtime (waarden tot enkele minuten oud, analyses eenmaal per nacht) en maakt geen voorspellingen. Het schat niet wie er thuis is. Anomalieën beslaan de laatste 7 dagen, niet elke ongewone gebeurtenis wordt gevonden, en in de winter en bij het begin of einde van het stookseizoen is een groter deel ervan vals; dat verbetert versie 1.0. De Docker-installatie draait alleen op amd64, de add-on bedient alleen je thuisnetwerk en van de cloudassistenten zijn alleen Claude en Grok getest. De volledige lijst staat onder „Known limitations” in de documentatie op GitHub."
     ],
     [
      "Hoeveel schijfruimte is nodig?",

@@ -62,7 +62,8 @@
           "<b>Claude Code:</b>",
           {"code": "ha_claude_code"},
           "Elke andere MCP-client met Streamable HTTP en een <code>Authorization</code>-header zou net zo moeten werken (nog niet getest). Stel dan je eerste vraag, bijvoorbeeld „Welke sensoren zijn deze week gestopt met rapporteren?”",
-          {"note": "Claude op het web en in de telefoonapps verbindt vanaf de servers van Anthropic en kan je thuisnetwerk niet bereiken. Gebruik Claude Desktop of Claude Code op een computer thuis of via je VPN."}
+          {"note": "Claude op het web en in de telefoonapps verbindt vanaf de servers van Anthropic en kan je thuisnetwerk niet bereiken. Gebruik Claude Desktop of Claude Code op een computer thuis of via je VPN."},
+          {"note": "<b>Wanneer de eerste bevindingen komen.</b> Je kunt over de geschiedenis vragen zodra die is ingelezen: de toestanden die Home Assistant nog bewaart (standaard 10 dagen) en tot 5 jaar uurstatistieken. De bevindingen (entiteitencatalogus, verbanden, afwijkingen) worden elke nacht om 04:15 lokale tijd berekend, dus de eerste zijn er de ochtend na de installatie. Voor afwijkingen heeft een reeks 14 dagen geschiedenis nodig: sensoren met langetermijnstatistieken hebben die meestal al de eerste nacht, aan/uit en andere toestanden binnen twee weken."}
         ]
       },
       {
@@ -147,13 +148,14 @@
           "Start Claude Code daarna met <code>NODE_EXTRA_CA_CERTS=/pad/naar/xomtra-ca.crt</code> (aanbevolen, zonder wijziging aan het systeem), of vertrouw het certificaat op de hele computer (dat geldt ook voor Claude Desktop met een extensie van elders dan de beheerpagina):",
           {"code": "dk_trust"},
           "Voeg tot slot de server toe:",
-          {"code": "dk_claude_code"}
+          {"code": "dk_claude_code"},
+          {"note": "<b>Wanneer de eerste bevindingen komen.</b> Je kunt over de geschiedenis vragen zodra die is ingelezen: de toestanden die Home Assistant nog bewaart (standaard 10 dagen) en tot 5 jaar uurstatistieken. De bevindingen (entiteitencatalogus, verbanden, afwijkingen) worden elke nacht om 04:15 lokale tijd berekend, dus de eerste zijn er de ochtend na de installatie. Voor afwijkingen heeft een reeks 14 dagen geschiedenis nodig: sensoren met langetermijnstatistieken hebben die meestal al de eerste nacht, aan/uit en andere toestanden binnen twee weken."}
         ]
       },
       {
         "h": "Optioneel: Toegang vanaf internet",
         "b": [
-          "Claude op het web en in de telefoonapps verbindt vanaf de servers van Anthropic en kan je LAN niet bereiken. Zet de installatie daarvoor om naar <a href=\"{internet}\">toegang vanaf internet</a>: een gevorderde inrichting met een eigen domein en port forwarding, die de persoonlijke tokens vervangt."
+          "Claude op het web en in de telefoonapps, Grok en andere AI-platforms verbinden vanaf hun eigen servers en kunnen je LAN niet bereiken. Zet de installatie daarvoor om naar <a href=\"{internet}\">toegang vanaf internet</a>: een gevorderde inrichting met een eigen domein en port forwarding. Met aanmelden via Home Assistant blijven je persoonlijke tokens werken, dan ook buitenshuis."
         ]
       },
       {
