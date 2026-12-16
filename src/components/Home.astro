@@ -31,6 +31,7 @@ const pts = "0,40 25,37 50,39 75,32 100,34 125,26 150,30 175,18 200,24 225,16 25
         <a class="btn primary" href={LAUNCHED ? `#install-${lang}` : betaPath(lang)}>{LAUNCHED ? t.cta1 : t.pre_cta} →</a>
         <a class="btn" href={`#flow-${lang}`}>{t.cta2}</a>
       </div>
+      <dl class="fit">{t.fit.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p class="note">{t.note}</p>
     </div>
     <div class="console" aria-label="Example">

@@ -62,7 +62,8 @@
           "<b>Claude Code:</b>",
           {"code": "ha_claude_code"},
           "Stejně by měl fungovat každý jiný MCP klient, který umí Streamable HTTP a hlavičku <code>Authorization</code> (zatím nevyzkoušeno). Pak položte první otázku, třeba „Které senzory tento týden přestaly hlásit?“",
-          {"note": "Claude na webu a v mobilních aplikacích se připojuje ze serverů Anthropicu a do vaší domácí sítě nedosáhne. Použijte Claude Desktop nebo Claude Code na počítači doma nebo připojeném přes VPN."}
+          {"note": "Claude na webu a v mobilních aplikacích se připojuje ze serverů Anthropicu a do vaší domácí sítě nedosáhne. Použijte Claude Desktop nebo Claude Code na počítači doma nebo připojeném přes VPN."},
+          {"note": "<b>Kdy přijdou první nálezy.</b> Na historii se můžete ptát, jakmile se načte: stavy, které Home Assistant ještě drží (výchozí 10 dní), a až 5 let hodinových statistik. Nálezy (katalog entit, souvislosti, anomálie) se počítají každou noc ve 4:15 místního času, takže první jsou k dispozici ráno po instalaci. Řada potřebuje pro anomálie 14 dní historie: senzory s dlouhodobými statistikami ji mají obvykle hned první noc, zapnuto/vypnuto a další stavy do dvou týdnů."}
         ]
       },
       {
@@ -147,13 +148,14 @@
           "Pak Claude Code spouštějte s <code>NODE_EXTRA_CA_CERTS=/cesta/k/xomtra-ca.crt</code> (doporučeno, systém se nemění), nebo certifikátu důvěřujte v celém počítači (platí i pro Claude Desktop s rozšířením odjinud než z administrace):",
           {"code": "dk_trust"},
           "Nakonec přidejte server:",
-          {"code": "dk_claude_code"}
+          {"code": "dk_claude_code"},
+          {"note": "<b>Kdy přijdou první nálezy.</b> Na historii se můžete ptát, jakmile se načte: stavy, které Home Assistant ještě drží (výchozí 10 dní), a až 5 let hodinových statistik. Nálezy (katalog entit, souvislosti, anomálie) se počítají každou noc ve 4:15 místního času, takže první jsou k dispozici ráno po instalaci. Řada potřebuje pro anomálie 14 dní historie: senzory s dlouhodobými statistikami ji mají obvykle hned první noc, zapnuto/vypnuto a další stavy do dvou týdnů."}
         ]
       },
       {
         "h": "Volitelně: Přístup z internetu",
         "b": [
-          "Claude na webu a v mobilních aplikacích se připojuje ze serverů Anthropicu a do vaší LAN nedosáhne. Pro něj přepněte instalaci na <a href=\"{internet}\">přístup z internetu</a>: pokročilé nastavení s vlastní doménou a přesměrováním portu, které nahradí osobní tokeny."
+          "Claude na webu a v mobilních aplikacích, Grok a další AI platformy se připojují ze svých serverů a do vaší LAN nedosáhnou. Pro ně přepněte instalaci na <a href=\"{internet}\">přístup z internetu</a>: pokročilé nastavení s vlastní doménou a přesměrováním portu. S přihlášením přes Home Assistant osobní tokeny fungují dál, pak i mimo domov."
         ]
       },
       {

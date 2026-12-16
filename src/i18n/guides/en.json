@@ -62,7 +62,8 @@
           "<b>Claude Code:</b>",
           {"code": "ha_claude_code"},
           "Any other MCP client that speaks Streamable HTTP and can send an <code>Authorization</code> header should work the same way (not tested yet). Then ask your first question, for example “Which sensors stopped reporting this week?”",
-          {"note": "Claude on the web and in the phone apps connects from Anthropic's servers and cannot reach your home network. Use Claude Desktop or Claude Code on a computer at home or connected by your VPN."}
+          {"note": "Claude on the web and in the phone apps connects from Anthropic's servers and cannot reach your home network. Use Claude Desktop or Claude Code on a computer at home or connected by your VPN."},
+          {"note": "<b>When the first findings arrive.</b> You can ask about the history as soon as it has loaded: the states Home Assistant still keeps (10 days by default) and up to 5 years of hourly statistics. The findings (the entity catalog, correlations, anomalies) are computed every night at 04:15 local time, so the first ones are there the morning after you install. A series needs 14 days of history for anomalies: sensors with long-term statistics usually have it from the first night, on/off and other states within two weeks."}
         ]
       },
       {
@@ -147,13 +148,14 @@
           "Then start Claude Code with <code>NODE_EXTRA_CA_CERTS=/path/to/xomtra-ca.crt</code> (recommended, no change to the system), or trust the certificate for the whole computer (this also covers Claude Desktop with an extension from elsewhere than the admin page):",
           {"code": "dk_trust"},
           "Finally, add the server:",
-          {"code": "dk_claude_code"}
+          {"code": "dk_claude_code"},
+          {"note": "<b>When the first findings arrive.</b> You can ask about the history as soon as it has loaded: the states Home Assistant still keeps (10 days by default) and up to 5 years of hourly statistics. The findings (the entity catalog, correlations, anomalies) are computed every night at 04:15 local time, so the first ones are there the morning after you install. A series needs 14 days of history for anomalies: sensors with long-term statistics usually have it from the first night, on/off and other states within two weeks."}
         ]
       },
       {
         "h": "Optional: Access from the internet",
         "b": [
-          "Claude on the web and in the phone apps connects from Anthropic's servers and cannot reach your LAN. For that, switch the installation to <a href=\"{internet}\">access from the internet</a>: an advanced setup with your own domain and a port forward, which replaces the personal tokens."
+          "Claude on the web and in the phone apps, Grok and other AI platforms connect from their own servers and cannot reach your LAN. For them, switch the installation to <a href=\"{internet}\">access from the internet</a>: an advanced setup with your own domain and a port forward. With the Home Assistant sign-in your personal tokens keep working, then also away from home."
         ]
       },
       {

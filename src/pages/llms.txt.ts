@@ -22,6 +22,7 @@ export const GET: APIRoute = async () => {
     ...en.c_rows.map((r) => `| ${r.join(" | ")} |`),
     "", "## Install", "",
     ...en.inst.map((i, n) => `- **${i[0]}:** ${i[1]}`),
+    "", ...en.fit.map(([k, v]) => `${k}: ${v}`),
     "", "Step-by-step guides:", "",
     ...GUIDES.map((g) => `- [${G.en[g].title}](${SITE}${guidePath("en", g)})`),
     "", "## Get started", "",

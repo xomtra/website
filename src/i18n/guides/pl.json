@@ -62,7 +62,8 @@
           "<b>Claude Code:</b>",
           {"code": "ha_claude_code"},
           "Tak samo powinien działać każdy inny klient MCP obsługujący Streamable HTTP i nagłówek <code>Authorization</code> (jeszcze nieprzetestowane). Potem zadaj pierwsze pytanie, na przykład „Które czujniki przestały raportować w tym tygodniu?”",
-          {"note": "Claude w przeglądarce i w aplikacjach mobilnych łączy się z serwerów Anthropic i nie sięga do twojej sieci domowej. Użyj Claude Desktop lub Claude Code na komputerze w domu albo połączonym przez VPN."}
+          {"note": "Claude w przeglądarce i w aplikacjach mobilnych łączy się z serwerów Anthropic i nie sięga do twojej sieci domowej. Użyj Claude Desktop lub Claude Code na komputerze w domu albo połączonym przez VPN."},
+          {"note": "<b>Kiedy pojawią się pierwsze wnioski.</b> O historię możesz pytać, gdy tylko się wczyta: stany, które Home Assistant jeszcze przechowuje (domyślnie 10 dni), i do 5 lat statystyk godzinowych. Wnioski (katalog encji, zależności, anomalie) są liczone każdej nocy o 04:15 czasu lokalnego, więc pierwsze są gotowe rano po instalacji. Do anomalii seria potrzebuje 14 dni historii: czujniki ze statystykami długoterminowymi mają je zwykle już pierwszej nocy, włącz/wyłącz i inne stany w ciągu dwóch tygodni."}
         ]
       },
       {
@@ -147,13 +148,14 @@
           "Potem uruchamiaj Claude Code z <code>NODE_EXTRA_CA_CERTS=/sciezka/do/xomtra-ca.crt</code> (zalecane, bez zmian w systemie) albo zaufaj certyfikatowi na całym komputerze (dotyczy to też Claude Desktop z rozszerzeniem spoza strony administracyjnej):",
           {"code": "dk_trust"},
           "Na koniec dodaj serwer:",
-          {"code": "dk_claude_code"}
+          {"code": "dk_claude_code"},
+          {"note": "<b>Kiedy pojawią się pierwsze wnioski.</b> O historię możesz pytać, gdy tylko się wczyta: stany, które Home Assistant jeszcze przechowuje (domyślnie 10 dni), i do 5 lat statystyk godzinowych. Wnioski (katalog encji, zależności, anomalie) są liczone każdej nocy o 04:15 czasu lokalnego, więc pierwsze są gotowe rano po instalacji. Do anomalii seria potrzebuje 14 dni historii: czujniki ze statystykami długoterminowymi mają je zwykle już pierwszej nocy, włącz/wyłącz i inne stany w ciągu dwóch tygodni."}
         ]
       },
       {
         "h": "Opcjonalnie: Dostęp z internetu",
         "b": [
-          "Claude w przeglądarce i w aplikacjach mobilnych łączy się z serwerów Anthropic i nie sięga do twojej sieci LAN. Do tego przełącz instalację na <a href=\"{internet}\">dostęp z internetu</a>: zaawansowaną konfigurację z własną domeną i przekierowaniem portu, która zastępuje tokeny osobiste."
+          "Claude w przeglądarce i w aplikacjach mobilnych, Grok i inne platformy AI łączą się ze swoich serwerów i nie sięgają do twojej sieci LAN. Do tego przełącz instalację na <a href=\"{internet}\">dostęp z internetu</a>: zaawansowaną konfigurację z własną domeną i przekierowaniem portu. Przy logowaniu przez Home Assistant tokeny osobiste działają dalej, wtedy także poza domem."
         ]
       },
       {

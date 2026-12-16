@@ -39,6 +39,11 @@ h1{font:600 clamp(36px,5.4vw,60px)/1.02 var(--sans);letter-spacing:-.045em;margi
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:hover{border-color:var(--muted)}
 .note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:18px;letter-spacing:.01em}
+.fit{margin:18px 0 0;display:grid;gap:6px;font-size:14px;line-height:1.45;color:var(--muted);max-width:36em}
+.fit div{display:grid;grid-template-columns:7.5em 1fr;gap:10px}
+.fit dt{font:500 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.fit dd{margin:0}
+@media (max-width:560px){.fit div{grid-template-columns:1fr;gap:2px}}
 
 .console{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .console .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12px/1 var(--mono);color:var(--muted)}
