@@ -167,9 +167,9 @@
         {
           "ul": [
             "<b>Co jest wysyłane:</b> tylko wersja i edycja (dodatek lub Docker). Bez ID instalacji, bez cookie, nic z Home Assistant. Najwyżej 4 żądania dziennie, łącznie z ponowieniami i przyciskiem <b>Sprawdź teraz</b>.",
-            "<b>Anonimowe dzienne liczenie:</b> jedno żądanie dziennie niesie znacznik, dzięki któremu wiemy, ile instalacji poszczególnych wersji działa. Serwer zapisuje tylko wersję i edycję, nigdy adres IP, kraj ani inne nagłówki, i nie prowadzi logów. Dzienne sumy przechowujemy, pojedyncze wpisy są usuwane najpóźniej po 3 miesiącach.",
+            "<b>Anonimowe dzienne liczenie, tylko jeśli je włączysz:</b> domyślnie jest wyłączone. Dopiero gdy administrator zaznaczy je na stronie <b>Przegląd</b>, jedno żądanie dziennie niesie znacznik, dzięki któremu wiemy, ile instalacji poszczególnych wersji działa. Serwer zapisuje tylko wersję i edycję, nigdy adres IP, kraj ani inne nagłówki, i nie prowadzi logów. Dzienne sumy przechowujemy, pojedyncze wpisy są usuwane najpóźniej po 3 miesiącach. Aktualizacja ze starszej wersji je wyłącza, także tam, gdzie było zaznaczone, bo starsze wersje miały je domyślnie włączone.",
             "<b>Podpisane:</b> plik jest używany tylko wtedy, gdy jego podpis kluczem wbudowanym w xomtrę jest ważny. Przejęcie strony, GitHuba czy Cloudflare nie wystarczy, by wysłać Ci fałszywy komunikat. Aktualności są pokazywane jako tekst bez obrazów, więc nie mogą Cię też śledzić.",
-            "<b>Ty decydujesz:</b> obie funkcje są domyślnie włączone i można je wyłączyć, cały kanał lub tylko liczenie, w opcjach dodatku, w <code>.env</code> albo na stronie <b>Przegląd</b>. Bez internetu nic się nie psuje."
+            "<b>Ty decydujesz:</b> aktualności są domyślnie włączone i można je wyłączyć w opcjach dodatku, w <code>.env</code> albo na stronie <b>Przegląd</b>. Liczenie włączysz tylko na stronie <b>Przegląd</b>; opcje dodatku i <code>.env</code> mogą zabronić liczenia. Bez internetu nic się nie psuje."
           ]
         },
         "Szczegóły: <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/news.md\">przewodnik po aktualnościach</a> (po angielsku)."
