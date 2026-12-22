@@ -1,5 +1,5 @@
-// Public beta switch: on by default ("public beta is ready", install CTA). PUBLIC_LAUNCHED=0 at build time
-// brings back the "public beta coming soon" texts.
+// Install switch: on by default ("pre-beta, ready to install", install CTA). PUBLIC_LAUNCHED=0 at build time
+// brings back the "public beta coming soon" texts. When Gate β is declared, change the default texts to the public beta.
 export const LAUNCHED = import.meta.env.PUBLIC_LAUNCHED !== "0";
 export const SITE = "https://xomtra.com";
 export const REPO = "https://github.com/xomtra/xomtra";

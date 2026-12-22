@@ -18,7 +18,7 @@ Static website for [xomtra](https://github.com/xomtra/xomtra), long-term memory 
 ```sh
 npm ci
 npm run dev                         # local preview at http://localhost:4321
-npm run build                       # "public beta is ready" (default)
+npm run build                       # "pre-beta, ready to install" (default)
 PUBLIC_LAUNCHED=0 npm run build     # back to "public beta coming soon"
 PUBLIC_SPONSOR=1 npm run build      # also shows the GitHub Sponsors link in the footer
 ```
