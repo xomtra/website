@@ -167,9 +167,9 @@
         {
           "ul": [
             "<b>Wat wordt verzonden:</b> alleen de versie en de editie (add-on of Docker). Geen installatie-ID, geen cookie, niets uit Home Assistant. Hoogstens 4 verzoeken per dag, inclusief herhalingen en <b>Nu controleren</b>.",
-            "<b>Anonieme dagelijkse telling:</b> één verzoek per dag draagt een merkje, zodat we weten hoeveel installaties per versie actief zijn. De server legt alleen versie en editie vast, nooit het IP-adres, het land of andere headers, en houdt geen logs bij. De dagtotalen bewaren we; losse records worden na hoogstens 3 maanden verwijderd.",
+            "<b>Anonieme dagelijkse telling, alleen als je die aanzet:</b> standaard staat ze uit. Pas als een beheerder haar op de pagina <b>Overzicht</b> aanvinkt, draagt één verzoek per dag een merkje, zodat we weten hoeveel installaties per versie actief zijn. De server legt alleen versie en editie vast, nooit het IP-adres, het land of andere headers, en houdt geen logs bij. De dagtotalen bewaren we; losse records worden na hoogstens 3 maanden verwijderd. Een update van een oudere versie zet haar uit, ook waar ze aangevinkt was, omdat oudere versies haar standaard aan hadden.",
             "<b>Ondertekend:</b> een bestand wordt alleen gebruikt als de handtekening met een in xomtra ingebouwde sleutel geldig is. Een overname van de website, GitHub of Cloudflare is niet genoeg om je een valse melding te sturen. Nieuws wordt als tekst zonder afbeeldingen getoond en kan je dus ook niet volgen.",
-            "<b>Jij beslist:</b> beide staan standaard aan en kunnen uit, het hele kanaal of alleen de telling, in de opties van de add-on, in <code>.env</code> of op de pagina <b>Overzicht</b>. Zonder internet blijft alles werken."
+            "<b>Jij beslist:</b> het nieuws staat standaard aan en kan uit in de opties van de add-on, in <code>.env</code> of op de pagina <b>Overzicht</b>. De telling zet je alleen aan op de pagina <b>Overzicht</b>; de opties van de add-on en <code>.env</code> kunnen haar verbieden. Zonder internet blijft alles werken."
           ]
         },
         "Details: <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/news.md\">de handleiding over nieuws</a> (Engels)."

@@ -167,9 +167,9 @@
         {
           "ul": [
             "<b>What is sent:</b> only the version and the edition (add-on or Docker). No installation ID, no cookie, nothing from Home Assistant. At most 4 requests a day, including retries and <b>Check now</b>.",
-            "<b>Anonymous daily count:</b> one request a day carries a mark, so that we know how many installations are active per version. The server records only the version and the edition, never the IP address, the country or other headers, and has no logs. The daily totals are kept; single records are deleted after at most 3 months.",
+            "<b>Anonymous daily count, only if you turn it on:</b> it is off by default. Only when an administrator ticks it on the <b>Overview</b> page does one request a day carry a mark, so that we know how many installations are active per version. The server records only the version and the edition, never the IP address, the country or other headers, and has no logs. The daily totals are kept; single records are deleted after at most 3 months. An upgrade from an older version turns it off, even where it was ticked, because older versions had it on by default.",
             "<b>Signed:</b> a file is used only when its signature by a key built into xomtra is valid. A takeover of the website, GitHub or Cloudflare is not enough to send you a fake notice. News are shown as text without images, so they cannot track you either.",
-            "<b>You decide:</b> both are on by default and can be turned off, the whole channel or only the count, in the add-on options, in <code>.env</code> or on the <b>Overview</b> page. Without internet nothing breaks."
+            "<b>You decide:</b> the news are on by default and can be turned off in the add-on options, in <code>.env</code> or on the <b>Overview</b> page. The count is turned on only on the <b>Overview</b> page; the add-on options and <code>.env</code> can forbid it. Without internet nothing breaks."
           ]
         },
         "Details: <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/news.md\">the guide to news</a>."

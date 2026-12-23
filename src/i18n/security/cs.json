@@ -167,9 +167,9 @@
         {
           "ul": [
             "<b>Co se posílá:</b> jen verze a edice (doplněk, nebo Docker). Žádné ID instalace, žádná cookie, nic z Home Assistantu. Nejvýš 4 požadavky denně včetně opakování a tlačítka <b>Zkontrolovat teď</b>.",
-            "<b>Anonymní denní počítání:</b> jeden požadavek denně nese značku, abychom věděli, kolik instalací kterých verzí běží. Server zaznamená jen verzi a edici, nikdy IP adresu, zemi ani jiné hlavičky, a nemá logy. Denní součty uchováváme, jednotlivé záznamy se mažou nejpozději po 3 měsících.",
+            "<b>Anonymní denní počítání, jen když ho zapnete:</b> ve výchozím stavu je vypnuté. Teprve když ho správce zaškrtne na stránce <b>Přehled</b>, nese jeden požadavek denně značku, abychom věděli, kolik instalací kterých verzí běží. Server zaznamená jen verzi a edici, nikdy IP adresu, zemi ani jiné hlavičky, a nemá logy. Denní součty uchováváme, jednotlivé záznamy se mažou nejpozději po 3 měsících. Upgrade ze starší verze počítání vypne i tam, kde bylo zaškrtnuté, protože starší verze ho měly zapnuté ve výchozím stavu.",
             "<b>Podepsané:</b> soubor se použije, jen když platí jeho podpis klíčem zabudovaným v xomtře. Ovládnutí webu, GitHubu ani Cloudflaru nestačí k tomu, aby vám někdo poslal falešné oznámení. Novinky se zobrazují jako text bez obrázků, takže vás nemohou ani sledovat.",
-            "<b>Rozhodujete vy:</b> obojí je ve výchozím stavu zapnuté a jde vypnout, celý kanál nebo jen počítání, ve volbách doplňku, v <code>.env</code> nebo na stránce <b>Přehled</b>. Bez internetu se nic nerozbije."
+            "<b>Rozhodujete vy:</b> novinky jsou ve výchozím stavu zapnuté a jde je vypnout ve volbách doplňku, v <code>.env</code> nebo na stránce <b>Přehled</b>. Počítání zapnete jen na stránce <b>Přehled</b>; volby doplňku a <code>.env</code> ho mohou zakázat. Bez internetu se nic nerozbije."
           ]
         },
         "Podrobnosti: <a href=\"https://github.com/xomtra/xomtra/blob/main/docs/setup/news.md\">návod k novinkám</a> (anglicky)."
